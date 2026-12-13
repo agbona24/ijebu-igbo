@@ -1,27 +1,108 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { useTheme } from "@/hooks/useTheme";
 import SearchModal from "@/components/SearchModal";
 import { useLang } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
+import { TOWNS } from "@/data/towns";
 
-type NavItem = { label: string; href: string; match: (path: string) => boolean };
+type SubLink = { label: string; href: string; note?: string };
+type NavItem = {
+  label: string;
+  href: string;
+  match: (path: string) => boolean;
+  /** Dropdown on desktop, nested list in the mobile menu. */
+  children?: SubLink[];
+  feature?: { title: string; body: string; image: string; position?: string };
+};
 
-const TOWN_PATHS = ["/towns", "/oke-sopen", "/ojowo", "/atikori", "/oke-agbo", "/japara", "/imope-ijebu", "/aparaki"];
+const TOWN_PATHS = ["/towns", ...TOWNS.map((t) => t.slug)];
 
 export const NAV_LINKS: NavItem[] = [
-  { label: "Home", href: "/", match: (p) => p === "/" },
-  { label: "Our Heritage", href: "/heritage", match: (p) => p === "/heritage" || p === "/about" },
-  { label: "Seven Towns", href: "/towns", match: (p) => TOWN_PATHS.includes(p) },
-  { label: "The Obas", href: "/obas", match: (p) => p.startsWith("/obas") || p.startsWith("/heritage/orimolusi") },
-  { label: "History & Culture", href: "/history", match: (p) => p.startsWith("/history") || p === "/tourism" },
+  {
+    label: "Royalty",
+    href: "/obas",
+    match: (p) => p.startsWith("/obas") || p.startsWith("/heritage/orimolusi") || p === "/heritage",
+    children: [
+      { label: "The Orimolusi", href: "/heritage/orimolusi/jaiyeoba-adebajo", note: "The paramount ruler" },
+      { label: "The Seven Town Obas", href: "/obas", note: "Profiles of each royal father" },
+      { label: "Ruling hierarchy", href: "/heritage#hierarchy", note: "Orimolusi, Obas and Baales" },
+      { label: "Our heritage", href: "/heritage", note: "The kingdom and its institutions" },
+    ],
+    feature: {
+      title: "One Crown",
+      body: "The Orimolusi presides over seven Town Obas from Oke-Tako, Oke-Sopen.",
+      image: "/images/hero/orimolusi-portrait-480.webp",
+      position: "50% 15%",
+    },
+  },
+  {
+    label: "Towns",
+    href: "/towns",
+    match: (p) => TOWN_PATHS.includes(p),
+    children: [
+      ...TOWNS.map((t) => ({ label: t.name, href: t.slug, note: `${t.numeral} · ${t.oba.title}` })),
+      { label: "All seven towns", href: "/towns" },
+    ],
+  },
+  { label: "History", href: "/history", match: (p) => p.startsWith("/history") },
+  {
+    label: "Culture",
+    href: "/culture",
+    match: (p) => p.startsWith("/culture"),
+    children: [
+      { label: "Festivals", href: "/culture#festivals", note: "Ojude Oba, Agemo, coronations" },
+      { label: "Oriki & language", href: "/culture#language", note: "Praise poetry, proverbs, dialect" },
+      { label: "Dress & music", href: "/culture#arts", note: "Attire, drumming, ceremony" },
+      { label: "Faith & society", href: "/culture#society", note: "Religion, Osugbo, age grades" },
+      { label: "Food & markets", href: "/culture#food", note: "The Ijebu-Igbo table" },
+    ],
+    feature: {
+      title: "Ojude Oba",
+      body: "Sons and daughters come home to honour the Orimolusi.",
+      image: "/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp",
+      position: "50% 30%",
+    },
+  },
+  {
+    label: "People",
+    href: "/people",
+    match: (p) => p.startsWith("/people"),
+    children: [
+      { label: "The people", href: "/people#the-people", note: "Character, origins, population" },
+      { label: "Notable people", href: "/people#notable", note: "Sons and daughters of the towns" },
+      { label: "The founders", href: "/people#founders", note: "Ogunelegi and Princess Sopenlukale" },
+      { label: "Chiefs & civic life", href: "/people#leadership", note: "Women leaders, chiefs, local government" },
+      { label: "Schools", href: "/people#education", note: "Molusi College and more" },
+    ],
+  },
+  {
+    label: "Places",
+    href: "/tourism",
+    match: (p) => p === "/tourism",
+    children: [
+      { label: "All places of interest", href: "/tourism", note: "Landmarks across the towns" },
+      { label: "Culture & heritage sites", href: "/tourism?category=Culture+%26+Heritage", note: "Palaces, shrines, colonial relics" },
+      { label: "Landmarks", href: "/tourism?category=Landmarks", note: "Town hall, churches, mosques" },
+      { label: "Institutions", href: "/tourism?category=Institutions", note: "Schools, courts, civic offices" },
+      { label: "Stay & eat", href: "/tourism?category=Recreation", note: "Hotels, halls, restaurants" },
+      { label: "Travel guide", href: "/blog?category=Travel+Guide", note: "Getting there and getting around" },
+    ],
+    feature: {
+      title: "Places of Interest",
+      body: "Landmarks, institutions and heritage sites of Ijebu-Igbo.",
+      image: "/images/places/ijebu-igbo-arch-sunset-800.webp",
+      position: "78% 50%",
+    },
+  },
   { label: "Gallery", href: "/gallery", match: (p) => p.startsWith("/gallery") },
-  { label: "Heritage Library", href: "/blog", match: (p) => p.startsWith("/blog") },
+  { label: "Library", href: "/blog", match: (p) => p.startsWith("/blog") },
 ];
 
 const SECONDARY_LINKS = [
-  { label: "Visit Ijebu-Igbo", href: "/tourism" },
+  { label: "Home", href: "/" },
   { label: "About the Archive", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -36,11 +117,17 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { lang, setLang } = useLang();
+  const { theme, toggle: toggleTheme } = useTheme();
+  const [expanded, setExpanded] = useState<string | null>(null);
   const { pathname } = useLocation();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
+  // Open the mobile menu on the section the visitor is in.
+  useEffect(() => {
+    if (open) setExpanded(NAV_LINKS.find((l) => l.children && l.match(pathname))?.label ?? null);
+  }, [open, pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -78,7 +165,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
 
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 safe-area-top transition-[background-color,border-color,backdrop-filter] duration-500 ease-weighted",
+          "fixed inset-x-0 top-0 z-[70] safe-area-top transition-[background-color,border-color,backdrop-filter] duration-500 ease-weighted",
           solid
             ? "bg-royal/95 backdrop-blur-md border-b border-[hsl(var(--gold)/0.22)]"
             : "bg-gradient-to-b from-black/50 to-transparent border-b border-transparent",
@@ -101,28 +188,38 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
 
           {/* Desktop links */}
           <nav aria-label="Primary" className="hidden xl:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-6 2xl:gap-8">
               {NAV_LINKS.map((l) => {
                 const active = l.match(pathname);
                 return (
-                  <li key={l.href}>
+                  <li
+                    key={l.href}
+                    className="group relative"
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") (document.activeElement as HTMLElement | null)?.blur();
+                    }}
+                  >
                     <Link
                       to={l.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "relative py-2 text-[13px] font-medium tracking-wide transition-colors",
-                        active ? "text-[hsl(var(--ivory))]" : "text-white/65 hover:text-white",
+                        "relative flex items-center gap-1 py-5 text-[13px] font-medium tracking-wide transition-colors",
+                        active ? "text-[hsl(var(--ivory))]" : "text-white/70 hover:text-white",
                       )}
                     >
                       {l.label}
+                      {l.children && (
+                        <ChevronDown size={13} className="opacity-60 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden />
+                      )}
                       <span
                         className={cn(
-                          "absolute -bottom-0.5 left-0 h-px bg-accent transition-all duration-500 ease-weighted",
-                          active ? "w-full" : "w-0",
+                          "absolute bottom-4 left-0 h-px bg-accent transition-all duration-500 ease-weighted",
+                          active ? "w-full" : "w-0 group-hover:w-full",
                         )}
                         aria-hidden
                       />
                     </Link>
+                    {l.children && (l.label === "Towns" ? <TownsPanel /> : <MegaPanel item={l} />)}
                   </li>
                 );
               })}
@@ -140,6 +237,15 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
               <span className={lang === "en" ? "text-white" : "opacity-50"}>EN</span>
               <span className="mx-1.5 opacity-30">/</span>
               <span className={lang === "yo" ? "text-white" : "opacity-50"}>YO</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="tap-target text-white/75 transition-colors hover:text-white"
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              title={theme === "dark" ? "Light theme" : "Dark theme"}
+            >
+              {theme === "dark" ? <Sun size={18} strokeWidth={1.6} /> : <Moon size={18} strokeWidth={1.6} />}
             </button>
             <button
               type="button"
@@ -187,7 +293,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-royal grain xl:hidden overflow-y-auto"
+            className="fixed inset-0 z-[65] bg-royal grain xl:hidden overflow-y-auto"
           >
             <div className="container-main relative z-10 flex min-h-full flex-col pt-24 pb-10 safe-area-bottom">
               <nav aria-label="Mobile primary">
@@ -200,26 +306,71 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.05 + i * 0.04, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                        className="border-b border-white/10"
+                        className="border-b border-white/10 py-1"
                       >
-                        <Link
-                          ref={i === 0 ? firstLinkRef : undefined}
-                          to={l.href}
-                          aria-current={active ? "page" : undefined}
-                          className="flex items-baseline gap-4 py-4 min-h-[56px]"
-                        >
-                          <span className="w-6 text-[11px] font-semibold tracking-[0.2em] text-gold-light tabular-nums">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <span
-                            className={cn(
-                              "font-display text-[1.9rem] leading-none",
-                              active ? "text-gold-light italic" : "text-[hsl(var(--ivory))]",
-                            )}
+                        <div className="flex items-center">
+                          <Link
+                            ref={i === 0 ? firstLinkRef : undefined}
+                            to={l.href}
+                            aria-current={active ? "page" : undefined}
+                            className="flex min-h-[52px] flex-1 items-baseline gap-4 py-3"
                           >
-                            {l.label}
-                          </span>
-                        </Link>
+                            <span className="w-6 text-[11px] font-semibold tabular-nums tracking-[0.2em] text-gold-light">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <span
+                              className={cn(
+                                "font-display text-[1.75rem] leading-none",
+                                active ? "italic text-gold-light" : "text-[hsl(var(--ivory))]",
+                              )}
+                            >
+                              {l.label}
+                            </span>
+                          </Link>
+                          {l.children && (
+                            <button
+                              type="button"
+                              onClick={() => setExpanded((v) => (v === l.label ? null : l.label))}
+                              aria-expanded={expanded === l.label}
+                              aria-controls={`m-sub-${i}`}
+                              aria-label={`${expanded === l.label ? "Hide" : "Show"} ${l.label} pages`}
+                              className="flex h-12 w-12 items-center justify-center text-white/70 hover:text-white"
+                            >
+                              <ChevronDown size={20} className={cn("transition-transform duration-300", expanded === l.label && "rotate-180")} />
+                            </button>
+                          )}
+                        </div>
+                        {l.children && (
+                          <AnimatePresence initial={false}>
+                            {expanded === l.label && (
+                              <motion.ul
+                                id={`m-sub-${i}`}
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                                className={cn("overflow-hidden pl-10", l.label === "Towns" && "grid grid-cols-2 gap-x-4")}
+                              >
+                                {l.children.map((c) => (
+                                  <li key={c.href + c.label} className={cn(c.label === "All seven towns" && "col-span-2")}>
+                                    <Link
+                                      to={c.href}
+                                      aria-current={pathname === c.href ? "page" : undefined}
+                                      className={cn(
+                                        "flex min-h-[44px] flex-col justify-center py-1.5 text-[15px]",
+                                        pathname === c.href ? "text-gold-light" : "text-white/75 hover:text-white",
+                                      )}
+                                    >
+                                      {c.label}
+                                      {c.note && l.label === "Towns" && <span className="text-[11px] text-white/40">{c.note}</span>}
+                                    </Link>
+                                  </li>
+                                ))}
+                                <li aria-hidden className="col-span-2 h-3" />
+                              </motion.ul>
+                            )}
+                          </AnimatePresence>
+                        )}
                       </motion.li>
                     );
                   })}
@@ -238,13 +389,19 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                 <Link to="/contribute" className="btn-primary w-full">
                   Contribute to the archive <ArrowUpRight size={14} aria-hidden />
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => setLang(lang === "en" ? "yo" : "en")}
-                  className="btn-outline-light w-full"
-                >
-                  Language: {lang === "en" ? "English" : "Yorùbá"}
-                </button>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setLang(lang === "en" ? "yo" : "en")}
+                    className="btn-outline-light w-full !px-3"
+                  >
+                    {lang === "en" ? "English" : "Yorùbá"}
+                  </button>
+                  <button type="button" onClick={toggleTheme} className="btn-outline-light w-full !px-3" aria-pressed={theme === "dark"}>
+                    {theme === "dark" ? <Sun size={15} aria-hidden /> : <Moon size={15} aria-hidden />}
+                    {theme === "dark" ? "Light" : "Dark"} theme
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -253,5 +410,103 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
 
       <SearchModal open={searchOpen} onOpenChange={setSearchOpen} />
     </>
+  );
+}
+
+/** Desktop dropdown: opens on hover and on keyboard focus within the item. */
+function MegaPanel({ item }: { item: NavItem }) {
+  const wide = (item.children?.length ?? 0) > 6;
+  return (
+    <div
+      className={cn(
+        "invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-2 pt-1 opacity-0 transition-all duration-300 ease-weighted",
+        "group-hover:visible group-hover:translate-y-0 group-hover:opacity-100",
+        "group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100",
+      )}
+    >
+      <div
+        className={cn(
+          "flex border border-[hsl(var(--gold)/0.25)] bg-royal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]",
+          item.feature ? "w-[560px]" : wide ? "w-[520px]" : "w-[300px]",
+        )}
+      >
+        {item.feature && (
+          <div className="relative w-[200px] shrink-0 overflow-hidden">
+            <img
+              src={item.feature.image}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: item.feature.position }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-royal via-royal/40 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5">
+              <p className="font-display text-xl text-ivory">{item.feature.title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-white/65">{item.feature.body}</p>
+            </div>
+          </div>
+        )}
+        <ul className={cn("flex-1 p-3", wide && "grid grid-cols-2")}>
+          {item.children!.map((c) => (
+            <li key={c.href + c.label}>
+              <Link to={c.href} className="block px-3 py-2.5 transition-colors hover:bg-white/5">
+                <span className="block font-display text-[1.05rem] leading-tight text-ivory">{c.label}</span>
+                {c.note && <span className="mt-0.5 block text-[11px] text-white/50">{c.note}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** Desktop Towns dropdown: every town with its photograph, numeral and Oba. */
+function TownsPanel() {
+  return (
+    <div
+      className={cn(
+        "invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-2 pt-1 opacity-0 transition-all duration-300 ease-weighted",
+        "group-hover:visible group-hover:translate-y-0 group-hover:opacity-100",
+        "group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100",
+      )}
+    >
+      <div className="w-[680px] border border-[hsl(var(--gold)/0.25)] bg-royal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]">
+        <div className="flex items-baseline justify-between border-b border-white/10 px-6 py-4">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-light">The Seven Towns</p>
+          <p className="text-[11px] text-white/45">Each with its own Oba, under the Orimolusi</p>
+        </div>
+        <ul className="grid grid-cols-2 gap-1 p-3">
+          {TOWNS.map((t) => (
+            <li key={t.key}>
+              <Link to={t.slug} className="group/town flex items-center gap-3 p-2.5 transition-colors hover:bg-white/5">
+                <span className="relative h-12 w-16 shrink-0 overflow-hidden bg-charcoal">
+                  <img
+                    src={t.image}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover opacity-80 transition duration-500 group-hover/town:scale-110 group-hover/town:opacity-100"
+                    style={{ objectPosition: t.imagePosition }}
+                  />
+                </span>
+                <span className="min-w-0">
+                  <span className="flex items-baseline gap-2">
+                    <span className="text-[10px] font-semibold tracking-[0.2em] text-gold">{t.numeral}</span>
+                    <span className="font-display text-[1.1rem] leading-tight text-ivory group-hover/town:text-gold-light">{t.name}</span>
+                  </span>
+                  <span className="block truncate text-[11px] text-white/50">{t.oba.title}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link to="/towns" className="flex h-full items-center justify-between gap-3 border border-[hsl(var(--gold)/0.35)] p-4 text-ivory transition-colors hover:bg-accent hover:text-royal">
+              <span className="font-display text-[1.1rem]">All seven towns</span>
+              <ArrowRight size={16} aria-hidden />
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </div>
   );
 }

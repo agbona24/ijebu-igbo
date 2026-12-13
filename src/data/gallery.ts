@@ -1,3 +1,5 @@
+import { PLACES } from "@/data/places";
+import { TOWNS } from "@/data/towns";
 /**
  * The Heritage Archive — fallback records used when the Sanity CMS is not
  * configured. Every item is an existing photograph or film on this site; the
@@ -12,6 +14,7 @@ export const GALLERY_CATEGORIES = [
   "Community events",
   "Royal personalities",
   "Historical photographs",
+  "Town places",
 ] as const;
 
 export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number] | "Archive";
@@ -36,7 +39,7 @@ const police: GalleryItem[] = Array.from({ length: 23 }, (_, i) => ({
   orientation: "landscape" as const,
 }));
 
-export const ARCHIVE: GalleryItem[] = [
+const RECORDED: GalleryItem[] = [
   // Royal ceremonies & festivals — Ojude Oba Orimolusi 2026 (film)
   {
     src: "/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp",
@@ -113,3 +116,15 @@ export const ARCHIVE: GalleryItem[] = [
   { src: "/images/japara/japara-projects-achievements-1.webp", alt: "Projects completed in Japara over the last ten years", caption: "Japara community projects of the last ten years", category: "Community events", town: "japara", orientation: "portrait" },
   ...police,
 ];
+
+/** Places recorded on the town pages, added to the archive where not already present. */
+const PLACE_PHOTOS: GalleryItem[] = PLACES.filter((p) => !RECORDED.some((r) => r.src === p.image)).map((p) => ({
+  src: p.image,
+  alt: p.name + ", " + p.town,
+  caption: p.name + ", " + p.town,
+  category: "Town places",
+  town: TOWNS.find((t) => t.name === p.town)?.key,
+  orientation: "landscape",
+}));
+
+export const ARCHIVE: GalleryItem[] = [...RECORDED, ...PLACE_PHOTOS];

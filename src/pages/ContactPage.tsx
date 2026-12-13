@@ -76,6 +76,8 @@ const CONTRIBUTION_PROMPTS: Record<string, string> = {
   "oral-history": "I would like to share an oral history (oriki, family account or elder's story). Who it comes from and what it concerns:\n\n",
   documents: "I would like to contribute historical documents. What they are and their approximate dates:\n\n",
   corrections: "I would like to correct or supplement a record. Page / record concerned, and what should change (with sources if possible):\n\n",
+  food: "I would like to share a food tradition or recipe. The dish, where it is made and who taught it:\n\n",
+  person: "I would like to suggest a notable person from Ijebu-Igbo. Their name, town, what they are known for, and sources:\n\n",
   support: "I would like to support preservation work (digitising, translating, cataloguing or connecting the archive with families and palaces):\n\n",
 };
 
@@ -117,7 +119,7 @@ function MessageForm() {
   };
 
   const inputClass =
-    "w-full px-4 py-3 bg-white border border-border rounded-xl text-foreground placeholder:text-muted-foreground " +
+    "w-full px-4 py-3 bg-card border border-border rounded-xl text-foreground placeholder:text-muted-foreground " +
     "focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200 text-sm";
 
   return (
@@ -345,7 +347,7 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white rounded-3xl border border-border shadow-elevated p-6 sm:p-8"
+              className="bg-card rounded-3xl border border-border shadow-elevated p-6 sm:p-8"
             >
               <div className="mb-6">
                 <h3 className="font-display font-black text-xl sm:text-2xl text-primary mb-1">Send Us a Message</h3>

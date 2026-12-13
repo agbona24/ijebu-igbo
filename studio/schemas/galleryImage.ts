@@ -21,6 +21,7 @@ export default defineType({
           "Community events",
           "Royal personalities",
           "Historical photographs",
+          "Town places",
         ],
       },
     }),

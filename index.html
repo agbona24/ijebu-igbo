@@ -12,20 +12,20 @@
     <meta name="apple-mobile-web-app-title" content="Ijebu-Igbo Heritage" />
     <meta name="theme-color" content="#171513" />
     <link rel="apple-touch-icon" href="/logo.webp" />
-    <title>Ijebu-Igbo Heritage — The Orimolusi, the Seven Towns & Their History</title>
-    <meta name="description" content="A living archive of Ijebu-Igbo, Ogun State — the Orimolusi paramount stool, the seven Town Obas, and the history, places and people of this Yoruba kingdom." />
+    <title>Ijebu-Igbo Heritage — Royalty, Towns, People, Culture &amp; Food of Ijebu-Igbo</title>
+    <meta name="description" content="Everything Ijebu-Igbo in one place: the Orimolusi and seven Town Obas, the seven towns, people and heroes, festivals, food, culture and places, past, present and future." />
     <meta name="author" content="Ijebu-Igbo Heritage" />
 
-    <meta property="og:title" content="Ijebu-Igbo Heritage — The Orimolusi, the Seven Towns & Their History" />
-    <meta property="og:description" content="A living archive of Ijebu-Igbo, Ogun State — the Orimolusi paramount stool, the seven Town Obas, and the history, places and people of this Yoruba kingdom." />
+    <meta property="og:title" content="Ijebu-Igbo Heritage — Royalty, Towns, People, Culture &amp; Food of Ijebu-Igbo" />
+    <meta property="og:description" content="Everything Ijebu-Igbo in one place: the Orimolusi and seven Town Obas, the seven towns, people and heroes, festivals, food, culture and places, past, present and future." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/logo.png" />
     <meta property="og:url" content="https://ijebu-igbo-heritage.example" />
     <meta property="og:site_name" content="Ijebu-Igbo Heritage" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ijebu-Igbo Heritage — The Orimolusi, the Seven Towns & Their History" />
-    <meta name="twitter:description" content="A living archive of Ijebu-Igbo — its Orimolusi, its seven Town Obas and the history that connects them." />
+    <meta name="twitter:title" content="Ijebu-Igbo Heritage — Royalty, Towns, People, Culture &amp; Food of Ijebu-Igbo" />
+    <meta name="twitter:description" content="Everything Ijebu-Igbo in one place: the Orimolusi and seven Town Obas, the seven towns, people and heroes, festivals, food, culture and places, past, present and future." />
     <meta name="twitter:image" content="/logo.png" />
 
     <!-- Fonts: preconnect + non-blocking stylesheet (swap) -->
@@ -41,6 +41,16 @@
     <link rel="preload" as="image" type="image/webp" href="/images/hero/heritage-banner-1200.webp" media="(min-width: 768px)"
       imagesrcset="/images/hero/heritage-banner-800.webp 800w, /images/hero/heritage-banner-1200.webp 1200w, /images/hero/heritage-banner-1774.webp 1774w"
       imagesizes="106vw" />
+    <script>
+      /* Theme before first paint: saved choice, else the system preference. */
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.classList.toggle("dark", t === "dark");
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
   <body>

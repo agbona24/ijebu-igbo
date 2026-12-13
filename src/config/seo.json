@@ -5,13 +5,13 @@
   "twitterCard": "summary_large_image",
   "routes": {
     "/": {
-      "title": "Ijebu-Igbo Heritage — The Orimolusi, the Seven Towns & Their History",
-      "description": "A living archive of Ijebu-Igbo, Ogun State — the Orimolusi paramount stool, the seven Town Obas, and the history, places and people of this Yoruba kingdom.",
-      "image": "/images/hero/orimolusi-portrait-1200.webp"
+      "title": "Ijebu-Igbo Heritage — Royalty, Towns, People, Culture & Food of Ijebu-Igbo",
+      "description": "Everything Ijebu-Igbo in one place: the Orimolusi and seven Town Obas, the seven towns, people and heroes, festivals, food, culture and places, past, present and future.",
+      "image": "/images/hero/heritage-banner-1200.webp"
     },
     "/about": {
-      "title": "About This Archive | Ijebu-Igbo Heritage",
-      "description": "Why this archive exists: a free, growing record of Ijebu-Igbo's Orimolusi, its seven Town Obas, and the town's history for anyone tracing their roots."
+      "title": "About Ijebu-Igbo Heritage — Everything Ijebu-Igbo, Past, Present & Future",
+      "description": "Why Ijebu-Igbo Heritage exists: one free, growing home for the kingdom's royalty, towns, people, culture, food, heroes and places, built with the community."
     },
     "/heritage": {
       "title": "Ijebu-Igbo Heritage: Orimolusi, Council of Obas & History",
@@ -24,16 +24,17 @@
       "image": "/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp"
     },
     "/contact": {
-      "title": "Contact | Ijebu-Igbo Heritage",
+      "title": "Contact Ijebu-Igbo Heritage",
       "description": "Get in touch with the Ijebu-Igbo Heritage archive — corrections, contributions, and general enquiries."
     },
     "/blog": {
       "title": "Heritage Library — Ijebu-Igbo History, Kingship & Culture",
-      "description": "The Ijebu-Igbo Heritage Library: articles on the history of Ijebu-Igbo, the Orimolusi and Town Obas, chieftaincy, landmarks, personalities, culture and oral history."
+      "description": "The Ijebu-Igbo Heritage Library: articles on history, the Orimolusi and Town Obas, chieftaincy, people, festivals, culture, food, landmarks and travel."
     },
     "/tourism": {
-      "title": "Visit Ijebu-Igbo: Attractions & Landmarks",
-      "description": "Things to do in Ijebu-Igbo, Ogun State — top landmarks, heritage sites, and tourism tips for visitors."
+      "title": "Notable Places of Interest in Ijebu-Igbo — Landmarks, Institutions & Heritage Sites",
+      "description": "Landmarks, heritage sites, institutions, places to stay and eat, and community spaces across the towns of Ijebu-Igbo, with a travel guide for visitors.",
+      "image": "/images/places/ijebu-igbo-arch-sunset-1200.webp"
     },
     "/ojowo": {
       "title": "Ojowo, Ijebu Igbo — Olokine of Ojowo | Heritage",
@@ -81,7 +82,7 @@
       "image": "/images/ijebu-igbo-council-of-obas.webp"
     },
     "/history": {
-      "title": "History & Culture of Ijebu-Igbo — A Historical Timeline",
+      "title": "History of Ijebu-Igbo — A Historical Timeline",
       "description": "The documented history of Ijebu-Igbo from the founding at Oke-Tako to the restoration of the Orimolusi throne — milestones, personalities, towns and culture.",
       "image": "/images/hero/oba-adeboye-640.webp"
     },
@@ -134,6 +135,16 @@
       "title": "Late Oba Joel Adeboye — Orimolusi of Ijebu-Igbo (1947–1955) | Ijebu-Igbo Heritage",
       "description": "Late Oba Joel Adeboye, Orimolusi of Ijebu-Igbo 1947–1955 and the architect of modern Ijebu-Igbo: biography, contributions and legacy.",
       "image": "/images/oba-adeboye-2.webp"
+    },
+    "/culture": {
+      "title": "Culture of Ijebu-Igbo — Festivals, Oriki, Food & Traditions",
+      "description": "Ojude Oba and Agemo, oriki and proverbs, royal attire and drumming, faith, age-grade clubs and the markets and food of Ijebu-Igbo.",
+      "image": "/images/oke-sopen/iledi-osugbo-ibile.webp"
+    },
+    "/people": {
+      "title": "People of Ijebu-Igbo — Founders, Leaders & Notable Figures",
+      "description": "The founders, people, chiefs, women leaders, schools and notable sons and daughters of Ijebu-Igbo's seven towns.",
+      "image": "/images/oke-sopen/obada-market.webp"
     }
   }
 }

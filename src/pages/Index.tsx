@@ -1,6 +1,9 @@
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
+import ExplorePortal from "@/components/home/ExplorePortal";
+import CultureFestivals from "@/components/home/CultureFestivals";
+import PeopleSection from "@/components/home/PeopleSection";
 import KingdomIntro from "@/components/home/KingdomIntro";
 import SevenTowns from "@/components/home/SevenTowns";
 import OrimolusiFeature from "@/components/home/OrimolusiFeature";
@@ -53,14 +56,17 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/" image="/images/hero/orimolusi-portrait-1200.webp" jsonLd={[SITE_JSONLD, HOME_FAQ_JSONLD]} />
+      <Seo path="/" image="/images/hero/heritage-banner-1200.webp" jsonLd={[SITE_JSONLD, HOME_FAQ_JSONLD]} />
       <main id="main">
         <Hero />
+        <ExplorePortal />
         <KingdomIntro />
         <SevenTowns />
         <OrimolusiFeature />
         <SevenObas />
+        <CultureFestivals />
         <HistoryJourney />
+        <PeopleSection />
         <ArchiveTeaser />
         <LibraryTeaser />
         <ContributeSection />

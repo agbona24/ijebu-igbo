@@ -3,12 +3,13 @@ import { ArrowUpRight } from "lucide-react";
 import { TOWNS } from "@/data/towns";
 
 const EXPLORE = [
-  { label: "Our Heritage", href: "/heritage" },
-  { label: "The Obas", href: "/obas" },
-  { label: "History & Culture", href: "/history" },
+  { label: "Royalty & Obas", href: "/obas" },
+  { label: "History", href: "/history" },
+  { label: "Culture & Festivals", href: "/culture" },
+  { label: "People & Leaders", href: "/people" },
+  { label: "Places of Interest", href: "/tourism" },
   { label: "Gallery", href: "/gallery" },
   { label: "Heritage Library", href: "/blog" },
-  { label: "Visit Ijebu-Igbo", href: "/tourism" },
 ];
 
 const ARCHIVE = [
@@ -51,8 +52,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/55">
-              A free, growing record of the Orimolusi, the seven Town Obas, and the history, places and people of
-              Ijebu-Igbo — Ijebu-North, Ogun State, Nigeria.
+              Everything Ijebu-Igbo in one place: its royalty, towns, people, culture, food and places, past,
+              present and future. Ijebu-North, Ogun State, Nigeria.
             </p>
           </div>
 

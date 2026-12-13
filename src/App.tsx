@@ -39,6 +39,8 @@ const TownsPage = lazy(() => import("./pages/TownsPage.tsx"));
 const ObasPage = lazy(() => import("./pages/ObasPage.tsx"));
 const ObaProfilePage = lazy(() => import("./pages/ObaProfilePage.tsx"));
 const HistoryPage = lazy(() => import("./pages/HistoryPage.tsx"));
+const CulturePage = lazy(() => import("./pages/CulturePage"));
+const PeoplePage = lazy(() => import("./pages/PeoplePage"));
 const ContributePage = lazy(() => import("./pages/ContributePage.tsx"));
 
 const queryClient = new QueryClient();
@@ -73,6 +75,8 @@ const App = () => (
           <Route path="/obas"          element={<ObasPage />} />
           <Route path="/obas/:slug"    element={<ObaProfilePage />} />
           <Route path="/history"       element={<HistoryPage />} />
+          <Route path="/culture"       element={<CulturePage />} />
+          <Route path="/people"        element={<PeoplePage />} />
           <Route path="/contribute"    element={<ContributePage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*"            element={<NotFound />} />

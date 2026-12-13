@@ -148,14 +148,14 @@ export default function SearchModal({ open, onOpenChange }: Props) {
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 bg-black/50 z-[60]"
+            className="fixed inset-0 bg-black/50 z-[75]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => onOpenChange(false)}
           />
 
-          <div className="fixed inset-0 z-[61] flex items-start justify-center pt-[12vh] px-4 pointer-events-none">
+          <div className="fixed inset-0 z-[76] flex items-start justify-center pt-[12vh] px-4 pointer-events-none">
             <motion.div
               className="w-full max-w-xl pointer-events-auto"
               initial={{ opacity: 0, scale: 0.95, y: -16 }}
