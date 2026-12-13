@@ -326,12 +326,12 @@ export default function OkeSopenKingdomPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/oke-sopen" />
+      <Seo path="/towns/oke-sopen" />
 
       <PageHero
         eyebrow={`Town ${town.numeral} · ${town.institution}`}
         title={town.name}
-        crumbs={[{ label: "Seven Towns", to: "/towns" }, { label: town.name }]}
+        crumbs={[{ label: "Seven Towns", to: "/explore/towns" }, { label: town.name }]}
         intro={<p>Home of the Sopenlukale, political and commercial headquarters of Ijebu-North, and the only seat the Oba Orimolusi has ever held — at Oke-Tako.</p>}
         image={{ src: town.image, alt: town.imageAlt, position: town.imagePosition, crop: town.imageCrop }}
       >

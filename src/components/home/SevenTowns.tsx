@@ -75,7 +75,7 @@ export default function SevenTowns({ showHeader = true }: { showHeader?: boolean
             eyebrow="The Seven Towns"
             title={<span id="towns-title">Seven towns, one kingdom</span>}
             intro="Five hunting camps became the founding towns of Ijebu-Igbo. Two more have since been raised to Obaship. Each keeps its own Oba, chiefs, quarters and memory."
-            action={{ to: "/towns", label: "All seven towns" }}
+            action={{ to: "/explore/towns", label: "All seven towns" }}
           />
         )}
 

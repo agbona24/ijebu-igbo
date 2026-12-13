@@ -66,7 +66,7 @@ export default function TopicHub({
           <div className="container-main">
             <p className="text-sm text-muted-foreground">
               Looking for something else? Browse the full{" "}
-              <Link to="/blog" className="link-gold text-foreground">Heritage Library</Link> or the{" "}
+              <Link to="/library" className="link-gold text-foreground">Heritage Library</Link> or the{" "}
               <Link to="/gallery" className="link-gold text-foreground">archive in pictures</Link>.
             </p>
           </div>

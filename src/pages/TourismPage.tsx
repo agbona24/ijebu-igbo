@@ -41,7 +41,7 @@ const TRAVEL = BLOG_POSTS.filter((p) => p.category === "Travel Guide").slice(0, 
 
 function PlaceCard({ place }: { place: Place }) {
   const Icon = ICONS[place.category];
-  const more = place.article ? `/blog/${place.article}` : place.href;
+  const more = place.article ? `/library/${place.article}` : place.href;
   return (
     <article className="group flex h-full flex-col overflow-hidden border border-foreground/10 bg-card shadow-[0_1px_0_rgba(0,0,0,0.02)] transition-shadow duration-500 hover:shadow-[0_24px_50px_-24px_rgba(23,21,19,0.35)] sm:flex-row">
       <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-surface sm:aspect-auto sm:w-[46%]">
@@ -124,7 +124,7 @@ export default function TourismPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/tourism" />
+      <Seo path="/explore/places" />
 
       <main id="main">
         <BannerHero
@@ -249,7 +249,7 @@ export default function TourismPage() {
                   <p className="label-accent">Travel guide</p>
                   <h2 id="plan-title" className="heading-section">Plan your visit</h2>
                 </div>
-                <Link to="/blog?category=Travel%20Guide" className="link-gold text-foreground">All travel guides</Link>
+                <Link to="/library?category=Travel%20Guide" className="link-gold text-foreground">All travel guides</Link>
               </Reveal>
               <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
                 {TRAVEL.map((p) => (
@@ -273,7 +273,7 @@ export default function TourismPage() {
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Email updates are coming soon. Until then, new stories and records appear first in the{" "}
-                  <Link to="/blog" className="link-gold text-foreground">Heritage Library</Link>.
+                  <Link to="/library" className="link-gold text-foreground">Heritage Library</Link>.
                 </p>
               </div>
             </div>

@@ -16,7 +16,7 @@ export default function HeritagePage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/heritage" image="/images/ijebu-traditional-council-chart.webp" />
+      <Seo path="/royal/institutions" image="/images/ijebu-traditional-council-chart.webp" />
       <main id="main">
         <PageHero
           eyebrow="Our Heritage"
@@ -32,7 +32,7 @@ export default function HeritagePage() {
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
             <a href="#hierarchy" className="btn-primary">The ruling hierarchy <ArrowRight size={15} aria-hidden /></a>
-            <Link to="/history" className="link-gold self-start py-2 text-ivory hover:text-gold-light sm:self-auto">The historical journey</Link>
+            <Link to="/heritage/timeline" className="link-gold self-start py-2 text-ivory hover:text-gold-light sm:self-auto">The historical journey</Link>
           </div>
         </PageHero>
 
@@ -47,7 +47,7 @@ export default function HeritagePage() {
               eyebrow="Town Profiles"
               title={<span id="town-profiles">Explore each town</span>}
               intro="History, chiefs, oriki, anthems, calendars and past rulers — as each town has recorded them."
-              action={{ to: "/towns", label: "The seven towns" }}
+              action={{ to: "/explore/towns", label: "The seven towns" }}
             />
             <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {TOWNS.map((t, i) => (
@@ -69,12 +69,12 @@ export default function HeritagePage() {
               eyebrow="The Historical Journey"
               title={<span id="journey">Five chapters of history</span>}
               intro="From the founding at Oke-Tako to the restoration of the Orimolusi throne in 2022."
-              action={{ to: "/history", label: "Explore the full timeline" }}
+              action={{ to: "/heritage/timeline", label: "Explore the full timeline" }}
             />
             <ol className="grid grid-cols-2 border-t border-white/10 sm:grid-cols-3 lg:grid-cols-5">
               {ERAS.map((era, i) => (
                 <li key={era.name} className="border-b border-white/10 py-6 pr-4 lg:border-b-0">
-                  <Link to={`/history#${era.name.toLowerCase().replace(/\s+/g, "-")}`} className="group block">
+                  <Link to={`/heritage/timeline#${era.name.toLowerCase().replace(/\s+/g, "-")}`} className="group block">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-light">Chapter {["I", "II", "III", "IV", "V"][i]}</span>
                     <span className="mt-2 block font-display text-2xl text-ivory group-hover:text-gold-light">{era.name}</span>
                     <span className="mt-1 block text-sm text-white/55 tabular-nums">{era.span}</span>

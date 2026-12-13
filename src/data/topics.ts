@@ -73,10 +73,10 @@ export const CULTURE_SHELVES: TopicShelf[] = [
     intro: "Markets and the women traders who run them have long fed the kingdom.",
     slugs: ["market-economy-women-traders-ijebu-igbo"],
     places: [
-      { name: "Obada Market", image: "/images/oke-sopen/obada-market.webp", note: "Oke-Sopen", href: "/oke-sopen" },
-      { name: "Aroso Food Empire", image: "/images/oke-sopen/aroso-food-empire.webp", note: "Oke-Sopen", href: "/oke-sopen" },
-      { name: "Chicken & Co", image: "/images/oke-sopen/chicken-and-co.webp", note: "Oke-Sopen", href: "/oke-sopen" },
-      { name: "Sweet World Foods Lounge & Restaurant", image: "/images/oke-sopen/sweet-word-food.webp", note: "Oke-Sopen", href: "/oke-sopen" },
+      { name: "Obada Market", image: "/images/oke-sopen/obada-market.webp", note: "Oke-Sopen", href: "/towns/oke-sopen" },
+      { name: "Aroso Food Empire", image: "/images/oke-sopen/aroso-food-empire.webp", note: "Oke-Sopen", href: "/towns/oke-sopen" },
+      { name: "Chicken & Co", image: "/images/oke-sopen/chicken-and-co.webp", note: "Oke-Sopen", href: "/towns/oke-sopen" },
+      { name: "Sweet World Foods Lounge & Restaurant", image: "/images/oke-sopen/sweet-word-food.webp", note: "Oke-Sopen", href: "/towns/oke-sopen" },
     ],
     empty: {
       title: "Recipes and food traditions are still being documented",
@@ -137,7 +137,7 @@ export const EXPLORE: Topic[] = [
   {
     key: "royalty",
     label: "Royalty & Obas",
-    href: "/obas",
+    href: "/royal/obas",
     blurb: "The Orimolusi, seven Town Obas and the council that binds them.",
     image: "/images/hero/orimolusi-portrait-480.webp",
     imageAlt: "Oba Lawrence Jaiyeoba Adebajo, the Orimolusi of Ijebu-Igbo",
@@ -146,7 +146,7 @@ export const EXPLORE: Topic[] = [
   {
     key: "towns",
     label: "The Seven Towns",
-    href: "/towns",
+    href: "/explore/towns",
     blurb: "Oke-Sopen, Ojowo, Atikori, Oke-Agbo, Japara, Imope-Ijebu and Aparaki.",
     image: "/images/oke-sopen/royal-archway-oba-sopenlukale.webp",
     imageAlt: "The royal archway in Oke-Sopen",
@@ -154,7 +154,7 @@ export const EXPLORE: Topic[] = [
   {
     key: "history",
     label: "History",
-    href: "/history",
+    href: "/heritage/timeline",
     blurb: "From five hunting camps to a kingdom of seven towns.",
     image: "/images/oba-adeboye.webp",
     imageAlt: "Archival portrait of Oba Joel Adeboye",
@@ -163,7 +163,7 @@ export const EXPLORE: Topic[] = [
   {
     key: "culture",
     label: "Culture & Traditions",
-    href: "/culture",
+    href: "/heritage/culture",
     blurb: "Oriki, dress, drumming, faith and the Osugbo.",
     image: "/images/oke-sopen/iledi-osugbo-ibile.webp",
     imageAlt: "Iledi Osugbo Ibile, Oke-Sopen",
@@ -171,7 +171,7 @@ export const EXPLORE: Topic[] = [
   {
     key: "festivals",
     label: "Festivals",
-    href: "/culture#festivals",
+    href: "/heritage/culture#festivals",
     blurb: "Ojude Oba, Agemo and the coronation rites.",
     image: "/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp",
     imageAlt: "Ojude Oba 2026 celebrations",
@@ -189,7 +189,7 @@ export const EXPLORE: Topic[] = [
   {
     key: "food",
     label: "Food & Markets",
-    href: "/culture#food",
+    href: "/heritage/culture#food",
     blurb: "Obada Market, women traders and the Ijebu-Igbo table.",
     image: "/images/oke-sopen/obada-market.webp",
     imageAlt: "Obada Market, Oke-Sopen",
@@ -198,7 +198,7 @@ export const EXPLORE: Topic[] = [
   {
     key: "visit",
     label: "Visit Ijebu-Igbo",
-    href: "/tourism",
+    href: "/explore/places",
     blurb: "Getting there, where to stay and what to see.",
     image: "/images/oke-sopen/abidap-hotel.webp",
     imageAlt: "Abidap Hotel, Oke-Sopen",

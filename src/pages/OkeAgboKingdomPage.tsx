@@ -40,12 +40,12 @@ export default function OkeAgboKingdomPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/oke-agbo" />
+      <Seo path="/towns/oke-agbo" />
 
       <PageHero
         eyebrow={`Town ${town.numeral} · ${town.institution}`}
         title={town.name}
-        crumbs={[{ label: "Seven Towns", to: "/towns" }, { label: town.name }]}
+        crumbs={[{ label: "Seven Towns", to: "/explore/towns" }, { label: town.name }]}
         intro={<p>Home of the Bejeroku, one of the five founding quarters of Ijebu-Igbo.</p>}
         image={{ src: town.image, alt: town.imageAlt, position: town.imagePosition, crop: town.imageCrop }}
       >

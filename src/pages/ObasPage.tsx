@@ -30,7 +30,7 @@ export default function ObasPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/obas" image="/images/ijebu-igbo-council-of-obas.webp" jsonLd={JSONLD} />
+      <Seo path="/royal/obas" image="/images/ijebu-igbo-council-of-obas.webp" jsonLd={JSONLD} />
       <main id="main">
         <PageHero
           eyebrow="The Obas"
@@ -47,7 +47,7 @@ export default function ObasPage() {
               eyebrow="The Council of Obas"
               title={<span id="town-obas">The seven Town Obas</span>}
               intro="Profiles are built from the records each town has shared. Where a biography is not yet documented, we say so — and invite those who know to help complete it."
-              action={{ to: "/heritage", label: "The full ruling hierarchy" }}
+              action={{ to: "/royal/institutions", label: "The full ruling hierarchy" }}
             />
             <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
               {TOWN_OBAS.map((oba, i) => (
@@ -74,7 +74,7 @@ export default function ObasPage() {
                 Every Town Oba is styled His Royal Highness (HRH). The honorific His Royal Majesty (HRM) is reserved
                 exclusively for the Orimolusi and the Awujale of Ijebu-Ode.
               </p>
-              <Link to="/blog/seven-town-obas-of-ijebu-igbo" className="link-gold mt-8 text-foreground">
+              <Link to="/library/seven-town-obas-of-ijebu-igbo" className="link-gold mt-8 text-foreground">
                 Read: The seven Town Obas <ArrowRight size={14} aria-hidden />
               </Link>
             </Reveal>

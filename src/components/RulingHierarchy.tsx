@@ -424,7 +424,7 @@ export default function RulingHierarchy() {
           ].map((king, i) => (
             <Link
               key={i}
-              to={`/heritage/orimolusi/${king.slug}`}
+              to={`/royal/orimolusi/${king.slug}`}
               className="group bg-card rounded-2xl border border-border overflow-hidden shadow-sm hover:shadow-xl hover:border-accent/40 transition-all duration-300"
             >
               <div className="aspect-[3/4] overflow-hidden relative">

@@ -51,7 +51,7 @@ export default function KingProfile() {
         <main id="main" className="container-main flex min-h-[70vh] flex-col items-center justify-center pt-24 text-center">
           <p className="label-accent justify-center">The Orimolusi</p>
           <h1 className="heading-section">Profile not found</h1>
-          <Link to="/obas" className="link-gold mt-8 text-foreground">Meet the Obas <ArrowRight size={14} aria-hidden /></Link>
+          <Link to="/royal/obas" className="link-gold mt-8 text-foreground">Meet the Obas <ArrowRight size={14} aria-hidden /></Link>
         </main>
         <Footer />
       </div>
@@ -99,7 +99,7 @@ export default function KingProfile() {
         description={`${king.name}, ${king.subtitle ?? "an Orimolusi of Ijebu-Igbo"}. Read the history, reign and legacy of this Ijebu-Igbo king.`.slice(0, 155)}
         image={photos[0]?.src ?? king.photo}
         type="profile"
-        canonicalPath={`/heritage/orimolusi/${king.slug}`}
+        canonicalPath={`/royal/orimolusi/${king.slug}`}
         jsonLd={jsonLd}
       />
       <Navbar overlay />
@@ -112,7 +112,7 @@ export default function KingProfile() {
               <nav aria-label="Breadcrumb" className="mb-10 text-[11px] uppercase tracking-[0.2em] text-white/45">
                 <Link to="/" className="hover:text-gold-light">Home</Link>
                 <span className="mx-2 opacity-50">/</span>
-                <Link to="/obas" className="hover:text-gold-light">The Obas</Link>
+                <Link to="/royal/obas" className="hover:text-gold-light">The Obas</Link>
                 <span className="mx-2 opacity-50">/</span>
                 <span className="text-white/70" aria-current="page">The Orimolusi</span>
               </nav>
@@ -278,7 +278,7 @@ export default function KingProfile() {
               <ul className="border-t border-foreground/15">
                 {others.map((k) => (
                   <li key={k.slug} className="border-b border-foreground/15">
-                    <Link to={`/heritage/orimolusi/${k.slug}`} className="group flex items-center justify-between gap-4 py-5">
+                    <Link to={`/royal/orimolusi/${k.slug}`} className="group flex items-center justify-between gap-4 py-5">
                       <span>
                         <span className="block font-display text-2xl text-foreground group-hover:text-gold-ink">{k.name}</span>
                         <span className="text-sm text-muted-foreground">{k.reign}</span>
@@ -293,7 +293,7 @@ export default function KingProfile() {
               <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                 {TOWN_OBAS.map((o) => (
                   <li key={o.slug}>
-                    <Link to={`/obas/${o.slug}`} className="font-display text-lg text-foreground hover:text-gold-ink">The {o.title}</Link>
+                    <Link to={`/royal/obas/${o.slug}`} className="font-display text-lg text-foreground hover:text-gold-ink">The {o.title}</Link>
                   </li>
                 ))}
               </ul>
@@ -306,7 +306,7 @@ export default function KingProfile() {
                 <ul className="border-t border-foreground/15">
                   {related.map((p) => (
                     <li key={p.slug} className="border-b border-foreground/15">
-                      <Link to={`/blog/${p.slug}`} className="group block py-5">
+                      <Link to={`/library/${p.slug}`} className="group block py-5">
                         <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{p.category}</span>
                         <span className="mt-1 block font-display text-xl font-semibold leading-snug text-foreground group-hover:text-gold-ink">{p.title}</span>
                       </Link>

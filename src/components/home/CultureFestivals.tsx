@@ -23,7 +23,7 @@ export default function CultureFestivals() {
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Feature: Ojude Oba */}
           <Reveal className="lg:col-span-5">
-            <Link to="/culture#festivals" className="group relative block overflow-hidden bg-charcoal">
+            <Link to="/heritage/culture#festivals" className="group relative block overflow-hidden bg-charcoal">
               <div className="aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5]">
                 <Img
                   src="/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp"
@@ -55,7 +55,7 @@ export default function CultureFestivals() {
               const count = posts(s.slugs).length;
               return (
                 <li key={s.id}>
-                  <Link to={`/culture#${s.id}`} className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-4 py-6 sm:py-7">
+                  <Link to={`/heritage/culture#${s.id}`} className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-4 py-6 sm:py-7">
                     <span className="pt-1 text-[11px] font-semibold tracking-[0.2em] text-gold-light">{String(i + 1).padStart(2, "0")}</span>
                     <span>
                       <span className="block text-[10px] font-semibold uppercase tracking-[0.26em] text-white/45">
@@ -76,7 +76,7 @@ export default function CultureFestivals() {
         </div>
 
         <div className="mt-10">
-          <Link to="/culture" className="btn-outline-light">
+          <Link to="/heritage/culture" className="btn-outline-light">
             Explore culture &amp; traditions <ArrowRight size={14} aria-hidden />
           </Link>
         </div>

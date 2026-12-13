@@ -25,7 +25,7 @@ export default function TownsPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/towns" image="/images/oke-sopen/royal-archway-oba-sopenlukale.webp" jsonLd={JSONLD} />
+      <Seo path="/explore/towns" image="/images/oke-sopen/royal-archway-oba-sopenlukale.webp" jsonLd={JSONLD} />
       <main id="main">
         <PageHero
           eyebrow="The Seven Towns"

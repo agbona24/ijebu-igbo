@@ -78,6 +78,11 @@ const CONTRIBUTION_PROMPTS: Record<string, string> = {
   corrections: "I would like to correct or supplement a record. Page / record concerned, and what should change (with sources if possible):\n\n",
   food: "I would like to share a food tradition or recipe. The dish, where it is made and who taught it:\n\n",
   person: "I would like to suggest a notable person from Ijebu-Igbo. Their name, town, what they are known for, and sources:\n\n",
+  business: "I would like a business listed. Name, town and address, what it does, and confirmation that the owner consents to the listing:\n\n",
+  contributor: "I would like to become a contributor. My town, what I can help with (research, photographs, translation, interviews) and how to credit me:\n\n",
+  event: "I would like to submit an event. Its name, date, place, organiser and a contact:\n\n",
+  partner: "I would like to partner with the archive. Who we are and what we propose:\n\n",
+  story: "I would like to share a story about Ijebu-Igbo. What it is about, who it concerns and where it comes from:\n\n",
   support: "I would like to support preservation work (digitising, translating, cataloguing or connecting the archive with families and palaces):\n\n",
 };
 
@@ -378,7 +383,7 @@ export default function ContactPage() {
               family histories and corrections are always welcome.
             </p>
             <Link
-              to="/heritage"
+              to="/royal/institutions"
               className="inline-flex items-center gap-2 bg-accent text-primary font-bold px-7 py-3.5 rounded-xl hover:brightness-110 transition-all shadow-lg text-sm sm:text-base"
             >
               Explore the Archive

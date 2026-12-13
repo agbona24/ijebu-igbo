@@ -29,9 +29,9 @@ const ERAS = [
     image: "/images/oba-adeboye.webp",
     position: "50% 15%",
     links: [
-      { label: "History & timeline", to: "/history" },
+      { label: "History & timeline", to: "/heritage/timeline" },
       { label: "The founders", to: "/people#founders" },
-      { label: "Past rulers of the throne", to: "/blog/past-orimolusi-kings-history" },
+      { label: "Past rulers of the throne", to: "/library/past-orimolusi-kings-history" },
     ],
   },
   {
@@ -41,9 +41,9 @@ const ERAS = [
     image: "/images/hero/orimolusi-portrait-800.webp",
     position: "50% 15%",
     links: [
-      { label: "Royalty & Obas", to: "/obas" },
-      { label: "Culture & festivals", to: "/culture" },
-      { label: "Places of interest", to: "/tourism" },
+      { label: "Royalty & Obas", to: "/royal/obas" },
+      { label: "Culture & festivals", to: "/heritage/culture" },
+      { label: "Places of interest", to: "/explore/places" },
     ],
   },
   {
@@ -53,7 +53,7 @@ const ERAS = [
     image: "/images/oke-sopen/molusi-college.webp",
     links: [
       { label: "Schools & learning", to: "/people#education" },
-      { label: "Community projects in Japara", to: "/japara" },
+      { label: "Community projects in Japara", to: "/towns/japara" },
       { label: "Add to the record", to: "/contribute" },
     ],
   },
@@ -246,7 +246,7 @@ export default function AboutPage() {
             <p className="mt-3 text-white/70">
               “Ijebu-Igbo never runs dry”: a kingdom of seven towns, one crown, and a story worth keeping for the generations to come.
             </p>
-            <Link to="/towns" className="btn-outline-light mt-8">
+            <Link to="/explore/towns" className="btn-outline-light mt-8">
               Begin with the seven towns <ArrowRight size={14} aria-hidden />
             </Link>
           </div>

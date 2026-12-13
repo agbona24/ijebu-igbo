@@ -15,21 +15,21 @@ interface SearchResult {
 const PAGES: SearchResult[] = [
   { type: "page", title: "Home", subtitle: "Ijebu-Igbo Heritage Archive", href: "/" },
   { type: "page", title: "About This Archive", subtitle: "Our story, mission and vision", href: "/about" },
-  { type: "page", title: "Heritage", subtitle: "The Orimolusi, the Council of Obas and the seven towns", href: "/heritage" },
-  { type: "page", title: "Tourism", subtitle: "Landmarks and heritage sites in Ijebu-Igbo", href: "/tourism" },
+  { type: "page", title: "Royal Institutions", subtitle: "The Orimolusi, the Council of Obas and the ruling hierarchy", href: "/royal/institutions" },
+  { type: "page", title: "Tourism", subtitle: "Landmarks and heritage sites in Ijebu-Igbo", href: "/explore/places" },
   { type: "page", title: "Gallery", subtitle: "Photos of Ijebu-Igbo's towns and festivals", href: "/gallery" },
-  { type: "page", title: "Blog", subtitle: "History, culture and kingship articles", href: "/blog" },
+  { type: "page", title: "Heritage Library", subtitle: "History, culture and kingship articles", href: "/library" },
   { type: "page", title: "Contact", subtitle: "Get in touch", href: "/contact" },
 ];
 
 const TOWNS: SearchResult[] = [
-  { type: "town", title: "Oke-Sopen", subtitle: "Seat of the Orimolusi", href: "/oke-sopen" },
-  { type: "town", title: "Atikori", subtitle: "Town Oba: Keegbo", href: "/atikori" },
-  { type: "town", title: "Japara", subtitle: "Town Oba: Abijaparako", href: "/japara" },
-  { type: "town", title: "Ojowo", subtitle: "Town Oba: Olokine", href: "/ojowo" },
-  { type: "town", title: "Oke-Agbo", subtitle: "Town Oba: Bejeroku", href: "/oke-agbo" },
-  { type: "town", title: "Imope-Ijebu", subtitle: "Town Oba: Onimope", href: "/imope-ijebu" },
-  { type: "town", title: "Aparaki", subtitle: "Town Oba: Alaparaki", href: "/aparaki" },
+  { type: "town", title: "Oke-Sopen", subtitle: "Seat of the Orimolusi", href: "/towns/oke-sopen" },
+  { type: "town", title: "Atikori", subtitle: "Town Oba: Keegbo", href: "/towns/atikori" },
+  { type: "town", title: "Japara", subtitle: "Town Oba: Abijaparako", href: "/towns/japara" },
+  { type: "town", title: "Ojowo", subtitle: "Town Oba: Olokine", href: "/towns/ojowo" },
+  { type: "town", title: "Oke-Agbo", subtitle: "Town Oba: Bejeroku", href: "/towns/oke-agbo" },
+  { type: "town", title: "Imope-Ijebu", subtitle: "Town Oba: Onimope", href: "/towns/imope-ijebu" },
+  { type: "town", title: "Aparaki", subtitle: "Town Oba: Alaparaki", href: "/towns/aparaki" },
 ];
 
 const TYPE_META: Record<string, { label: string; icon: React.ElementType; color: string }> = {
@@ -93,7 +93,7 @@ export default function SearchModal({ open, onOpenChange }: Props) {
           type: "oba",
           title: k.name,
           subtitle: k.fullTitle ?? k.hometown ?? "",
-          href: `/heritage/orimolusi/${k.slug}`,
+          href: `/royal/orimolusi/${k.slug}`,
         });
       }
     });
@@ -108,7 +108,7 @@ export default function SearchModal({ open, onOpenChange }: Props) {
           type: "post",
           title: p.title,
           subtitle: p.category,
-          href: `/blog/${p.slug}`,
+          href: `/library/${p.slug}`,
         });
       }
     });

@@ -40,7 +40,7 @@ export const TIMELINE: TimelineEntry[] = [
       "Onayelu, Ogunelegi, Princess Sopenlukale and the Agemo priest Moki establish Ijebu-Igbo from five hunting camps — “Ugbo Marun-un” — with Onayelu installed at Oke-Tako as the first Oloja Ugbo, the first Orimolusi.",
     people: ["Onayelu", "Ogunelegi", "Princess Sopenlukale", "Moki"],
     towns: ["oke-sopen", "ojowo", "atikori", "oke-agbo", "japara"],
-    link: { to: "/blog/how-orimolusi-got-its-name", label: "How the Orimolusi got its name" },
+    link: { to: "/library/how-orimolusi-got-its-name", label: "How the Orimolusi got its name" },
   },
   {
     id: "kingdom-era",
@@ -59,7 +59,7 @@ export const TIMELINE: TimelineEntry[] = [
       "Seriki Ogunsegun's Oke-Sopen army alone lifts the ceremonial left thigh of the war spoils — fixing the sharing formula still observed today: Oke-Sopen 3, Ojowo 2, Atikori 2, Oke-Agbo 2, Japara 1.",
     people: ["Seriki Ogunsegun"],
     towns: ["oke-sopen", "ojowo", "atikori", "oke-agbo", "japara"],
-    link: { to: "/blog/ijebu-igbo-sharing-formula-3-2-2-2-1", label: "The sharing formula, explained" },
+    link: { to: "/library/ijebu-igbo-sharing-formula-3-2-2-2-1", label: "The sharing formula, explained" },
   },
   {
     id: "oke-sopen-1886",
@@ -69,7 +69,7 @@ export const TIMELINE: TimelineEntry[] = [
     description: "Seriki Ogunsegun of Igbaire / Odobotu becomes the first recorded Bale of Oke-Sopen, serving until 1899.",
     people: ["Seriki Ogunsegun"],
     towns: ["oke-sopen"],
-    link: { to: "/obas/sopenlukale", label: "Rulers of Oke-Sopen" },
+    link: { to: "/royal/obas/sopenlukale", label: "Rulers of Oke-Sopen" },
   },
   {
     id: "ojowo-1896",
@@ -79,7 +79,7 @@ export const TIMELINE: TimelineEntry[] = [
     description: "Mootubo Lofi begins a twenty-eight-year tenure as Baale of Ojowo (1896 – 1924).",
     people: ["Mootubo Lofi"],
     towns: ["ojowo"],
-    link: { to: "/obas/olokine", label: "Rulers of Ojowo" },
+    link: { to: "/royal/obas/olokine", label: "Rulers of Ojowo" },
   },
   {
     id: "japara-1909",
@@ -89,7 +89,7 @@ export const TIMELINE: TimelineEntry[] = [
     description: "Chief Otesile of the Lawusi Family heads Japara. In 1929 Chief E. O. Oduyemi brings Christianity to Japara through St. Luke's (Anglican) Church.",
     people: ["Chief Otesile", "Chief E. O. Oduyemi"],
     towns: ["japara"],
-    link: { to: "/obas/abijaparako", label: "Rulers of Japara" },
+    link: { to: "/royal/obas/abijaparako", label: "Rulers of Japara" },
   },
   {
     id: "crown-1942",
@@ -108,7 +108,7 @@ export const TIMELINE: TimelineEntry[] = [
       "Born Joel Sowunmi Sonuga in 1909, Oba Joel Adeboye becomes Orimolusi — the first formally educated king in Ijebu-Igbo's history. A Town Planning Authority follows in 1948.",
     people: ["Oba Joel Adeboye"],
     image: { src: "/images/hero/oba-adeboye-640.webp", alt: "Late Oba Joel Adeboye, Orimolusi of Ijebu-Igbo 1947–1955", position: "50% 20%" },
-    link: { to: "/heritage/orimolusi/adeboye", label: "Read his profile" },
+    link: { to: "/royal/orimolusi/adeboye", label: "Read his profile" },
   },
   {
     id: "markets-1949",
@@ -137,7 +137,7 @@ export const TIMELINE: TimelineEntry[] = [
     description:
       "Oba Joel Adeboye is elected the first Chairman of the Ijebu Divisional Council and brings electricity to Ijebu-Igbo. On 21 September 1955, returning from the London Cocoa Alliance Conference, he dies in the BOAC Argonaut crash at Idris Airport, Tripoli.",
     people: ["Oba Joel Adeboye"],
-    link: { to: "/heritage/orimolusi/adeboye", label: "His legacy" },
+    link: { to: "/royal/orimolusi/adeboye", label: "His legacy" },
   },
   {
     id: "independence",
@@ -176,7 +176,7 @@ export const TIMELINE: TimelineEntry[] = [
     people: ["Oba (Dr.) M. A. Yusuf"],
     towns: ["oke-sopen"],
     image: { src: "/images/oke-sopen/oba-sopenlukale-mufutau-adesesan-yusuf.webp", alt: "Oba (Dr.) M. A. Yusuf, the Sopenlukale of Oke-Sopen", position: "50% 20%" },
-    link: { to: "/obas/sopenlukale", label: "Profile of the Sopenlukale" },
+    link: { to: "/royal/obas/sopenlukale", label: "Profile of the Sopenlukale" },
   },
   {
     id: "olokine-2019",
@@ -186,7 +186,7 @@ export const TIMELINE: TimelineEntry[] = [
     description: "Oba Abdulrasheed Abayomi Banjo, PhD, Akereburu, Orilonise I, begins his reign as the Olokine of Ojowo.",
     people: ["Oba Abdulrasheed Abayomi Banjo"],
     towns: ["ojowo"],
-    link: { to: "/obas/olokine", label: "Profile of the Olokine" },
+    link: { to: "/royal/obas/olokine", label: "Profile of the Olokine" },
   },
   {
     id: "orimolusi-2022",
@@ -197,7 +197,7 @@ export const TIMELINE: TimelineEntry[] = [
       "Oba Lawrence Jaiyeoba Adedeji Adebajo, Ojuromi VI, is installed as Orimolusi of Ijebu-Igbo, ending twenty-eight years of vacancy.",
     people: ["Oba Lawrence Jaiyeoba Adebajo"],
     image: { src: "/images/hero/orimolusi-portrait-800.webp", alt: "Oba Lawrence Jaiyeoba Adebajo, the reigning Orimolusi of Ijebu-Igbo", position: "50% 15%" },
-    link: { to: "/heritage/orimolusi/jaiyeoba-adebajo", label: "Profile of the Orimolusi" },
+    link: { to: "/royal/orimolusi/jaiyeoba-adebajo", label: "Profile of the Orimolusi" },
   },
   {
     id: "seven-obas",
@@ -208,7 +208,7 @@ export const TIMELINE: TimelineEntry[] = [
       "Imope-Ijebu and Aparaki, long led by Olori-Ilu, are recognised as Ijebu-Igbo's newest Town Obaships — bringing the Town Obas under the Orimolusi to seven.",
     towns: ["imope-ijebu", "aparaki"],
     image: { src: "/images/ijebu-igbo-council-of-obas.webp", alt: "The Ijebu-Igbo Council of Obas" },
-    link: { to: "/obas", label: "Meet the Obas" },
+    link: { to: "/royal/obas", label: "Meet the Obas" },
   },
   {
     id: "ojude-oba-2026",

@@ -23,12 +23,12 @@ export default function ImopeIjebuPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/imope-ijebu" />
+      <Seo path="/towns/imope-ijebu" />
 
       <PageHero
         eyebrow={`Town ${town.numeral} · ${town.institution}`}
         title={town.name}
-        crumbs={[{ label: "Seven Towns", to: "/towns" }, { label: town.name }]}
+        crumbs={[{ label: "Seven Towns", to: "/explore/towns" }, { label: town.name }]}
         intro={<p>Home of the Onimope, one of the towns under the Orimolusi of Ijebu-Igbo.</p>}
         image={{ src: town.image, alt: town.imageAlt, position: town.imagePosition, crop: town.imageCrop }}
       >

@@ -235,12 +235,12 @@ export default function OjowoKingdomPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/ojowo" />
+      <Seo path="/towns/ojowo" />
 
       <PageHero
         eyebrow={`Town ${town.numeral} · ${town.institution}`}
         title={town.name}
-        crumbs={[{ label: "Seven Towns", to: "/towns" }, { label: town.name }]}
+        crumbs={[{ label: "Seven Towns", to: "/explore/towns" }, { label: town.name }]}
         intro={<p>The most westerly of Ijebu-Igbo's five urban settlements — the place where the sun sets.</p>}
         image={{ src: town.image, alt: town.imageAlt, position: town.imagePosition, crop: town.imageCrop }}
       >

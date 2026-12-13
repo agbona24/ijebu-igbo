@@ -7,104 +7,48 @@ import SearchModal from "@/components/SearchModal";
 import { useLang } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import { TOWNS } from "@/data/towns";
+import { navPages, sectionOf, SECTIONS } from "@/lib/sitemap";
 
 type SubLink = { label: string; href: string; note?: string };
 type NavItem = {
+  key: string;
   label: string;
   href: string;
   match: (path: string) => boolean;
   /** Dropdown on desktop, nested list in the mobile menu. */
-  children?: SubLink[];
+  children: SubLink[];
   feature?: { title: string; body: string; image: string; position?: string };
 };
 
-const TOWN_PATHS = ["/towns", ...TOWNS.map((t) => t.slug)];
-
-export const NAV_LINKS: NavItem[] = [
-  {
-    label: "Royalty",
-    href: "/obas",
-    match: (p) => p.startsWith("/obas") || p.startsWith("/heritage/orimolusi") || p === "/heritage",
-    children: [
-      { label: "The Orimolusi", href: "/heritage/orimolusi/jaiyeoba-adebajo", note: "The paramount ruler" },
-      { label: "The Seven Town Obas", href: "/obas", note: "Profiles of each royal father" },
-      { label: "Ruling hierarchy", href: "/heritage#hierarchy", note: "Orimolusi, Obas and Baales" },
-      { label: "Our heritage", href: "/heritage", note: "The kingdom and its institutions" },
-    ],
-    feature: {
-      title: "One Crown",
-      body: "The Orimolusi presides over seven Town Obas from Oke-Tako, Oke-Sopen.",
-      image: "/images/hero/orimolusi-portrait-480.webp",
-      position: "50% 15%",
-    },
-  },
-  {
-    label: "Towns",
-    href: "/towns",
-    match: (p) => TOWN_PATHS.includes(p),
-    children: [
-      ...TOWNS.map((t) => ({ label: t.name, href: t.slug, note: `${t.numeral} · ${t.oba.title}` })),
-      { label: "All seven towns", href: "/towns" },
-    ],
-  },
-  { label: "History", href: "/history", match: (p) => p.startsWith("/history") },
-  {
-    label: "Culture",
-    href: "/culture",
-    match: (p) => p.startsWith("/culture"),
-    children: [
-      { label: "Festivals", href: "/culture#festivals", note: "Ojude Oba, Agemo, coronations" },
-      { label: "Oriki & language", href: "/culture#language", note: "Praise poetry, proverbs, dialect" },
-      { label: "Dress & music", href: "/culture#arts", note: "Attire, drumming, ceremony" },
-      { label: "Faith & society", href: "/culture#society", note: "Religion, Osugbo, age grades" },
-      { label: "Food & markets", href: "/culture#food", note: "The Ijebu-Igbo table" },
-    ],
-    feature: {
-      title: "Ojude Oba",
-      body: "Sons and daughters come home to honour the Orimolusi.",
-      image: "/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp",
-      position: "50% 30%",
-    },
-  },
-  {
-    label: "People",
-    href: "/people",
-    match: (p) => p.startsWith("/people"),
-    children: [
-      { label: "The people", href: "/people#the-people", note: "Character, origins, population" },
-      { label: "Notable people", href: "/people#notable", note: "Sons and daughters of the towns" },
-      { label: "The founders", href: "/people#founders", note: "Ogunelegi and Princess Sopenlukale" },
-      { label: "Chiefs & civic life", href: "/people#leadership", note: "Women leaders, chiefs, local government" },
-      { label: "Schools", href: "/people#education", note: "Molusi College and more" },
-    ],
-  },
-  {
-    label: "Places",
-    href: "/tourism",
-    match: (p) => p === "/tourism",
-    children: [
-      { label: "All places of interest", href: "/tourism", note: "Landmarks across the towns" },
-      { label: "Culture & heritage sites", href: "/tourism?category=Culture+%26+Heritage", note: "Palaces, shrines, colonial relics" },
-      { label: "Landmarks", href: "/tourism?category=Landmarks", note: "Town hall, churches, mosques" },
-      { label: "Institutions", href: "/tourism?category=Institutions", note: "Schools, courts, civic offices" },
-      { label: "Stay & eat", href: "/tourism?category=Recreation", note: "Hotels, halls, restaurants" },
-      { label: "Travel guide", href: "/blog?category=Travel+Guide", note: "Getting there and getting around" },
-    ],
-    feature: {
-      title: "Places of Interest",
-      body: "Landmarks, institutions and heritage sites of Ijebu-Igbo.",
-      image: "/images/places/ijebu-igbo-arch-sunset-800.webp",
-      position: "78% 50%",
-    },
-  },
-  { label: "Gallery", href: "/gallery", match: (p) => p.startsWith("/gallery") },
-  { label: "Library", href: "/blog", match: (p) => p.startsWith("/blog") },
+const PEOPLE_LINKS: SubLink[] = [
+  { label: "Heroes & Legends", href: "/people/heroes", note: "Founders and pioneers" },
+  { label: "Politicians", href: "/people/politicians", note: "Public service, factual and non-partisan" },
+  { label: "Notable People", href: "/people", note: "The full directory" },
+  { label: "Leaders", href: "/people/community-leaders", note: "Community and civic leaders" },
+  { label: "Women of Impact", href: "/people/women-of-impact", note: "Women who shaped the towns" },
+  { label: "Achievers", href: "/people/youth-achievers", note: "The next generation" },
 ];
+
+const FEATURE_POSITION: Record<string, string> = { royal: "50% 15%", people: "50% 30%", stories: "50% 30%" };
+
+/** Header menus, built from the sections in src/config/sitemap.json. */
+export const NAV_LINKS: NavItem[] = SECTIONS.map((s) => ({
+  key: s.key,
+  label: s.label,
+  href: s.path,
+  match: (p: string) =>
+    sectionOf(p)?.key === s.key || (s.key === "explore" && p.startsWith("/towns/")) || (s.key === "royal" && p.startsWith("/royal/")),
+  children:
+    s.key === "people"
+      ? PEOPLE_LINKS
+      : [{ label: "Overview", href: s.path, note: s.tagline }, ...navPages(s).map((p) => ({ label: p.title, href: p.path, note: p.note }))],
+  feature: { title: s.title, body: s.intro, image: s.image, position: FEATURE_POSITION[s.key] },
+}));
 
 const SECONDARY_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About the Archive", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Editorial policy", href: "/about/editorial-policy" },
 ];
 
 /**
@@ -188,8 +132,8 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
 
           {/* Desktop links */}
           <nav aria-label="Primary" className="hidden xl:block">
-            <ul className="flex items-center gap-6 2xl:gap-8">
-              {NAV_LINKS.map((l) => {
+            <ul className="flex items-center gap-5 2xl:gap-7">
+              {NAV_LINKS.map((l, idx) => {
                 const active = l.match(pathname);
                 return (
                   <li
@@ -219,7 +163,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                         aria-hidden
                       />
                     </Link>
-                    {l.children && (l.label === "Towns" ? <TownsPanel /> : <MegaPanel item={l} />)}
+                    {l.key === "explore" ? <ExplorePanel item={l} /> : <MegaPanel item={l} align={idx < 2 ? "left" : idx >= NAV_LINKS.length - 3 ? "right" : "center"} />}
                   </li>
                 );
               })}
@@ -231,7 +175,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
             <button
               type="button"
               onClick={() => setLang(lang === "en" ? "yo" : "en")}
-              className="hidden sm:flex tap-target text-[11px] font-semibold tracking-[0.18em] text-white/70 hover:text-white"
+              className="hidden sm:flex xl:hidden 2xl:flex tap-target text-[11px] font-semibold tracking-[0.18em] text-white/70 hover:text-white"
               aria-label={lang === "en" ? "Switch language to Yoruba" : "Switch language to English"}
             >
               <span className={lang === "en" ? "text-white" : "opacity-50"}>EN</span>
@@ -264,7 +208,8 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                   : "border-[hsl(var(--gold)/0.6)] text-gold-light hover:bg-accent hover:text-royal",
               )}
             >
-              Contribute <ArrowUpRight size={13} aria-hidden />
+              <span className="2xl:hidden">Contribute</span>
+              <span className="hidden 2xl:inline">Contribute to Heritage</span> <ArrowUpRight size={13} aria-hidden />
             </Link>
             <button
               ref={menuButtonRef}
@@ -349,10 +294,10 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                                 animate={{ height: "auto", opacity: 1 }}
                                 exit={{ height: 0, opacity: 0 }}
                                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                                className={cn("overflow-hidden pl-10", l.label === "Towns" && "grid grid-cols-2 gap-x-4")}
+                                className="overflow-hidden pl-10"
                               >
                                 {l.children.map((c) => (
-                                  <li key={c.href + c.label} className={cn(c.label === "All seven towns" && "col-span-2")}>
+                                  <li key={c.href + c.label}>
                                     <Link
                                       to={c.href}
                                       aria-current={pathname === c.href ? "page" : undefined}
@@ -362,11 +307,33 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                                       )}
                                     >
                                       {c.label}
-                                      {c.note && l.label === "Towns" && <span className="text-[11px] text-white/40">{c.note}</span>}
+                                      
                                     </Link>
                                   </li>
                                 ))}
-                                <li aria-hidden className="col-span-2 h-3" />
+                                {l.key === "explore" && (
+                                  <li className="mt-2 border-t border-white/10 pt-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-light">The seven towns</p>
+                                    <ul className="mt-1 grid grid-cols-2 gap-x-4">
+                                      {TOWNS.map((t) => (
+                                        <li key={t.key}>
+                                          <Link
+                                            to={t.slug}
+                                            aria-current={pathname === t.slug ? "page" : undefined}
+                                            className={cn(
+                                              "flex min-h-[44px] flex-col justify-center py-1.5 text-[15px]",
+                                              pathname === t.slug ? "text-gold-light" : "text-white/75 hover:text-white",
+                                            )}
+                                          >
+                                            {t.name}
+                                            <span className="text-[11px] text-white/40">{t.numeral} · {t.oba.title}</span>
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </li>
+                                )}
+                                <li aria-hidden className="h-3" />
                               </motion.ul>
                             )}
                           </AnimatePresence>
@@ -387,7 +354,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
 
               <div className="mt-auto pt-10 grid gap-3">
                 <Link to="/contribute" className="btn-primary w-full">
-                  Contribute to the archive <ArrowUpRight size={14} aria-hidden />
+                  Contribute to Heritage <ArrowUpRight size={14} aria-hidden />
                 </Link>
                 <div className="grid grid-cols-2 gap-3">
                   <button
@@ -413,99 +380,106 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
   );
 }
 
-/** Desktop dropdown: opens on hover and on keyboard focus within the item. */
-function MegaPanel({ item }: { item: NavItem }) {
-  const wide = (item.children?.length ?? 0) > 6;
+const PANEL_BASE = cn(
+  "invisible absolute top-full z-50 translate-y-2 pt-1 opacity-0 transition-all duration-300 ease-weighted",
+  "group-hover:visible group-hover:translate-y-0 group-hover:opacity-100",
+  "group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100",
+);
+const ALIGN = { left: "-left-6", center: "left-1/2 -translate-x-1/2", right: "-right-6" } as const;
+
+function PanelLinks({ links, cols = 1 }: { links: SubLink[]; cols?: 1 | 2 }) {
   return (
-    <div
-      className={cn(
-        "invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-2 pt-1 opacity-0 transition-all duration-300 ease-weighted",
-        "group-hover:visible group-hover:translate-y-0 group-hover:opacity-100",
-        "group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100",
-      )}
-    >
-      <div
-        className={cn(
-          "flex border border-[hsl(var(--gold)/0.25)] bg-royal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]",
-          item.feature ? "w-[560px]" : wide ? "w-[520px]" : "w-[300px]",
-        )}
-      >
-        {item.feature && (
-          <div className="relative w-[200px] shrink-0 overflow-hidden">
-            <img
-              src={item.feature.image}
-              alt=""
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
-              style={{ objectPosition: item.feature.position }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-royal via-royal/40 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-5">
-              <p className="font-display text-xl text-ivory">{item.feature.title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-white/65">{item.feature.body}</p>
-            </div>
-          </div>
-        )}
-        <ul className={cn("flex-1 p-3", wide && "grid grid-cols-2")}>
-          {item.children!.map((c) => (
-            <li key={c.href + c.label}>
-              <Link to={c.href} className="block px-3 py-2.5 transition-colors hover:bg-white/5">
-                <span className="block font-display text-[1.05rem] leading-tight text-ivory">{c.label}</span>
-                {c.note && <span className="mt-0.5 block text-[11px] text-white/50">{c.note}</span>}
-              </Link>
-            </li>
-          ))}
-        </ul>
+    <ul className={cn("p-3", cols === 2 && "grid grid-cols-2")}>
+      {links.map((c, i) => (
+        <li key={c.href + c.label} className={cn(i === 0 && c.label === "Overview" && cols === 2 && "col-span-2")}>
+          <Link to={c.href} className="block px-3 py-2.5 transition-colors hover:bg-white/5">
+            <span className="block font-display text-[1.05rem] leading-tight text-ivory">{c.label}</span>
+            {c.note && <span className="mt-0.5 block text-[11px] text-white/50">{c.note}</span>}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Feature({ feature }: { feature: NonNullable<NavItem["feature"]> }) {
+  return (
+    <div className="relative w-[210px] shrink-0 overflow-hidden">
+      <img
+        src={feature.image}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: feature.position }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-royal via-royal/75 to-royal/10" />
+      <div className="absolute inset-x-0 bottom-0 p-5">
+        <p className="font-display text-xl text-ivory">{feature.title}</p>
+        <p className="mt-1 line-clamp-4 text-xs leading-relaxed text-white/65">{feature.body}</p>
       </div>
     </div>
   );
 }
 
-/** Desktop Towns dropdown: every town with its photograph, numeral and Oba. */
-function TownsPanel() {
+/** Desktop dropdown: opens on hover and on keyboard focus within the item. */
+function MegaPanel({ item, align }: { item: NavItem; align: keyof typeof ALIGN }) {
+  const two = item.children.length > 5;
   return (
-    <div
-      className={cn(
-        "invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-2 pt-1 opacity-0 transition-all duration-300 ease-weighted",
-        "group-hover:visible group-hover:translate-y-0 group-hover:opacity-100",
-        "group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100",
-      )}
-    >
-      <div className="w-[680px] border border-[hsl(var(--gold)/0.25)] bg-royal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]">
-        <div className="flex items-baseline justify-between border-b border-white/10 px-6 py-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-light">The Seven Towns</p>
-          <p className="text-[11px] text-white/45">Each with its own Oba, under the Orimolusi</p>
+    <div className={cn(PANEL_BASE, ALIGN[align])}>
+      <div className={cn("flex border border-[hsl(var(--gold)/0.25)] bg-royal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]", two ? "w-[640px]" : "w-[520px]")}>
+        {item.feature && <Feature feature={item.feature} />}
+        <div className="flex-1">
+          <PanelLinks links={item.children} cols={two ? 2 : 1} />
         </div>
-        <ul className="grid grid-cols-2 gap-1 p-3">
-          {TOWNS.map((t) => (
-            <li key={t.key}>
-              <Link to={t.slug} className="group/town flex items-center gap-3 p-2.5 transition-colors hover:bg-white/5">
-                <span className="relative h-12 w-16 shrink-0 overflow-hidden bg-charcoal">
-                  <img
-                    src={t.image}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover opacity-80 transition duration-500 group-hover/town:scale-110 group-hover/town:opacity-100"
-                    style={{ objectPosition: t.imagePosition }}
-                  />
-                </span>
-                <span className="min-w-0">
-                  <span className="flex items-baseline gap-2">
-                    <span className="text-[10px] font-semibold tracking-[0.2em] text-gold">{t.numeral}</span>
-                    <span className="font-display text-[1.1rem] leading-tight text-ivory group-hover/town:text-gold-light">{t.name}</span>
+      </div>
+    </div>
+  );
+}
+
+/** Desktop Explore dropdown: the section's pages, and every town with its photograph, numeral and Oba. */
+function ExplorePanel({ item }: { item: NavItem }) {
+  return (
+    <div className={cn(PANEL_BASE, ALIGN.left)}>
+      <div className="flex w-[860px] border border-[hsl(var(--gold)/0.25)] bg-royal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]">
+        <div className="w-[250px] shrink-0 border-r border-white/10">
+          <PanelLinks links={item.children} />
+        </div>
+        <div className="flex-1">
+          <div className="flex items-baseline justify-between border-b border-white/10 px-6 py-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-light">The Seven Towns</p>
+            <p className="text-[11px] text-white/45">Each with its own Oba, under the Orimolusi</p>
+          </div>
+          <ul className="grid grid-cols-2 gap-1 p-3">
+            {TOWNS.map((t) => (
+              <li key={t.key}>
+                <Link to={t.slug} className="group/town flex items-center gap-3 p-2.5 transition-colors hover:bg-white/5">
+                  <span className="relative h-12 w-16 shrink-0 overflow-hidden bg-charcoal">
+                    <img
+                      src={t.image}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover opacity-80 transition duration-500 group-hover/town:scale-110 group-hover/town:opacity-100"
+                      style={{ objectPosition: t.imagePosition }}
+                    />
                   </span>
-                  <span className="block truncate text-[11px] text-white/50">{t.oba.title}</span>
-                </span>
+                  <span className="min-w-0">
+                    <span className="flex items-baseline gap-2">
+                      <span className="text-[10px] font-semibold tracking-[0.2em] text-gold">{t.numeral}</span>
+                      <span className="font-display text-[1.1rem] leading-tight text-ivory group-hover/town:text-gold-light">{t.name}</span>
+                    </span>
+                    <span className="block truncate text-[11px] text-white/50">{t.oba.title}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/explore/towns" className="flex h-full items-center justify-between gap-3 border border-[hsl(var(--gold)/0.35)] p-4 text-ivory transition-colors hover:bg-accent hover:text-royal">
+                <span className="font-display text-[1.1rem]">All seven towns</span>
+                <ArrowRight size={16} aria-hidden />
               </Link>
             </li>
-          ))}
-          <li>
-            <Link to="/towns" className="flex h-full items-center justify-between gap-3 border border-[hsl(var(--gold)/0.35)] p-4 text-ivory transition-colors hover:bg-accent hover:text-royal">
-              <span className="font-display text-[1.1rem]">All seven towns</span>
-              <ArrowRight size={16} aria-hidden />
-            </Link>
-          </li>
-        </ul>
+          </ul>
+        </div>
       </div>
     </div>
   );

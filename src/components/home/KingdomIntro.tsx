@@ -42,7 +42,7 @@ export default function KingdomIntro() {
               <p className="text-body">
                 Imope-Ijebu and Aparaki, long led by Olori-Ilu, have since been elevated to full Obaship, bringing
                 the Town Obas under the Orimolusi to seven.{" "}
-                <Link to="/blog/seven-town-obas-of-ijebu-igbo" className="font-medium text-foreground underline decoration-[hsl(var(--gold))] underline-offset-4 hover:text-gold-ink">
+                <Link to="/library/seven-town-obas-of-ijebu-igbo" className="font-medium text-foreground underline decoration-[hsl(var(--gold))] underline-offset-4 hover:text-gold-ink">
                   Read the full account
                 </Link>
                 .
@@ -72,7 +72,7 @@ export default function KingdomIntro() {
         </Reveal>
 
         <Reveal className="mt-4 flex justify-end">
-          <Link to="/heritage" className="link-gold text-foreground">
+          <Link to="/royal/institutions" className="link-gold text-foreground">
             The ruling hierarchy <ArrowRight size={14} aria-hidden />
           </Link>
         </Reveal>

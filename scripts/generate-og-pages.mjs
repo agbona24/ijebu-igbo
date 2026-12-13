@@ -14,6 +14,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { createServer } from "vite";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -21,6 +22,16 @@ const DIST = path.join(ROOT, "dist");
 
 const seo = JSON.parse(fs.readFileSync(path.join(ROOT, "src/config/seo.json"), "utf-8"));
 const { siteName, siteUrl, defaultImage, routes } = seo;
+
+// The site's data modules (TypeScript) are loaded through Vite so this script
+// reads exactly what the app renders: the sitemap, people and articles.
+const vite = await createServer({ root: ROOT, logLevel: "error", server: { middlewareMode: true }, appType: "custom" });
+const { SECTIONS, PAGES, REDIRECTS, PATTERN_REDIRECTS, sitemapMeta } = await vite.ssrLoadModule("/src/lib/sitemap.ts");
+const { PEOPLE, PEOPLE_CATEGORIES } = await vite.ssrLoadModule("/src/data/people.ts");
+const { BLOG_POSTS } = await vite.ssrLoadModule("/src/data/blogPosts.ts");
+const { TOWNS } = await vite.ssrLoadModule("/src/data/towns.ts");
+const { kings } = await vite.ssrLoadModule("/src/data/kings.ts");
+await vite.close();
 
 // ── Base HTML shell ───────────────────────────────────────────────────────────
 const indexHtml = fs.readFileSync(path.join(DIST, "index.html"), "utf-8");
@@ -89,59 +100,75 @@ function addSitemap(routePath, priority = "0.7") {
   sitemapUrls.push({ loc: `${siteUrl}${routePath === "/" ? "" : routePath}`, priority });
 }
 
-// ── 1. Static routes from seo.json ────────────────────────────────────────────
+const written = new Set();
+function page(routePath, meta, { priority, type = "website" } = {}) {
+  if (written.has(routePath)) return;
+  written.add(routePath);
+  const url = `${siteUrl}${routePath === "/" ? "" : routePath}`;
+  writeRoute(routePath, buildHtml({ title: meta.title, description: meta.description, image: meta.image, url, type }));
+  addSitemap(routePath, priority ?? (routePath === "/" ? "1.0" : routePath.split("/").length > 2 ? "0.8" : "0.9"));
+}
+
+/** A static page at an old address that forwards to the new one (search engines follow the canonical). */
+function redirectPage(from, to) {
+  if (written.has(from)) return;
+  written.add(from);
+  const url = `${siteUrl}${to}`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved | ${escape(siteName)}</title>` +
+    `<link rel="canonical" href="${escape(url)}"><meta name="robots" content="noindex,follow">` +
+    `<meta http-equiv="refresh" content="0; url=${escape(to)}">` +
+    `<script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script></head>` +
+    `<body><p>This page has moved to <a href="${escape(to)}">${escape(url)}</a>.</p></body></html>`;
+  const dir = path.join(DIST, from.replace(/^\//, ""));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), html);
+}
+
+// ── 1. Hand-written routes (seo.json), then every section and page in the sitemap
 let staticCount = 0;
 for (const [routePath, meta] of Object.entries(routes)) {
-  const url = `${siteUrl}${routePath === "/" ? "" : routePath}`;
-  const html = buildHtml({ title: meta.title, description: meta.description, image: meta.image, url, type: routePath.startsWith("/obas/") || routePath.startsWith("/heritage/orimolusi/") ? "profile" : "website" });
-  writeRoute(routePath, html);
-  addSitemap(routePath, routePath === "/" ? "1.0" : routePath.split("/").length > 2 ? "0.8" : "0.9");
+  page(routePath, meta, { type: routePath.startsWith("/royal/obas/") || routePath.startsWith("/royal/orimolusi/") ? "profile" : "website" });
   staticCount++;
-  console.log(`  ✓  ${routePath}`);
+}
+for (const s of SECTIONS) { page(s.path, routes[s.path] ?? sitemapMeta(s.path), { priority: "0.9" }); staticCount++; }
+for (const p of PAGES) { page(p.path, routes[p.path] ?? sitemapMeta(p.path), { priority: "0.8" }); staticCount++; }
+for (const t of TOWNS) page(t.slug, routes[t.slug] ?? { title: `${t.name} | Ijebu-Igbo Heritage`, description: t.tagline });
+for (const k of kings) {
+  const r = `/royal/orimolusi/${k.slug}`;
+  page(r, routes[r] ?? { title: `${k.name} | The Orimolusi | Ijebu-Igbo Heritage`, description: k.subtitle ?? "", image: k.photo }, { type: "profile" });
 }
 
-// ── 2. Blog post pages ─────────────────────────────────────────────────────────
-const blogSrc = fs.readFileSync(path.join(ROOT, "src/data/blogPosts.ts"), "utf-8");
-
-function extractBlogPosts(src) {
-  const posts = [];
-  const blockRe = /\{\s*slug:\s*"([^"]+)"[\s\S]*?(?=\n  \{|\n\];)/g;
-  let match;
-  while ((match = blockRe.exec(src)) !== null) {
-    const block = match[0];
-    const get = (key) => {
-      const m = block.match(new RegExp(`${key}:\\s*"([^"]*)"`));
-      return m ? m[1] : null;
-    };
-    posts.push({
-      slug: match[1],
-      title: get("title"),
-      excerpt: get("excerpt"),
-      image: get("image"),
-    });
-  }
-  return posts;
+// ── 2. People directory: category pages and profiles
+const peopleSection = SECTIONS.find((s) => s.key === "people");
+for (const c of PEOPLE_CATEGORIES) {
+  page(`/people/${c.key}`, { title: `${c.label} | People of Ijebu-Igbo`, description: `${c.note}. Part of the People of Ijebu-Igbo directory.`, image: peopleSection.image }, { priority: "0.7" });
 }
+let peopleCount = 0;
+for (const p of PEOPLE) {
+  if (p.canonical) continue;
+  page(`/people/profile/${p.slug}`, { title: `${p.name} | People of Ijebu-Igbo`, description: p.summary, image: p.photo ?? peopleSection.image }, { priority: "0.6", type: "profile" });
+  peopleCount++;
+}
+console.log(`  ✓  /people (${PEOPLE_CATEGORIES.length} categories, ${peopleCount} profiles)`);
 
+// ── 3. Library articles
 let blogCount = 0;
-for (const post of extractBlogPosts(blogSrc)) {
-  if (!post.slug || !post.title) continue;
-  const title = `${post.title} | Ijebu-Igbo Heritage`;
-  const routePath = `/blog/${post.slug}`;
-  const html = buildHtml({
-    title,
-    description: post.excerpt ?? "",
-    image: post.image ?? defaultImage,
-    url: `${siteUrl}${routePath}`,
-    type: "article",
-  });
-  writeRoute(routePath, html);
-  addSitemap(routePath, "0.6");
+for (const post of BLOG_POSTS) {
+  page(`/library/${post.slug}`, { title: `${post.title} | Ijebu-Igbo Heritage`, description: post.excerpt ?? "", image: post.image ?? defaultImage }, { priority: "0.6", type: "article" });
   blogCount++;
 }
-console.log(`  ✓  /blog (${blogCount} posts pre-rendered)`);
+console.log(`  ✓  /library (${blogCount} articles pre-rendered)`);
 
-// ── 4. sitemap.xml ────────────────────────────────────────────────────────────
+// ── 4. Old addresses forward to the new ones
+let redirectCount = 0;
+for (const [from, to] of Object.entries(REDIRECTS)) { redirectPage(from, to); redirectCount++; }
+const expand = { "/obas/:slug": TOWNS.map((t) => t.oba.slug), "/heritage/orimolusi/:slug": kings.map((k) => k.slug), "/blog/:slug": BLOG_POSTS.map((p) => p.slug) };
+for (const r of PATTERN_REDIRECTS) {
+  for (const slug of expand[r.from] ?? []) { redirectPage(r.from.replace(":slug", slug), r.to.replace(":slug", slug)); redirectCount++; }
+}
+console.log(`  ✓  ${redirectCount} redirect pages for old addresses`);
+
+// ── 5. sitemap.xml ────────────────────────────────────────────────────────────
 const today = new Date().toISOString().slice(0, 10);
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +

@@ -179,12 +179,12 @@ export default function AtikoriKingdomPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/atikori" />
+      <Seo path="/towns/atikori" />
 
       <PageHero
         eyebrow={`Town ${town.numeral} · ${town.institution}`}
         title={town.name}
-        crumbs={[{ label: "Seven Towns", to: "/towns" }, { label: town.name }]}
+        crumbs={[{ label: "Seven Towns", to: "/explore/towns" }, { label: town.name }]}
         intro={<p>Home of the Keegbo, eight Itun agba, and the oldest church in Ijebu-Igbo.</p>}
         image={{ src: town.image, alt: town.imageAlt, position: town.imagePosition, crop: town.imageCrop }}
       >

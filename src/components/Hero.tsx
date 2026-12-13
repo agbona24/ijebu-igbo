@@ -258,7 +258,7 @@ export default function Hero() {
 
                 <motion.div {...enter(1.05)} className="mt-7 lg:mt-9">
                   <Link
-                    to="/heritage"
+                    to="/explore"
                     className="group inline-flex items-center gap-4 rounded-full border border-[#E9B949]/80 bg-[#0b0f1c]/25 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9B949] backdrop-blur-[2px] transition-colors hover:bg-[#E9B949] hover:text-[#0b0f1c] sm:text-sm"
                   >
                     Explore Ijebu-Igbo
@@ -286,7 +286,7 @@ export default function Hero() {
                     <p className="font-display text-[clamp(1.7rem,4.4vh,2.6rem)] font-semibold italic leading-tight text-[#E9B949]">
                       One Crown. One Story.
                     </p>
-                    <Link to="/obas" className="link-gold mt-3 inline-block py-1 text-sm text-white hover:text-[#E9B949]">
+                    <Link to="/royal/obas" className="link-gold mt-3 inline-block py-1 text-sm text-white hover:text-[#E9B949]">
                       Meet the Seven Obas
                     </Link>
                   </motion.div>

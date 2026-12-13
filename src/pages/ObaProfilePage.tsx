@@ -70,12 +70,12 @@ export default function ObaProfilePage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path={`/obas/${oba.slug}`} image={oba.portrait} type="profile" jsonLd={jsonLd} />
+      <Seo path={`/royal/obas/${oba.slug}`} image={oba.portrait} type="profile" jsonLd={jsonLd} />
       <main id="main">
         <PageHero
           eyebrow={`The ${oba.title} of ${oba.town.name}`}
           title={oba.shortName}
-          crumbs={[{ label: "The Obas", to: "/obas" }, { label: `The ${oba.title}` }]}
+          crumbs={[{ label: "The Obas", to: "/royal/obas" }, { label: `The ${oba.title}` }]}
           intro={<p>{oba.fullName}</p>}
           image={{ src: oba.portrait, alt: oba.fullName, position: oba.portraitPosition, crop: oba.portraitCrop }}
         >
@@ -233,7 +233,7 @@ export default function ObaProfilePage() {
               <ul className="grid gap-x-8 border-t border-foreground/15 sm:grid-cols-2">
                 {related.map((p) => (
                   <li key={p.slug} className="border-b border-foreground/15">
-                    <Link to={`/blog/${p.slug}`} className="group flex items-start justify-between gap-6 py-6">
+                    <Link to={`/library/${p.slug}`} className="group flex items-start justify-between gap-6 py-6">
                       <span>
                         <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{p.category}</span>
                         <span className="mt-1.5 block font-display text-xl font-semibold leading-snug text-foreground group-hover:text-gold-ink">{p.title}</span>
@@ -255,13 +255,13 @@ export default function ObaProfilePage() {
             </h2>
             <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
               <li>
-                <Link to="/heritage/orimolusi/jaiyeoba-adebajo" className="inline-flex items-center gap-2 font-display text-xl text-foreground hover:text-gold-ink">
+                <Link to="/royal/orimolusi/jaiyeoba-adebajo" className="inline-flex items-center gap-2 font-display text-xl text-foreground hover:text-gold-ink">
                   <Crown size={14} className="text-gold" aria-hidden /> The Orimolusi
                 </Link>
               </li>
               {others.map((o) => (
                 <li key={o.slug}>
-                  <Link to={`/obas/${o.slug}`} className="font-display text-xl text-foreground hover:text-gold-ink">
+                  <Link to={`/royal/obas/${o.slug}`} className="font-display text-xl text-foreground hover:text-gold-ink">
                     The {o.title} <span className="text-muted-foreground">· {o.town.name}</span>
                   </Link>
                 </li>

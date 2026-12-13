@@ -67,7 +67,7 @@ export default function BlogPost() {
         description={post.excerpt}
         image={post.image}
         type="article"
-        canonicalPath={`/blog/${post.slug}`}
+        canonicalPath={`/library/${post.slug}`}
         jsonLd={jsonLd}
       />
       <Navbar />
@@ -78,11 +78,11 @@ export default function BlogPost() {
           <header className="bg-background pt-28 sm:pt-32">
             <div className="container-main">
               <nav aria-label="Breadcrumb" className="mb-10 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-                <Link to="/blog" className="inline-flex items-center gap-2 hover:text-foreground">
+                <Link to="/library" className="inline-flex items-center gap-2 hover:text-foreground">
                   <ArrowLeft size={13} aria-hidden /> Heritage Library
                 </Link>
                 <span className="mx-2 opacity-50">/</span>
-                <Link to={`/blog?category=${encodeURIComponent(post.category)}`} className="hover:text-foreground">{post.category}</Link>
+                <Link to={`/library?category=${encodeURIComponent(post.category)}`} className="hover:text-foreground">{post.category}</Link>
               </nav>
 
               <div className="mx-auto max-w-4xl text-center">
@@ -118,7 +118,7 @@ export default function BlogPost() {
                   <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Subject</p>
                   <p className="mt-1.5 font-display text-lg text-foreground">{post.keyword}</p>
                   <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Shelf</p>
-                  <Link to={`/blog?category=${encodeURIComponent(post.category)}`} className="mt-1.5 block font-display text-lg text-foreground hover:text-gold-ink">
+                  <Link to={`/library?category=${encodeURIComponent(post.category)}`} className="mt-1.5 block font-display text-lg text-foreground hover:text-gold-ink">
                     {post.category}
                   </Link>
                 </div>
@@ -148,7 +148,7 @@ export default function BlogPost() {
 
                 <div className="mt-10 flex items-center gap-3 text-sm text-muted-foreground lg:hidden">
                   <Link2 size={14} aria-hidden /> Filed under{" "}
-                  <Link to={`/blog?category=${encodeURIComponent(post.category)}`} className="text-foreground underline underline-offset-4">{post.category}</Link>
+                  <Link to={`/library?category=${encodeURIComponent(post.category)}`} className="text-foreground underline underline-offset-4">{post.category}</Link>
                 </div>
               </div>
             </div>
@@ -163,19 +163,19 @@ export default function BlogPost() {
                 <p className="label-accent">Continue reading</p>
                 <h2 id="related" className="heading-section">Related articles</h2>
               </div>
-              <Link to={`/blog/${nextPost.slug}`} className="link-gold hidden text-foreground sm:inline-flex">
+              <Link to={`/library/${nextPost.slug}`} className="link-gold hidden text-foreground sm:inline-flex">
                 Next article <ArrowUpRight size={13} aria-hidden />
               </Link>
             </Reveal>
             <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
                 <article key={r.slug} className="group">
-                  <Link to={`/blog/${r.slug}`} tabIndex={-1} aria-hidden className="block aspect-[3/2] overflow-hidden bg-background">
+                  <Link to={`/library/${r.slug}`} tabIndex={-1} aria-hidden className="block aspect-[3/2] overflow-hidden bg-background">
                     <Img src={r.image} alt="" position="50% 30%" className="transition-transform duration-1000 group-hover:scale-[1.04]" />
                   </Link>
                   <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{r.category}</p>
                   <h3 className="mt-2 font-display text-[1.45rem] font-semibold leading-snug text-foreground">
-                    <Link to={`/blog/${r.slug}`} className="hover:text-gold-ink">{r.title}</Link>
+                    <Link to={`/library/${r.slug}`} className="hover:text-gold-ink">{r.title}</Link>
                   </h3>
                 </article>
               ))}

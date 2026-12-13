@@ -45,7 +45,7 @@ function FestivalFilms() {
 export default function CulturePage() {
   return (
     <TopicHub
-      path="/culture"
+      path="/heritage/culture"
       eyebrow="Culture & Traditions"
       title={<>Festivals, food &amp; the living culture of Ijebu-Igbo</>}
       intro="Ojude Oba and the Agemo rites, oriki and proverbs, royal dress and the talking drum, faith, age-grade clubs and the markets that feed the kingdom, gathered from the Heritage Library."

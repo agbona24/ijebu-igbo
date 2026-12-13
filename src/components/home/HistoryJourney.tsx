@@ -16,7 +16,7 @@ export default function HistoryJourney() {
           eyebrow="The Historical Journey"
           title={<span id="journey-title">From hunting camps to a kingdom</span>}
           intro="Five chapters of documented history — from the founding at Oke-Tako to the restoration of the Orimolusi throne."
-          action={{ to: "/history", label: "Explore the full timeline" }}
+          action={{ to: "/heritage/timeline", label: "Explore the full timeline" }}
         />
 
         {/* Chapters */}
@@ -27,7 +27,7 @@ export default function HistoryJourney() {
                 <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-ink">
                   Chapter {["I", "II", "III", "IV", "V"][i]}
                 </span>
-                <Link to={`/history#${era.name.toLowerCase().replace(/\s+/g, "-")}`} className="group mt-2 block">
+                <Link to={`/heritage/timeline#${era.name.toLowerCase().replace(/\s+/g, "-")}`} className="group mt-2 block">
                   <span className="block font-display text-2xl font-semibold leading-tight text-foreground group-hover:text-gold-ink">
                     {era.name}
                   </span>
@@ -65,7 +65,7 @@ export default function HistoryJourney() {
           ))}
         </ul>
         <Reveal className="mt-8 lg:hidden">
-          <Link to="/history" className="link-gold text-foreground">
+          <Link to="/heritage/timeline" className="link-gold text-foreground">
             Explore the full timeline <ArrowRight size={14} aria-hidden />
           </Link>
         </Reveal>

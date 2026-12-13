@@ -33,7 +33,7 @@ export default function OrimolusiFeature() {
             </figure>
             {reigning && (
               <Link
-                to={`/heritage/orimolusi/${reigning.slug}`}
+                to={`/royal/orimolusi/${reigning.slug}`}
                 className="group absolute -bottom-10 right-4 w-[44%] max-w-[230px] border-[6px] border-ivory bg-ivory shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] sm:right-8 lg:-right-8"
               >
                 <div className="aspect-[4/5] overflow-hidden">
@@ -90,7 +90,7 @@ export default function OrimolusiFeature() {
                 {lineage.map((k) => (
                   <li key={k.slug} className="border-b border-white/10">
                     <Link
-                      to={`/heritage/orimolusi/${k.slug}`}
+                      to={`/royal/orimolusi/${k.slug}`}
                       className="group flex items-center justify-between gap-4 py-4"
                     >
                       <span>
@@ -111,11 +111,11 @@ export default function OrimolusiFeature() {
 
             <Reveal delay={0.25} className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
               {reigning && (
-                <Link to={`/heritage/orimolusi/${reigning.slug}`} className="btn-primary">
+                <Link to={`/royal/orimolusi/${reigning.slug}`} className="btn-primary">
                   The Orimolusi's profile <ArrowRight size={15} aria-hidden />
                 </Link>
               )}
-              <Link to="/blog/how-orimolusi-got-its-name" className="link-gold self-start py-2 text-ivory hover:text-gold-light sm:self-auto">
+              <Link to="/library/how-orimolusi-got-its-name" className="link-gold self-start py-2 text-ivory hover:text-gold-light sm:self-auto">
                 Two legends of the name
               </Link>
             </Reveal>

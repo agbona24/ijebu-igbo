@@ -11,7 +11,7 @@ export const readingTime = (content: string[]) =>
 /** Editorial article card used on topic hubs and teasers. */
 export function ArticleCard({ post, lead = false, dark = false }: { post: BlogPost; lead?: boolean; dark?: boolean }) {
   return (
-    <Link to={`/blog/${post.slug}`} className="group flex h-full flex-col">
+    <Link to={`/library/${post.slug}`} className="group flex h-full flex-col">
       <div className={cn("relative overflow-hidden bg-surface", lead ? "aspect-[16/10]" : "aspect-[4/3]")}>
         <Img
           src={post.image}
@@ -97,7 +97,7 @@ export function TopicShelfSection({ shelf, index, tone = "light" }: { shelf: She
           <ul className="mt-10 divide-y divide-foreground/10 border-y border-foreground/10">
             {rest.slice(4).map((p) => (
               <li key={p.slug}>
-                <Link to={`/blog/${p.slug}`} className="group flex items-center justify-between gap-6 py-4">
+                <Link to={`/library/${p.slug}`} className="group flex items-center justify-between gap-6 py-4">
                   <span className="font-display text-lg text-foreground group-hover:text-gold-ink">{p.title}</span>
                   <ArrowUpRight size={16} className="shrink-0 text-gold-ink" aria-hidden />
                 </Link>

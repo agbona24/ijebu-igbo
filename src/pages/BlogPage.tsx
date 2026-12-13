@@ -51,7 +51,7 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/blog" />
+      <Seo path="/library" />
       <main id="main">
         <PageHero
           eyebrow="The Heritage Library"
@@ -105,13 +105,13 @@ export default function BlogPage() {
             <div className="container-main">
               <Reveal>
                 <article className="group grid gap-8 border-b border-foreground/15 pb-14 lg:grid-cols-12 lg:items-center lg:gap-12">
-                  <Link to={`/blog/${lead.slug}`} tabIndex={-1} aria-hidden className="block aspect-[16/10] overflow-hidden bg-surface lg:col-span-7">
+                  <Link to={`/library/${lead.slug}`} tabIndex={-1} aria-hidden className="block aspect-[16/10] overflow-hidden bg-surface lg:col-span-7">
                     <Img src={lead.image} alt="" position="50% 25%" eager className="transition-transform duration-1000 group-hover:scale-[1.03]" />
                   </Link>
                   <div className="lg:col-span-5">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-ink">Featured · {lead.category}</p>
                     <h2 className="mt-4 font-display text-[clamp(2rem,1.4rem+2vw,3rem)] font-semibold leading-[1.05] text-foreground">
-                      <Link to={`/blog/${lead.slug}`} className="hover:text-gold-ink">{lead.title}</Link>
+                      <Link to={`/library/${lead.slug}`} className="hover:text-gold-ink">{lead.title}</Link>
                     </h2>
                     <p className="mt-5 text-lead">{lead.excerpt}</p>
                     <p className="mt-6 text-xs uppercase tracking-[0.18em] text-muted-foreground">
@@ -138,12 +138,12 @@ export default function BlogPage() {
                 {paginated.map((post, i) => (
                   <Reveal key={post.slug} delay={(i % 3) * 0.05}>
                     <article className="group flex h-full flex-col">
-                      <Link to={`/blog/${post.slug}`} tabIndex={-1} aria-hidden className="block aspect-[3/2] overflow-hidden bg-surface">
+                      <Link to={`/library/${post.slug}`} tabIndex={-1} aria-hidden className="block aspect-[3/2] overflow-hidden bg-surface">
                         <Img src={post.image} alt="" position="50% 30%" className="transition-transform duration-1000 group-hover:scale-[1.04]" />
                       </Link>
                       <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{post.category}</p>
                       <h2 className="mt-2 font-display text-[1.55rem] font-semibold leading-[1.12] text-foreground">
-                        <Link to={`/blog/${post.slug}`} className="hover:text-gold-ink">{post.title}</Link>
+                        <Link to={`/library/${post.slug}`} className="hover:text-gold-ink">{post.title}</Link>
                       </h2>
                       <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-muted-foreground">{post.excerpt}</p>
                       <p className="mt-auto flex items-center justify-between pt-5 text-xs uppercase tracking-[0.16em] text-muted-foreground">

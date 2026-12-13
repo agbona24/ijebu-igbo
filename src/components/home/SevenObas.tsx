@@ -7,7 +7,7 @@ import { TOWN_OBAS } from "@/data/towns";
 export function ObaCard({ oba }: { oba: (typeof TOWN_OBAS)[number] }) {
   return (
     <article className="group flex h-full flex-col">
-      <Link to={`/obas/${oba.slug}`} tabIndex={-1} aria-hidden className="relative block aspect-[3/4] overflow-hidden bg-surface">
+      <Link to={`/royal/obas/${oba.slug}`} tabIndex={-1} aria-hidden className="relative block aspect-[3/4] overflow-hidden bg-surface">
         <Img
           src={oba.portrait}
           alt=""
@@ -24,12 +24,12 @@ export function ObaCard({ oba }: { oba: (typeof TOWN_OBAS)[number] }) {
       <div className="flex flex-1 flex-col pt-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-ink">The {oba.title}</p>
         <h3 className="mt-2 font-display text-[1.45rem] font-semibold leading-[1.1] text-foreground">
-          <Link to={`/obas/${oba.slug}`} className="hover:text-gold-ink transition-colors">
+          <Link to={`/royal/obas/${oba.slug}`} className="hover:text-gold-ink transition-colors">
             {oba.shortName}
           </Link>
         </h3>
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{oba.intro}</p>
-        <Link to={`/obas/${oba.slug}`} className="link-gold mt-auto self-start pt-5 text-foreground">
+        <Link to={`/royal/obas/${oba.slug}`} className="link-gold mt-auto self-start pt-5 text-foreground">
           View profile <ArrowRight size={13} aria-hidden />
           <span className="sr-only"> of the {oba.title} of {oba.town.name}</span>
         </Link>
@@ -46,7 +46,7 @@ export default function SevenObas() {
           eyebrow="The Council of Obas"
           title={<span id="obas-title">The seven Town Obas</span>}
           intro="Each town is governed by its own Oba, styled His Royal Highness, under the paramount authority of the Orimolusi."
-          action={{ to: "/obas", label: "Meet all the Obas" }}
+          action={{ to: "/royal/obas", label: "Meet all the Obas" }}
         />
 
         {/* Mobile: swipeable shelf. Desktop: four-column grid. */}
@@ -60,7 +60,7 @@ export default function SevenObas() {
           {/* Eighth cell: the council as a whole */}
           <Reveal delay={0.2} className="w-[76%] shrink-0 snap-start sm:w-auto">
             <Link
-              to="/heritage"
+              to="/royal/institutions"
               className="group flex h-full min-h-[340px] flex-col justify-between bg-royal p-7 text-ivory transition-colors hover:bg-brown"
             >
               <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-light">Ruling hierarchy</span>

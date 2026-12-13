@@ -95,7 +95,7 @@ export default function HistoryPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
-      <Seo path="/history" image="/images/hero/oba-adeboye-640.webp" />
+      <Seo path="/heritage/timeline" image="/images/hero/oba-adeboye-640.webp" />
       <main id="main">
         <PageHero
           eyebrow="History & Culture"
@@ -181,7 +181,7 @@ export default function HistoryPage() {
               eyebrow="Culture & Tradition"
               title={<span id="culture">Festivals, language and living tradition</span>}
               intro="Ojude Oba, the Agemo, the Osugbo, oriki and the Yoruba of Ijebu-Igbo — explored in the Heritage Library."
-              action={{ to: "/blog", label: "Enter the Heritage Library" }}
+              action={{ to: "/library", label: "Enter the Heritage Library" }}
             />
             <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
               {shelves.map(({ c, posts }) => (
@@ -192,14 +192,14 @@ export default function HistoryPage() {
                   <ul>
                     {posts.slice(0, 4).map((p) => (
                       <li key={p.slug} className="border-b border-foreground/10">
-                        <Link to={`/blog/${p.slug}`} className="group flex items-start justify-between gap-4 py-3.5 text-[15px] text-foreground/80 hover:text-foreground">
+                        <Link to={`/library/${p.slug}`} className="group flex items-start justify-between gap-4 py-3.5 text-[15px] text-foreground/80 hover:text-foreground">
                           {p.title}
                           <ArrowUpRight size={14} className="mt-1 shrink-0 text-gold-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
                         </Link>
                       </li>
                     ))}
                   </ul>
-                  <Link to={`/blog?category=${encodeURIComponent(c)}`} className="link-gold mt-4 text-foreground">
+                  <Link to={`/library?category=${encodeURIComponent(c)}`} className="link-gold mt-4 text-foreground">
                     All in {c} <ArrowRight size={13} aria-hidden />
                   </Link>
                 </Reveal>

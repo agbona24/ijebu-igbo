@@ -7,6 +7,8 @@
  * the UI invites contributions instead of inventing content.
  */
 
+import { JAPARA_PROFILES } from "@/data/profiles";
+
 /** Zoom crop: scale the image from `origin` so printed banners fall outside the frame. */
 export interface Crop {
   scale: number;
@@ -50,7 +52,7 @@ export interface TownOba {
 }
 
 export interface Town {
-  slug: string;          // route, e.g. "/oke-sopen"
+  slug: string;          // route, e.g. "/towns/oke-sopen"
   key: string;           // short id
   name: string;
   numeral: string;
@@ -71,7 +73,7 @@ export interface Town {
 
 export const TOWNS: Town[] = [
   {
-    slug: "/oke-sopen",
+    slug: "/towns/oke-sopen",
     key: "oke-sopen",
     name: "Oke-Sopen",
     numeral: "I",
@@ -124,7 +126,7 @@ export const TOWNS: Town[] = [
     },
   },
   {
-    slug: "/ojowo",
+    slug: "/towns/ojowo",
     key: "ojowo",
     name: "Ojowo",
     numeral: "II",
@@ -166,7 +168,7 @@ export const TOWNS: Town[] = [
     },
   },
   {
-    slug: "/atikori",
+    slug: "/towns/atikori",
     key: "atikori",
     name: "Atikori",
     numeral: "III",
@@ -194,7 +196,7 @@ export const TOWNS: Town[] = [
     },
   },
   {
-    slug: "/oke-agbo",
+    slug: "/towns/oke-agbo",
     key: "oke-agbo",
     name: "Oke-Agbo",
     numeral: "IV",
@@ -220,7 +222,7 @@ export const TOWNS: Town[] = [
     },
   },
   {
-    slug: "/japara",
+    slug: "/towns/japara",
     key: "japara",
     name: "Japara",
     numeral: "V",
@@ -244,6 +246,7 @@ export const TOWNS: Town[] = [
       portraitCrop: { scale: 1.32, origin: "50% 18%" },
       intro:
         "Oba Aderemi Adewale Ogunye, Ilufemiloye, Kotolori-Ojuule I, was installed as the Abijaparako of Japara after the stool had remained vacant from 2003.",
+      biography: JAPARA_PROFILES[0].bio,
       pastRulers: [
         { no: 1, title: "Chief", name: "Otesile", note: "Lawusi Family, Lawusi Quarters", years: "1909" },
         { no: 2, title: "Chief", name: "E. O. Oduyemi", note: "Kileyo Quarters — brought Christianity to Japara via St. Luke's (Ang) Church", years: "1929" },
@@ -254,7 +257,7 @@ export const TOWNS: Town[] = [
     },
   },
   {
-    slug: "/imope-ijebu",
+    slug: "/towns/imope-ijebu",
     key: "imope-ijebu",
     name: "Imope-Ijebu",
     numeral: "VI",
@@ -280,7 +283,7 @@ export const TOWNS: Town[] = [
     },
   },
   {
-    slug: "/aparaki",
+    slug: "/towns/aparaki",
     key: "aparaki",
     name: "Aparaki",
     numeral: "VII",

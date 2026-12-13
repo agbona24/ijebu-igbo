@@ -19,6 +19,9 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
+import { Navigate, useParams } from "react-router-dom";
+import { PAGES, PATTERN_REDIRECTS, REDIRECTS, SECTIONS } from "@/lib/sitemap";
+import { TOWNS } from "@/data/towns";
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const AboutPage = lazy(() => import("./pages/AboutPage.tsx"));
 const HeritagePage = lazy(() => import("./pages/HeritagePage.tsx"));
@@ -42,6 +45,46 @@ const HistoryPage = lazy(() => import("./pages/HistoryPage.tsx"));
 const CulturePage = lazy(() => import("./pages/CulturePage"));
 const PeoplePage = lazy(() => import("./pages/PeoplePage"));
 const ContributePage = lazy(() => import("./pages/ContributePage.tsx"));
+const SectionPage = lazy(() => import("./pages/SectionPage"));
+const MapPage = lazy(() => import("./pages/MapPage"));
+const AboutDocPage = lazy(() => import("./pages/AboutDocPage"));
+const PersonProfilePage = lazy(() => import("./pages/PersonProfilePage"));
+
+/** Pages with their own component, keyed by the `component` name in sitemap.json. */
+const COMPONENTS: Record<string, JSX.Element> = {
+  towns: <TownsPage />,
+  places: <TourismPage />,
+  map: <MapPage />,
+  timeline: <HistoryPage />,
+  culture: <CulturePage />,
+  obas: <ObasPage />,
+  hierarchy: <HeritagePage />,
+  gallery: <GalleryPage />,
+  mission: <AboutDocPage path="/about/mission" />,
+  editorial: <AboutDocPage path="/about/editorial-policy" />,
+  contact: <ContactPage />,
+  people: <PeoplePage />,
+  library: <BlogPage />,
+  about: <AboutPage />,
+};
+
+const TOWN_PAGES: Record<string, JSX.Element> = {
+  "oke-sopen": <OkeSopenKingdomPage />,
+  ojowo: <OjowoKingdomPage />,
+  atikori: <AtikoriKingdomPage />,
+  "oke-agbo": <OkeAgboKingdomPage />,
+  japara: <JaparaKingdomPage />,
+  "imope-ijebu": <ImopeIjebuPage />,
+  aparaki: <AparakiPage />,
+};
+
+/** Old address to new address, keeping the query string and #fragment. */
+function Redirect({ to }: { to: string }) {
+  const { search, hash } = useLocation();
+  const params = useParams();
+  const target = to.replace(/:(\w+)/g, (_, k) => params[k] ?? "");
+  return <Navigate to={`${target}${search}${hash}`} replace />;
+}
 
 const queryClient = new QueryClient();
 
@@ -55,31 +98,29 @@ const App = () => (
         <ScrollToTop />
         <Suspense fallback={<div className="min-h-screen bg-royal" aria-busy="true" />}>
         <Routes>
-          <Route path="/"            element={<Index />} />
-          <Route path="/about"       element={<AboutPage />} />
-          <Route path="/heritage"    element={<HeritagePage />} />
-          <Route path="/gallery"     element={<GalleryPage />} />
-          <Route path="/contact"     element={<ContactPage />} />
-          <Route path="/tourism"       element={<TourismPage />} />
-          <Route path="/ojowo"         element={<OjowoKingdomPage />} />
-          <Route path="/japara"        element={<JaparaKingdomPage />} />
-          <Route path="/atikori"       element={<AtikoriKingdomPage />} />
-          <Route path="/oke-sopen"     element={<OkeSopenKingdomPage />} />
-          <Route path="/oke-agbo"      element={<OkeAgboKingdomPage />} />
-          <Route path="/imope-ijebu"   element={<ImopeIjebuPage />} />
-          <Route path="/aparaki"       element={<AparakiPage />} />
-          <Route path="/blog"        element={<BlogPage />} />
-          <Route path="/blog/:slug"  element={<BlogPost />} />
-          <Route path="/heritage/orimolusi/:slug" element={<KingProfile />} />
-          <Route path="/towns"         element={<TownsPage />} />
-          <Route path="/obas"          element={<ObasPage />} />
-          <Route path="/obas/:slug"    element={<ObaProfilePage />} />
-          <Route path="/history"       element={<HistoryPage />} />
-          <Route path="/culture"       element={<CulturePage />} />
-          <Route path="/people"        element={<PeoplePage />} />
-          <Route path="/contribute"    element={<ContributePage />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*"            element={<NotFound />} />
+          <Route path="/" element={<Index />} />
+          {SECTIONS.map((sec) => (
+            <Route key={sec.path} path={sec.path} element={COMPONENTS[sec.component ?? ""] ?? <SectionPage path={sec.path} />} />
+          ))}
+          {PAGES.map((p) => (
+            <Route key={p.path} path={p.path} element={COMPONENTS[p.component ?? ""] ?? <SectionPage path={p.path} />} />
+          ))}
+          {TOWNS.map((t) => (
+            <Route key={t.key} path={t.slug} element={TOWN_PAGES[t.slug.replace("/towns/", "")]} />
+          ))}
+          <Route path="/royal/obas/:slug" element={<ObaProfilePage />} />
+          <Route path="/royal/orimolusi/:slug" element={<KingProfile />} />
+          <Route path="/library/:slug" element={<BlogPost />} />
+          <Route path="/people/profile/:slug" element={<PersonProfilePage />} />
+          <Route path="/people/:category" element={<PeoplePage />} />
+          <Route path="/contribute" element={<ContributePage />} />
+          {Object.entries(REDIRECTS).map(([from, to]) => (
+            <Route key={from} path={from} element={<Redirect to={to} />} />
+          ))}
+          {PATTERN_REDIRECTS.map((r) => (
+            <Route key={r.from} path={r.from} element={<Redirect to={r.to} />} />
+          ))}
+          <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
       </BrowserRouter>
