@@ -31,3 +31,6 @@ studio/.env
 *.njsproj
 *.sln
 *.sw?
+
+# Vercel
+.vercel

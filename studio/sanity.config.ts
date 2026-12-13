@@ -6,6 +6,7 @@ import { schemaTypes } from "./schemas";
 export default defineConfig({
   name: "connect-ijebu-roots",
   title: "Connect Ijebu Roots CMS",
+  basePath: "/studio",
 
   projectId: process.env.SANITY_STUDIO_PROJECT_ID!,
   dataset: process.env.SANITY_STUDIO_DATASET ?? "production",
