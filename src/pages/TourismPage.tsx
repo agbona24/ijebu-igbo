@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { MapPin, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
+import PageHero from "@/components/site/PageHero";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
@@ -183,40 +184,16 @@ function PlaceCard({ place, index }: { place: Place; index: number }) {
 export default function TourismPage() {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
+      <Navbar overlay />
       <Seo path="/tourism" />
 
-      {/* Hero */}
-      <section className="relative min-h-[42vh] flex items-end pb-12 pt-24 bg-primary overflow-hidden">
-        <AnimatedHeroBg />
-        <div className="container-main relative z-10">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="label-accent mb-2"
-          >
-            Ijebu-Igbo
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-primary-foreground leading-tight"
-          >
-            Notable Places of Interest
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-3 text-primary-foreground/70 max-w-xl text-sm sm:text-base leading-relaxed"
-          >
-            Discover the landmarks, heritage sites, and community projects that define
-            the spirit and identity of Ijebu-Igbo — past, present, and future.
-          </motion.p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Visit Ijebu-Igbo"
+        title={<>Notable places <span className="italic text-gold-light">of interest</span></>}
+        crumbs={[{ label: "History & Culture", to: "/history" }, { label: "Visit" }]}
+        intro="Discover the landmarks, heritage sites, and community projects that define the spirit and identity of Ijebu-Igbo — past, present, and future."
+        backdrop="/images/atikori/atikori-market.webp"
+      />
 
       {/* Places */}
       <section className="section-padding">

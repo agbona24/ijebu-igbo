@@ -1,0 +1,127 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, Quote } from "lucide-react";
+import { Img, Reveal } from "@/components/site/primitives";
+import { useSanityKings } from "@/hooks/useSanityKings";
+
+/**
+ * The Orimolusi institution — an editorial feature in royal black.
+ * Lineage entries come from the kings collection (Sanity, with a local fallback).
+ */
+export default function OrimolusiFeature() {
+  const { data: kings = [] } = useSanityKings();
+  const reigning = kings.find((k) => k.status === "Present") ?? kings[0];
+  const lineage = [...kings].sort((a, b) => (a.status === "Present" ? 1 : 0) - (b.status === "Present" ? 1 : 0));
+
+  return (
+    <section aria-labelledby="orimolusi-title" className="grain relative overflow-hidden bg-royal text-ivory">
+      <div className="container-main relative z-10 section-padding">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
+          {/* Visual: the palace, with the reigning Orimolusi */}
+          <Reveal className="relative lg:col-span-6">
+            <figure className="relative aspect-[4/3] overflow-hidden lg:aspect-[5/6]">
+              <Img
+                src="/images/hero/aafin-orimolusi-palace-1448.webp"
+                srcSet="/images/hero/aafin-orimolusi-palace-960.webp 960w, /images/hero/aafin-orimolusi-palace-1448.webp 1448w"
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                alt="The gate of Aafin Orimolusi, the palace of the Orimolusi of Ijebu-Igbo, crowned with the royal emblem"
+                position="55% 50%"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-royal/80 via-transparent to-transparent" aria-hidden />
+              <figcaption className="absolute bottom-5 left-5 right-5 text-[11px] uppercase tracking-[0.24em] text-white/70 lg:right-[45%]">
+                Aafin Orimolusi — the palace
+              </figcaption>
+            </figure>
+            {reigning && (
+              <Link
+                to={`/heritage/orimolusi/${reigning.slug}`}
+                className="group absolute -bottom-10 right-4 w-[44%] max-w-[230px] border-[6px] border-ivory bg-ivory shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] sm:right-8 lg:-right-8"
+              >
+                <div className="aspect-[4/5] overflow-hidden">
+                  <Img
+                    src="/images/hero/orimolusi-portrait-480.webp"
+                    alt={`${reigning.name}, the reigning Orimolusi`}
+                    position="50% 15%"
+                    className="transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <p className="px-2 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-royal">Reigning Orimolusi</p>
+              </Link>
+            )}
+          </Reveal>
+
+          {/* Editorial text */}
+          <div className="on-dark lg:col-span-6 lg:pl-8 pt-6 lg:pt-0">
+            <Reveal>
+              <p className="label-accent">The Royal Institution</p>
+              <h2 id="orimolusi-title" className="heading-section text-ivory">
+                The Orimolusi of Ijebu-Igbo
+              </h2>
+              <p className="mt-6 font-display text-xl italic leading-snug text-gold-light sm:text-2xl">
+                “Ori Lomo Olusi” — only God knows who will prosper.
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.1} className="mt-8 space-y-5 text-[15px] leading-relaxed text-white/70 sm:text-base">
+              <p>
+                The Orimolusi is the first-class, paramount ruler of Ijebu-Igbo, presiding over seven Town Obas. The
+                title traces back to Onayelu, a prince of Ijebu-Ode, installed at Oke-Tako by Ogunelegi, Princess
+                Sopenlukale and the Agemo priest Moki as the first Oloja Ugbo.
+              </p>
+              <p>
+                Oke-Tako, in Oke-Sopen, remains the only seat the paramount throne has ever held. The honorific
+                His Royal Majesty is reserved for the Orimolusi and the Awujale of Ijebu-Ode alone.
+              </p>
+            </Reveal>
+
+            {reigning?.quote && (
+              <Reveal delay={0.15}>
+                <blockquote className="mt-10 border-l border-accent pl-6">
+                  <Quote size={18} className="mb-3 text-gold" aria-hidden />
+                  <p className="font-display text-2xl leading-snug text-ivory">“{reigning.quote}”</p>
+                  <footer className="mt-3 text-xs uppercase tracking-[0.2em] text-white/50">— {reigning.name}</footer>
+                </blockquote>
+              </Reveal>
+            )}
+
+            {/* Lineage */}
+            <Reveal delay={0.2} className="mt-12">
+              <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-white/50">The documented lineage</h3>
+              <ol className="mt-4 border-t border-white/10">
+                {lineage.map((k) => (
+                  <li key={k.slug} className="border-b border-white/10">
+                    <Link
+                      to={`/heritage/orimolusi/${k.slug}`}
+                      className="group flex items-center justify-between gap-4 py-4"
+                    >
+                      <span>
+                        <span className="block font-display text-xl text-ivory transition-colors group-hover:text-gold-light">
+                          {k.name}
+                        </span>
+                        <span className="text-xs text-white/50">{k.reign}</span>
+                      </span>
+                      <ArrowUpRight size={16} className="shrink-0 text-gold transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+                <li className="border-b border-white/10 py-4 text-sm text-white/45">
+                  1994 – 2022 · The throne stood vacant for twenty-eight years.
+                </li>
+              </ol>
+            </Reveal>
+
+            <Reveal delay={0.25} className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+              {reigning && (
+                <Link to={`/heritage/orimolusi/${reigning.slug}`} className="btn-primary">
+                  The Orimolusi's profile <ArrowRight size={15} aria-hidden />
+                </Link>
+              )}
+              <Link to="/blog/how-orimolusi-got-its-name" className="link-gold self-start py-2 text-ivory hover:text-gold-light sm:self-auto">
+                Two legends of the name
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

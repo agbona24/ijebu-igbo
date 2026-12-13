@@ -1,26 +1,32 @@
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
-import KingdomStats from "@/components/KingdomStats";
-import TownsShowcase from "@/components/TownsShowcase";
-import OrimolusiSection from "@/components/OrimolusiSection";
-import TimelineTeaser from "@/components/TimelineTeaser";
-import Gallery from "@/components/Gallery";
-import BlogTeaser from "@/components/BlogTeaser";
+import KingdomIntro from "@/components/home/KingdomIntro";
+import SevenTowns from "@/components/home/SevenTowns";
+import OrimolusiFeature from "@/components/home/OrimolusiFeature";
+import SevenObas from "@/components/home/SevenObas";
+import HistoryJourney from "@/components/home/HistoryJourney";
+import ArchiveTeaser from "@/components/home/ArchiveTeaser";
+import LibraryTeaser from "@/components/home/LibraryTeaser";
+import ContributeSection from "@/components/home/ContributeSection";
 import FAQ, { faqs } from "@/components/FAQ";
-import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
-import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
+import seo from "@/config/seo.json";
 
 const SITE_JSONLD = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Ijebu-Igbo Heritage",
   alternateName: "Ijebu-Igbo Heritage Archive",
-  url: "https://ijebu-igbo-heritage.example",
+  url: seo.siteUrl,
   description:
-    "A living archive of Ijebu-Igbo, a Yoruba town of seven towns in Ijebu-North, Ogun State, Nigeria — its Orimolusi, its Town Obas, its history and its heritage.",
+    "A living archive of Ijebu-Igbo, a Yoruba kingdom of seven towns in Ijebu-North, Ogun State, Nigeria — its Orimolusi, its Town Obas, its history and its heritage.",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${seo.siteUrl}/blog?q={search_term_string}`,
+    "query-input": "required name=search_term_string",
+  },
   about: {
     "@type": "Place",
     name: "Ijebu-Igbo",
@@ -36,7 +42,7 @@ const SITE_JSONLD = {
 const HOME_FAQ_JSONLD = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faqs.slice(0, 2).map((faq) => ({
+  mainEntity: faqs.slice(0, 3).map((faq) => ({
     "@type": "Question",
     name: faq.question,
     acceptedAnswer: { "@type": "Answer", text: faq.answer.join(" ") },
@@ -46,19 +52,21 @@ const HOME_FAQ_JSONLD = {
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
-      <Seo path="/" jsonLd={[SITE_JSONLD, HOME_FAQ_JSONLD]} />
-      <Hero />
-      <KingdomStats />
-      <TownsShowcase />
-      <OrimolusiSection />
-      <TimelineTeaser />
-      <Gallery />
-      <BlogTeaser />
-      <FAQ limit={2} />
-      <CTA />
+      <Navbar overlay />
+      <Seo path="/" image="/images/hero/orimolusi-portrait-1200.webp" jsonLd={[SITE_JSONLD, HOME_FAQ_JSONLD]} />
+      <main id="main">
+        <Hero />
+        <KingdomIntro />
+        <SevenTowns />
+        <OrimolusiFeature />
+        <SevenObas />
+        <HistoryJourney />
+        <ArchiveTeaser />
+        <LibraryTeaser />
+        <ContributeSection />
+        <FAQ limit={3} />
+      </main>
       <Footer />
-      <FloatingContact />
       <BackToTop />
     </div>
   );

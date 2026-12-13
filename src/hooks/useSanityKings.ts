@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { sanityClient, isSanityConfigured } from "@/lib/sanity";
+import { getSanityClient, isSanityConfigured } from "@/lib/sanityEnv";
 import { KINGS_QUERY } from "@/lib/sanityQueries";
 import { kings, type King } from "@/data/kings";
 
@@ -9,7 +9,7 @@ export function useSanityKings() {
     queryFn: async () => {
       if (!isSanityConfigured) return kings;
       try {
-        const results = await sanityClient.fetch<King[]>(KINGS_QUERY);
+        const results = await (await getSanityClient()).fetch<King[]>(KINGS_QUERY);
         return results?.length ? results : kings;
       } catch {
         return kings;

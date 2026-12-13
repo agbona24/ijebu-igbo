@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import SmoothScroll, { useLenis } from "./components/SmoothScroll";
 
 function ScrollToTop() {
@@ -19,22 +19,27 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import AboutPage from "./pages/AboutPage.tsx";
-import HeritagePage from "./pages/HeritagePage.tsx";
-import GalleryPage from "./pages/GalleryPage.tsx";
-import ContactPage from "./pages/ContactPage.tsx";
-import KingProfile from "./pages/KingProfile.tsx";
-import TourismPage from "./pages/TourismPage.tsx";
-import OjowoKingdomPage from "./pages/OjowoKingdomPage.tsx";
-import JaparaKingdomPage from "./pages/JaparaKingdomPage.tsx";
-import AtikoriKingdomPage from "./pages/AtikoriKingdomPage.tsx";
-import OkeSopenKingdomPage from "./pages/OkeSopenKingdomPage.tsx";
-import OkeAgboKingdomPage from "./pages/OkeAgboKingdomPage.tsx";
-import ImopeIjebuPage from "./pages/ImopeIjebuPage.tsx";
-import AparakiPage from "./pages/AparakiPage.tsx";
-import BlogPage from "./pages/BlogPage.tsx";
-import BlogPost from "./pages/BlogPost.tsx";
+const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const AboutPage = lazy(() => import("./pages/AboutPage.tsx"));
+const HeritagePage = lazy(() => import("./pages/HeritagePage.tsx"));
+const GalleryPage = lazy(() => import("./pages/GalleryPage.tsx"));
+const ContactPage = lazy(() => import("./pages/ContactPage.tsx"));
+const KingProfile = lazy(() => import("./pages/KingProfile.tsx"));
+const TourismPage = lazy(() => import("./pages/TourismPage.tsx"));
+const OjowoKingdomPage = lazy(() => import("./pages/OjowoKingdomPage.tsx"));
+const JaparaKingdomPage = lazy(() => import("./pages/JaparaKingdomPage.tsx"));
+const AtikoriKingdomPage = lazy(() => import("./pages/AtikoriKingdomPage.tsx"));
+const OkeSopenKingdomPage = lazy(() => import("./pages/OkeSopenKingdomPage.tsx"));
+const OkeAgboKingdomPage = lazy(() => import("./pages/OkeAgboKingdomPage.tsx"));
+const ImopeIjebuPage = lazy(() => import("./pages/ImopeIjebuPage.tsx"));
+const AparakiPage = lazy(() => import("./pages/AparakiPage.tsx"));
+const BlogPage = lazy(() => import("./pages/BlogPage.tsx"));
+const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
+const TownsPage = lazy(() => import("./pages/TownsPage.tsx"));
+const ObasPage = lazy(() => import("./pages/ObasPage.tsx"));
+const ObaProfilePage = lazy(() => import("./pages/ObaProfilePage.tsx"));
+const HistoryPage = lazy(() => import("./pages/HistoryPage.tsx"));
+const ContributePage = lazy(() => import("./pages/ContributePage.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -46,6 +51,7 @@ const App = () => (
       <SmoothScroll>
       <BrowserRouter>
         <ScrollToTop />
+        <Suspense fallback={<div className="min-h-screen bg-royal" aria-busy="true" />}>
         <Routes>
           <Route path="/"            element={<Index />} />
           <Route path="/about"       element={<AboutPage />} />
@@ -63,9 +69,15 @@ const App = () => (
           <Route path="/blog"        element={<BlogPage />} />
           <Route path="/blog/:slug"  element={<BlogPost />} />
           <Route path="/heritage/orimolusi/:slug" element={<KingProfile />} />
+          <Route path="/towns"         element={<TownsPage />} />
+          <Route path="/obas"          element={<ObasPage />} />
+          <Route path="/obas/:slug"    element={<ObaProfilePage />} />
+          <Route path="/history"       element={<HistoryPage />} />
+          <Route path="/contribute"    element={<ContributePage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*"            element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
       </SmoothScroll>
     </TooltipProvider>

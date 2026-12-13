@@ -6,7 +6,8 @@
   "routes": {
     "/": {
       "title": "Ijebu-Igbo Heritage — The Orimolusi, the Seven Towns & Their History",
-      "description": "A living archive of Ijebu-Igbo, Ogun State — the Orimolusi paramount stool, the seven Town Obas, and the history, places and people of this Yoruba kingdom."
+      "description": "A living archive of Ijebu-Igbo, Ogun State — the Orimolusi paramount stool, the seven Town Obas, and the history, places and people of this Yoruba kingdom.",
+      "image": "/images/hero/orimolusi-portrait-1200.webp"
     },
     "/about": {
       "title": "About This Archive | Ijebu-Igbo Heritage",
@@ -14,19 +15,21 @@
     },
     "/heritage": {
       "title": "Ijebu-Igbo Heritage: Orimolusi, Council of Obas & History",
-      "description": "Explore Ijebu-Igbo's history, the Orimolusi paramount ruler, the Council of Obas, and the seven towns of this Yoruba kingdom in Ogun State, Nigeria."
+      "description": "Explore Ijebu-Igbo's history, the Orimolusi paramount ruler, the Council of Obas, and the seven towns of this Yoruba kingdom in Ogun State, Nigeria.",
+      "image": "/images/ijebu-traditional-council-chart.webp"
     },
     "/gallery": {
-      "title": "Gallery — Ijebu-Igbo Towns, Palaces & Festivals",
-      "description": "Photos of Ijebu-Igbo's towns, palaces, landmarks and festivals, including Ojude Oba."
+      "title": "Heritage Archive — Photographs & Films of Ijebu-Igbo",
+      "description": "A curated digital archive of Ijebu-Igbo: royal portraits, Ojude Oba films, traditional institutions, landmarks and historical photographs, searchable by category and town.",
+      "image": "/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp"
     },
     "/contact": {
       "title": "Contact | Ijebu-Igbo Heritage",
       "description": "Get in touch with the Ijebu-Igbo Heritage archive — corrections, contributions, and general enquiries."
     },
     "/blog": {
-      "title": "Ijebu-Igbo Blog — History, Kingship & Culture",
-      "description": "Articles on Ijebu-Igbo's history, the Orimolusi and Town Obas, oriki, chieftaincy titles and culture."
+      "title": "Heritage Library — Ijebu-Igbo History, Kingship & Culture",
+      "description": "The Ijebu-Igbo Heritage Library: articles on the history of Ijebu-Igbo, the Orimolusi and Town Obas, chieftaincy, landmarks, personalities, culture and oral history."
     },
     "/tourism": {
       "title": "Visit Ijebu-Igbo: Attractions & Landmarks",
@@ -34,31 +37,103 @@
     },
     "/ojowo": {
       "title": "Ojowo, Ijebu Igbo — Olokine of Ojowo | Heritage",
-      "description": "Discover Ojowo, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), its Olokine ruler, chiefs and Baales within the Orimolusi traditional council."
+      "description": "Discover Ojowo, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), its Olokine ruler, chiefs and Baales within the Orimolusi traditional council.",
+      "image": "/images/ojowo/oba-olokine-abdulrasheed-banjo.webp"
     },
     "/japara": {
       "title": "Japara, Ijebu Igbo — Abijaparako of Japara | Heritage",
-      "description": "Discover Japara, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), its Abijaparako ruler, history, chiefs and Ituns within the Orimolusi traditional council."
+      "description": "Discover Japara, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), its Abijaparako ruler, history, chiefs and Ituns within the Orimolusi traditional council.",
+      "image": "/images/japara/oba-abijaparako-aderemi-adewale-ogunye.webp"
     },
     "/atikori": {
       "title": "Atikori, Ijebu Igbo — Keegbo of Atikori | Heritage",
-      "description": "Discover Atikori, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), its Keegbo ruler, eight Itun agba, heritage places and anthem within the Orimolusi traditional council."
+      "description": "Discover Atikori, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), its Keegbo ruler, eight Itun agba, heritage places and anthem within the Orimolusi traditional council.",
+      "image": "/images/atikori/st-james-church-atikori.webp"
     },
     "/oke-sopen": {
       "title": "Oke-Sopen, Ijebu Igbo — Sopenlukale of Oke-Sopen | Heritage",
-      "description": "Discover Oke-Sopen, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), its Sopenlukale ruler and the full history of past rulers since 1886."
+      "description": "Discover Oke-Sopen, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), its Sopenlukale ruler and the full history of past rulers since 1886.",
+      "image": "/images/oke-sopen/royal-archway-oba-sopenlukale.webp"
     },
     "/oke-agbo": {
       "title": "Oke-Agbo, Ijebu Igbo — Bejeroku of Oke-Agbo | Heritage",
-      "description": "Discover Oke-Agbo, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), its Bejeroku ruler and the Baales of its constituent villages."
+      "description": "Discover Oke-Agbo, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), its Bejeroku ruler and the Baales of its constituent villages.",
+      "image": "/images/oke-agbo/oba-bejeroku-stephen-adekoya.webp"
     },
     "/imope-ijebu": {
       "title": "Imope-Ijebu — Onimope of Imope-Ijebu | Heritage",
-      "description": "Discover Imope-Ijebu, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), and its Onimope ruler."
+      "description": "Discover Imope-Ijebu, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), and its Onimope ruler.",
+      "image": "/images/imope-ijebu/oba-onimope-tajudeen-omotayo.webp"
     },
     "/aparaki": {
       "title": "Aparaki — Alaparaki of Aparaki | Heritage",
-      "description": "Discover Aparaki, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), and its Alaparaki ruler."
+      "description": "Discover Aparaki, one of the towns of Ijebu-Igbo (Orimolusi Kingdom), and its Alaparaki ruler.",
+      "image": "/images/aparaki/oba-alaparaki-julius-benedict-ogunfowora.webp"
+    },
+    "/towns": {
+      "title": "The Seven Towns of Ijebu-Igbo — Oke-Sopen, Ojowo, Atikori & More",
+      "description": "Oke-Sopen, Ojowo, Atikori, Oke-Agbo, Japara, Imope-Ijebu and Aparaki — the seven towns of Ijebu-Igbo, their histories and their royal institutions.",
+      "image": "/images/oke-sopen/royal-archway-oba-sopenlukale.webp"
+    },
+    "/obas": {
+      "title": "The Obas of Ijebu-Igbo — The Orimolusi & the Seven Town Obas",
+      "description": "Royal profiles of the Orimolusi of Ijebu-Igbo and the seven Town Obas: the Sopenlukale, Olokine, Keegbo, Bejeroku, Abijaparako, Onimope and Alaparaki.",
+      "image": "/images/ijebu-igbo-council-of-obas.webp"
+    },
+    "/history": {
+      "title": "History & Culture of Ijebu-Igbo — A Historical Timeline",
+      "description": "The documented history of Ijebu-Igbo from the founding at Oke-Tako to the restoration of the Orimolusi throne — milestones, personalities, towns and culture.",
+      "image": "/images/hero/oba-adeboye-640.webp"
+    },
+    "/contribute": {
+      "title": "Contribute to the Ijebu-Igbo Heritage Archive",
+      "description": "Share historical photographs, oral histories and documents, or correct a record. Every submission is reviewed before it joins the public archive.",
+      "image": "/images/oba-adeboye-2.webp"
+    },
+    "/obas/sopenlukale": {
+      "title": "The Sopenlukale of Oke-Sopen — Oba (Dr.) M. A. Yusuf, Erinkitola I | Ijebu-Igbo Heritage",
+      "description": "Royal profile of Oba (Dr.) M. A. Yusuf, Erinkitola I, the Sopenlukale of Oke-Sopen, one of the seven Town Obas under the Orimolusi of Ijebu-Igbo: biography, royal history and records.",
+      "image": "/images/oke-sopen/oba-sopenlukale-mufutau-adesesan-yusuf.webp"
+    },
+    "/obas/olokine": {
+      "title": "The Olokine of Ojowo — Oba Abdulrasheed Abayomi Banjo, PhD | Ijebu-Igbo Heritage",
+      "description": "Royal profile of Oba Abdulrasheed Abayomi Banjo, PhD, the Olokine of Ojowo, one of the seven Town Obas under the Orimolusi of Ijebu-Igbo: biography, royal history and records.",
+      "image": "/images/ojowo/oba-olokine-abdulrasheed-banjo.webp"
+    },
+    "/obas/keegbo": {
+      "title": "The Keegbo of Atikori — Oba Ibitoye Solaja, JP | Ijebu-Igbo Heritage",
+      "description": "Royal profile of Oba Ibitoye Solaja, JP, the Keegbo of Atikori, one of the seven Town Obas under the Orimolusi of Ijebu-Igbo: biography, royal history and records.",
+      "image": "/images/atikori/oba-keegbo-ibitoye-solaja.webp"
+    },
+    "/obas/bejeroku": {
+      "title": "The Bejeroku of Oke-Agbo — Oba Stephen Adekoya | Ijebu-Igbo Heritage",
+      "description": "Royal profile of Oba Stephen Adekoya, the Bejeroku of Oke-Agbo, one of the seven Town Obas under the Orimolusi of Ijebu-Igbo: biography, royal history and records.",
+      "image": "/images/oke-agbo/oba-bejeroku-stephen-adekoya.webp"
+    },
+    "/obas/abijaparako": {
+      "title": "The Abijaparako of Japara — Oba Aderemi Adewale Ogunye, JP | Ijebu-Igbo Heritage",
+      "description": "Royal profile of Oba Aderemi Adewale Ogunye, JP, the Abijaparako of Japara, one of the seven Town Obas under the Orimolusi of Ijebu-Igbo: biography, royal history and records.",
+      "image": "/images/japara/oba-abijaparako-aderemi-adewale-ogunye.webp"
+    },
+    "/obas/onimope": {
+      "title": "The Onimope of Imope-Ijebu — Oba Tajudeen Kolawole Omotayo | Ijebu-Igbo Heritage",
+      "description": "Royal profile of Oba Tajudeen Kolawole Omotayo, the Onimope of Imope-Ijebu, one of the seven Town Obas under the Orimolusi of Ijebu-Igbo: biography, royal history and records.",
+      "image": "/images/imope-ijebu/oba-onimope-tajudeen-omotayo.webp"
+    },
+    "/obas/alaparaki": {
+      "title": "The Alaparaki of Aparaki — Oba Prof. Julius Adeniyi Benedict-Ogunfowora | Ijebu-Igbo Heritage",
+      "description": "Royal profile of Oba Prof. Julius Adeniyi Benedict-Ogunfowora, the Alaparaki of Aparaki, one of the seven Town Obas under the Orimolusi of Ijebu-Igbo: biography, royal history and records.",
+      "image": "/images/aparaki/oba-alaparaki-julius-benedict-ogunfowora.webp"
+    },
+    "/heritage/orimolusi/jaiyeoba-adebajo": {
+      "title": "Oba Lawrence Jaiyeoba Adebajo — The Orimolusi of Ijebu-Igbo | Ijebu-Igbo Heritage",
+      "description": "Profile of Oba Lawrence Jaiyeoba Adedeji Tanimowo Adebajo, the reigning Orimolusi of Ijebu-Igbo: biography, lineage, milestones and photographs.",
+      "image": "/images/hero/orimolusi-portrait-1200.webp"
+    },
+    "/heritage/orimolusi/adeboye": {
+      "title": "Late Oba Joel Adeboye — Orimolusi of Ijebu-Igbo (1947–1955) | Ijebu-Igbo Heritage",
+      "description": "Late Oba Joel Adeboye, Orimolusi of Ijebu-Igbo 1947–1955 and the architect of modern Ijebu-Igbo: biography, contributions and legacy.",
+      "image": "/images/oba-adeboye-2.webp"
     }
   }
 }

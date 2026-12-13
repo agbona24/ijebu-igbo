@@ -169,7 +169,7 @@ function ObaCard({ oba, index }: { oba: typeof gradeTwo[0]; index: number }) {
             <div className="flex items-center shrink-0">
               <ImageWithSkeleton
                 src={"photo" in oba ? (oba.photo as string | null) : null}
-                alt={"name" in oba ? String(oba.name) : oba.title}
+                alt={oba.name}
                 className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-white/30 shadow-md"
                 imgClassName="object-cover rounded-full"
                 fallback={<User className="w-6 h-6 text-white/50" />}
@@ -236,12 +236,12 @@ function ObaCard({ oba, index }: { oba: typeof gradeTwo[0]; index: number }) {
                         <div className="text-center">
                           <ImageWithSkeleton
                             src={oba.photo as string}
-                            alt={"name" in oba ? String(oba.name) : oba.title}
+                            alt={oba.name}
                             className="w-full max-w-[200px] mx-auto rounded-2xl shadow-md border border-border aspect-[3/4]"
                             imgClassName="object-cover rounded-2xl"
                           />
                           <p className="text-xs font-semibold text-foreground mt-2 leading-snug">
-                            {"name" in oba ? String(oba.name) : `${oba.title} of ${oba.area}`}
+                            {oba.name}
                           </p>
                         </div>
                       )}
@@ -311,12 +311,12 @@ function ObaCard({ oba, index }: { oba: typeof gradeTwo[0]; index: number }) {
                     <div className="text-center">
                       <ImageWithSkeleton
                         src={oba.photo as string}
-                        alt={"name" in oba ? String(oba.name) : oba.title}
+                        alt={oba.name}
                         className="w-full max-w-[200px] mx-auto rounded-2xl shadow-md border border-border aspect-[3/4]"
                         imgClassName="object-cover rounded-2xl"
                       />
                       <p className="text-xs font-semibold text-foreground mt-2 leading-snug">
-                        {"name" in oba ? String(oba.name) : `${oba.title} of ${oba.area}`}
+                        {oba.name}
                       </p>
                     </div>
                   )}

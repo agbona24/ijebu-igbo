@@ -55,6 +55,8 @@ function toAbsolute(image) {
 
 function buildHtml({ title, description, image, url, type = "website" }) {
   let html = indexHtml;
+  // The hero preload only helps the homepage; drop it elsewhere.
+  if (url !== siteUrl) html = html.replace(/\s*<!-- Hero imagery[\s\S]*?imagesizes="[^"]*" \/>/, "");
   const img = toAbsolute(image);
   html = setTitle(html, title);
   html = setCanonical(html, url);
@@ -91,9 +93,9 @@ function addSitemap(routePath, priority = "0.7") {
 let staticCount = 0;
 for (const [routePath, meta] of Object.entries(routes)) {
   const url = `${siteUrl}${routePath === "/" ? "" : routePath}`;
-  const html = buildHtml({ title: meta.title, description: meta.description, url });
+  const html = buildHtml({ title: meta.title, description: meta.description, image: meta.image, url, type: routePath.startsWith("/obas/") || routePath.startsWith("/heritage/orimolusi/") ? "profile" : "website" });
   writeRoute(routePath, html);
-  addSitemap(routePath, routePath === "/" ? "1.0" : "0.7");
+  addSitemap(routePath, routePath === "/" ? "1.0" : routePath.split("/").length > 2 ? "0.8" : "0.9");
   staticCount++;
   console.log(`  ✓  ${routePath}`);
 }

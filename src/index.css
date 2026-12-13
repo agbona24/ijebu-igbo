@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -45,53 +43,63 @@
 }
 
 @layer base {
+    /* ── Ijebu-Igbo Heritage design tokens ─────────────────────────────
+     Royal Black #171513 · Heritage Gold #B88A28 · Warm Ivory #F5F0E7
+     Deep Royal Brown #493525 · Soft White #FFFFFF                     */
   :root {
-    --background: 40 30% 98%;
-    --foreground: 20 10% 9%;
+    --background: 39 41% 93%;          /* warm ivory */
+    --foreground: 30 10% 8%;           /* royal black */
 
-    --card: 40 30% 99%;
-    --card-foreground: 20 10% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 10% 8%;
 
-    --popover: 40 30% 99%;
-    --popover-foreground: 20 10% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 10% 8%;
 
-    --primary: 20 10% 10%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 30 10% 8%;              /* royal black */
+    --primary-foreground: 39 41% 96%;
 
-    --secondary: 38 80% 33%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 27 33% 22%;           /* deep royal brown */
+    --secondary-foreground: 39 41% 96%;
 
-    --muted: 30 10% 95%;
-    --muted-foreground: 30 6% 40%;
+    --muted: 37 30% 88%;
+    --muted-foreground: 28 12% 32%;
 
-    --accent: 38 80% 33%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 41 64% 44%;              /* heritage gold */
+    --accent-foreground: 30 10% 8%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --gold: 41 64% 44%;
+    --gold-ink: 40 69% 30%;            /* gold for small text on ivory (AA) */
+    --gold-light: 42 62% 62%;          /* gold for small text on black (AA) */
+    --ivory: 39 41% 93%;
+    --royal: 30 10% 8%;
+    --brown: 27 33% 22%;
 
-    --border: 30 10% 88%;
-    --input: 30 10% 88%;
-    --ring: 38 80% 33%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.5rem;
+    --border: 36 22% 80%;
+    --input: 36 22% 78%;
+    --ring: 41 64% 44%;
 
-    --surface: 30 15% 96%;
-    --charcoal: 20 8% 7%;
+    --radius: 0.25rem;
 
-    --shadow-ceramic: 0 10px 40px -10px rgba(0,0,0,0.06);
-    --shadow-elevated: 0 20px 60px -15px rgba(20,15,10,0.22);
+    --surface: 38 33% 89%;
+    --charcoal: 30 12% 6%;
+
+    --shadow-ceramic: 0 1px 2px rgba(23,21,19,0.04), 0 12px 32px -16px rgba(23,21,19,0.18);
+    --shadow-elevated: 0 30px 60px -30px rgba(23,21,19,0.45);
 
     --ease-weighted: cubic-bezier(0.16, 1, 0.3, 1);
 
-    --sidebar-background: 40 25% 97%;
-    --sidebar-foreground: 20 8% 26%;
-    --sidebar-primary: 20 10% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 30 10% 95%;
-    --sidebar-accent-foreground: 20 8% 15%;
-    --sidebar-border: 30 10% 88%;
-    --sidebar-ring: 38 80% 33%;
+    --sidebar-background: 39 41% 95%;
+    --sidebar-foreground: 30 10% 20%;
+    --sidebar-primary: 30 10% 8%;
+    --sidebar-primary-foreground: 39 41% 96%;
+    --sidebar-accent: 37 30% 88%;
+    --sidebar-accent-foreground: 30 10% 12%;
+    --sidebar-border: 36 22% 80%;
+    --sidebar-ring: 41 64% 44%;
   }
 
   .dark {
@@ -130,60 +138,126 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
+    font-feature-settings: "lnum" 1, "kern" 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--gold));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: hsl(var(--gold) / 0.3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
+  /* Buttons — square, editorial, uppercase */
   .btn-primary {
-    @apply px-5 py-3 md:px-8 md:py-4 bg-accent text-charcoal font-bold rounded-lg md:rounded-sm 
-           transition-all duration-300 hover:brightness-110 hover:shadow-elevated
-           active:scale-[0.98] active:brightness-95 touch-manipulation min-h-[48px] flex items-center justify-center;
+    @apply inline-flex items-center justify-center gap-2 px-6 md:px-8 min-h-[48px] bg-accent text-[hsl(var(--royal))]
+           text-[12px] font-semibold uppercase tracking-[0.18em] rounded-sm
+           transition-all duration-300 hover:bg-[hsl(42_62%_52%)] hover:shadow-elevated
+           active:scale-[0.98] touch-manipulation;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 px-6 md:px-8 min-h-[48px] bg-primary text-primary-foreground
+           text-[12px] font-semibold uppercase tracking-[0.18em] rounded-sm
+           transition-all duration-300 hover:bg-secondary active:scale-[0.98] touch-manipulation;
   }
 
   .btn-outline {
-    @apply px-6 py-3.5 md:px-8 md:py-4 border border-border text-foreground font-bold rounded-lg md:rounded-sm 
-           transition-all duration-300 hover:bg-muted
-           active:scale-[0.98] active:bg-muted/80 touch-manipulation;
+    @apply inline-flex items-center justify-center gap-2 px-6 md:px-8 min-h-[48px] border border-foreground/25 text-foreground
+           text-[12px] font-semibold uppercase tracking-[0.18em] rounded-sm
+           transition-all duration-300 hover:border-foreground hover:bg-foreground hover:text-background
+           active:scale-[0.98] touch-manipulation;
   }
 
   .btn-outline-light {
-    @apply px-5 py-3 md:px-8 md:py-4 border border-primary-foreground/30 text-primary-foreground font-bold rounded-lg md:rounded-sm 
-           transition-all duration-300 hover:bg-primary-foreground/10
-           active:scale-[0.98] active:bg-primary-foreground/20 touch-manipulation min-h-[48px];
+    @apply inline-flex items-center justify-center gap-2 px-6 md:px-8 min-h-[48px] border border-white/30 text-white
+           text-[12px] font-semibold uppercase tracking-[0.18em] rounded-sm
+           transition-all duration-300 hover:border-accent hover:text-[hsl(var(--gold-light))]
+           active:scale-[0.98] touch-manipulation;
   }
 
+  /* Text link with animated gold underline */
+  .link-gold {
+    @apply relative inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em];
+    background-image: linear-gradient(hsl(var(--gold)), hsl(var(--gold)));
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 4px;
+    transition: background-size .4s var(--ease-weighted), color .3s;
+  }
+  .link-gold:hover { background-size: 40% 1px; }
+
   .section-padding {
-    @apply py-8 md:py-12 lg:py-16;
+    @apply py-16 md:py-24 lg:py-28;
   }
 
   .container-main {
-    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+    @apply container mx-auto px-5 sm:px-6 lg:px-10;
   }
 
-  /* Touch-optimized card */
   .touch-card {
-    @apply active:scale-[0.99] active:brightness-95 transition-transform duration-150 touch-manipulation;
+    @apply active:scale-[0.99] transition-transform duration-150 touch-manipulation;
   }
 
-  /* Mobile-first tap targets (min 44px) */
   .tap-target {
     @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
   }
 
+  /* Section label: refined uppercase eyebrow with hairline */
   .label-accent {
-    @apply text-xs sm:text-sm font-bold tracking-[0.15em] sm:tracking-[0.2em] text-accent uppercase mb-2 sm:mb-4;
+    @apply inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase mb-3 sm:mb-5;
+    color: var(--label-color, hsl(var(--gold-ink)));
   }
+  .label-accent::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: hsl(var(--gold));
+    flex-shrink: 0;
+  }
+  .on-dark { --label-color: hsl(var(--gold-light)); }
+  .bg-primary .label-accent, .bg-charcoal .label-accent, .bg-secondary .label-accent { --label-color: hsl(var(--gold-light)); }
 
   .heading-section {
-    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-bold text-primary leading-tight tracking-tight;
+    @apply font-display font-semibold text-foreground leading-[1.02] tracking-[-0.01em];
+    font-size: clamp(2.1rem, 1.4rem + 3vw, 3.9rem);
+  }
+
+  .heading-display {
+    @apply font-display font-semibold leading-[0.95] tracking-[-0.015em];
   }
 
   .text-body {
-    @apply text-muted-foreground leading-relaxed text-sm sm:text-base;
+    @apply text-muted-foreground leading-relaxed text-[15px] sm:text-base;
+  }
+
+  .text-lead {
+    @apply text-foreground/75 leading-relaxed text-base sm:text-lg;
   }
 
   .surface-card {
     @apply bg-card shadow-ceramic transition-all duration-300;
+  }
+
+  .hairline { @apply border-[hsl(var(--foreground)/0.12)]; }
+
+  /* Editorial drop cap */
+  .drop-cap::first-letter {
+    @apply font-display float-left text-[4.2rem] leading-[0.8] pr-3 pt-2 text-[hsl(var(--gold-ink))] font-semibold;
   }
 }
 
@@ -202,6 +276,24 @@
   }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+
+
+  /* Subtle paper grain for dark sections — pure CSS, no image request */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .06;
+    z-index: 1;
+    background-image: radial-gradient(rgba(255,255,255,.6) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+    mix-blend-mode: overlay;
   }
 
   /* Smooth touch scrolling */
