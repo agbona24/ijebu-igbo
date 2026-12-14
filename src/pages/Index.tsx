@@ -5,7 +5,7 @@ import ExplorePortal from "@/components/home/ExplorePortal";
 import CultureFestivals from "@/components/home/CultureFestivals";
 import PeopleSection from "@/components/home/PeopleSection";
 import KingdomIntro from "@/components/home/KingdomIntro";
-import SevenTowns from "@/components/home/SevenTowns";
+import TownsJourney from "@/components/home/TownsJourney";
 import OrimolusiFeature from "@/components/home/OrimolusiFeature";
 import SevenObas from "@/components/home/SevenObas";
 import HistoryJourney from "@/components/home/HistoryJourney";
@@ -59,9 +59,8 @@ const Index = () => {
       <Seo path="/" image="/images/hero/heritage-banner-1200.webp" jsonLd={[SITE_JSONLD, HOME_FAQ_JSONLD]} />
       <main id="main">
         <Hero />
-        <ExplorePortal />
         <KingdomIntro />
-        <SevenTowns />
+        <TownsJourney />
         <OrimolusiFeature />
         <SevenObas />
         <CultureFestivals />
@@ -70,6 +69,7 @@ const Index = () => {
         <ArchiveTeaser />
         <LibraryTeaser />
         <ContributeSection />
+        <ExplorePortal />
         <FAQ limit={3} />
       </main>
       <Footer />

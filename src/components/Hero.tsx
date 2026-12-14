@@ -21,7 +21,7 @@ import { EASE } from "@/components/site/primitives";
  * (perspective + translateZ, no WebGL, no extra libraries). Scrolling moves
  * a camera through it:
  *
- *   Act I   "Our People. Our Heritage. Our Future." over the sunset banner.
+ *   Act I   "Seven Towns. One Kingdom. A Living Heritage." over the sunset banner.
  *   Travel  The headline flies past the camera, embers drift by on their own
  *           depth planes, the sun's light swells and the camera pushes in.
  *   Act II  The seven towns light up one by one, ending on
@@ -33,9 +33,9 @@ import { EASE } from "@/components/site/primitives";
  */
 
 const HEADLINE = [
-  { text: "Our People.", gold: false },
-  { text: "Our Heritage.", gold: false },
-  { text: "Our Future.", gold: true },
+  { text: "Seven Towns.", gold: false },
+  { text: "One Kingdom.", gold: false },
+  { text: "A Living Heritage.", gold: true },
 ];
 
 /** Fixed positions so the embers render the same on server and client. */
@@ -220,7 +220,7 @@ export default function Hero() {
               {/* Act I */}
               <motion.div
                 style={{ z: headZ, opacity: headOpacity, visibility: headVis }}
-                className="[grid-area:1/1] self-center will-change-transform md:max-w-[min(40rem,46vw)]"
+                className="[grid-area:1/1] self-center will-change-transform md:max-w-[min(44rem,52vw)]"
               >
                 <motion.p
                   {...enter(0.15, 12)}
@@ -233,7 +233,7 @@ export default function Hero() {
 
                 <h1
                   id="hero-title"
-                  className="font-display text-[clamp(2.7rem,min(5.6vw,9.6vh),6.2rem)] font-bold leading-[0.98] tracking-[-0.01em] text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]"
+                  className="font-display text-[clamp(2.4rem,min(4.4vw,8vh),5rem)] font-bold leading-[0.98] tracking-[-0.01em] text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]"
                 >
                   {HEADLINE.map((line, i) => (
                     <span key={line.text} className="block overflow-hidden pb-[0.05em]">
@@ -252,17 +252,23 @@ export default function Hero() {
                 <p
                   className="mt-5 max-w-[31rem] font-display text-lg leading-snug text-white/90 sm:text-xl lg:mt-7 lg:text-[1.4rem]"
                 >
-                  Discover the rich history, vibrant culture, traditions, food, towns and the enduring legacy of the
-                  Ijebu-Igbo people, past, present and future.
+                  A digital repository preserving the history, culture and identity of Ijebu-Igbo: its royal
+                  institution, its seven towns and the people who carry them forward.
                 </p>
 
-                <motion.div {...enter(1.05)} className="mt-7 lg:mt-9">
+                <motion.div {...enter(1.05)} className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 lg:mt-9">
                   <Link
-                    to="/explore"
-                    className="group inline-flex items-center gap-4 rounded-full border border-[#E9B949]/80 bg-[#0b0f1c]/25 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9B949] backdrop-blur-[2px] transition-colors hover:bg-[#E9B949] hover:text-[#0b0f1c] sm:text-sm"
+                    to="/explore/towns"
+                    className="group inline-flex items-center gap-4 rounded-full border border-[#E9B949] bg-[#E9B949] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.26em] text-[#0b0f1c] transition-colors hover:bg-transparent hover:text-[#E9B949] sm:text-sm"
                   >
-                    Explore Ijebu-Igbo
+                    Discover the Seven Towns
                     <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  </Link>
+                  <Link
+                    to="/contribute"
+                    className="link-gold py-2 text-xs uppercase tracking-[0.22em] text-white hover:text-[#E9B949] sm:text-sm"
+                  >
+                    Contribute to the archive
                   </Link>
                 </motion.div>
               </motion.div>

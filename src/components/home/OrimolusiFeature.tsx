@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Quote } from "lucide-react";
-import { Img, Reveal } from "@/components/site/primitives";
+import { Img, ImageReveal, ParallaxFrame, Reveal } from "@/components/site/primitives";
 import { useSanityKings } from "@/hooks/useSanityKings";
 
 /**
@@ -18,7 +18,9 @@ export default function OrimolusiFeature() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
           {/* Visual: the palace, with the reigning Orimolusi */}
           <Reveal className="relative lg:col-span-6">
-            <figure className="relative aspect-[4/3] overflow-hidden lg:aspect-[5/6]">
+            <ImageReveal className="aspect-[4/3] lg:aspect-[5/6]">
+            <figure className="relative h-full overflow-hidden">
+              <ParallaxFrame className="h-full" range={6}>
               <Img
                 src="/images/hero/aafin-orimolusi-palace-1448.webp"
                 srcSet="/images/hero/aafin-orimolusi-palace-960.webp 960w, /images/hero/aafin-orimolusi-palace-1448.webp 1448w"
@@ -26,11 +28,13 @@ export default function OrimolusiFeature() {
                 alt="The gate of Aafin Orimolusi, the palace of the Orimolusi of Ijebu-Igbo, crowned with the royal emblem"
                 position="55% 50%"
               />
+              </ParallaxFrame>
               <div className="absolute inset-0 bg-gradient-to-t from-royal/80 via-transparent to-transparent" aria-hidden />
               <figcaption className="absolute bottom-5 left-5 right-5 text-[11px] uppercase tracking-[0.24em] text-white/70 lg:right-[45%]">
                 Aafin Orimolusi — the palace
               </figcaption>
             </figure>
+            </ImageReveal>
             {reigning && (
               <Link
                 to={`/royal/orimolusi/${reigning.slug}`}

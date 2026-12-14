@@ -1,5 +1,5 @@
-import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
-import type { ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, type HTMLMotionProps } from "framer-motion";
+import { useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -139,5 +139,111 @@ export function Img({
     <span className="block h-full w-full" style={{ transform: `scale(${crop.scale})`, transformOrigin: crop.origin }}>
       {img}
     </span>
+  );
+}
+
+/**
+ * Image that is unveiled by a clip-path wipe on first view, with a slow settle
+ * from a slight zoom. Only clip-path/transform animate. Static with reduced motion.
+ */
+export function ImageReveal({
+  children,
+  className,
+  delay = 0,
+  from = "bottom",
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  from?: "bottom" | "left";
+}) {
+  const reduce = useReducedMotion();
+  const hidden = from === "left" ? "inset(0 100% 0 0)" : "inset(100% 0 0 0)";
+  return (
+    <motion.div
+      className={cn("overflow-hidden", className)}
+      initial={reduce ? false : { clipPath: hidden }}
+      whileInView={{ clipPath: "inset(0 0% 0% 0)" }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 1.3, delay, ease: EASE }}
+    >
+      <motion.div
+        className="h-full w-full"
+        initial={reduce ? false : { scale: 1.18 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 1.8, delay, ease: EASE }}
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/**
+ * Subtle parallax: the image is taller than its frame and drifts against the
+ * scroll by `range` percent. Falls back to a static fill with reduced motion.
+ */
+export function ParallaxFrame({
+  children,
+  className,
+  range = 8,
+}: {
+  children: ReactNode;
+  className?: string;
+  range?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [`-${range}%`, `${range}%`]);
+  return (
+    <div ref={ref} className={cn("relative overflow-hidden", className)}>
+      <motion.div
+        style={reduce ? undefined : { y, scale: 1 + (range * 2.4) / 100 }}
+        className="absolute inset-0 will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Headline whose words rise out of a mask one after another. The full text is
+ * kept in one aria-label so screen readers read a single heading.
+ */
+export function SplitHeading({
+  text,
+  className,
+  delay = 0,
+  as: Tag = "h2",
+  id,
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+  as?: "h1" | "h2" | "h3";
+  id?: string;
+}) {
+  const reduce = useReducedMotion();
+  const words = text.split(" ");
+  return (
+    <Tag id={id} aria-label={text} className={className}>
+      {words.map((w, i) => (
+        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+          <motion.span
+            className="inline-block"
+            initial={reduce ? false : { y: "110%" }}
+            whileInView={{ y: "0%" }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.9, delay: delay + i * 0.07, ease: EASE }}
+          >
+            {w}
+            {i < words.length - 1 ? "\u00A0" : ""}
+          </motion.span>
+        </span>
+      ))}
+    </Tag>
   );
 }

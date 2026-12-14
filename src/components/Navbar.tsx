@@ -7,7 +7,7 @@ import SearchModal from "@/components/SearchModal";
 import { useLang } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import { TOWNS } from "@/data/towns";
-import { navPages, sectionOf, SECTIONS } from "@/lib/sitemap";
+import { PAGES, SECTIONS } from "@/lib/sitemap";
 
 type SubLink = { label: string; href: string; note?: string };
 type NavItem = {
@@ -18,6 +18,8 @@ type NavItem = {
   /** Dropdown on desktop, nested list in the mobile menu. */
   children: SubLink[];
   feature?: { title: string; body: string; image: string; position?: string };
+  /** Listed only in the mobile menu (the brand is the desktop link). */
+  mobileOnly?: boolean;
 };
 
 const PEOPLE_LINKS: SubLink[] = [
@@ -29,24 +31,125 @@ const PEOPLE_LINKS: SubLink[] = [
   { label: "Achievers", href: "/people/youth-achievers", note: "The next generation" },
 ];
 
-const FEATURE_POSITION: Record<string, string> = { royal: "50% 15%", people: "50% 30%", stories: "50% 30%" };
+const img = (key: string) => SECTIONS.find((s) => s.key === key)?.image ?? "";
+const page = (path: string, label?: string, note?: string): SubLink => {
+  const p = PAGES.find((x) => x.path === path);
+  return { label: label ?? p?.title ?? path, href: path, note: note ?? p?.note };
+};
+const startsWith = (...prefixes: string[]) => (p: string) => prefixes.some((x) => p === x || p.startsWith(`${x}/`));
 
-/** Header menus, built from the sections in src/config/sitemap.json. */
-export const NAV_LINKS: NavItem[] = SECTIONS.map((s) => ({
-  key: s.key,
-  label: s.label,
-  href: s.path,
-  match: (p: string) =>
-    sectionOf(p)?.key === s.key || (s.key === "explore" && p.startsWith("/towns/")) || (s.key === "royal" && p.startsWith("/royal/")),
-  children:
-    s.key === "people"
-      ? PEOPLE_LINKS
-      : [{ label: "Overview", href: s.path, note: s.tagline }, ...navPages(s).map((p) => ({ label: p.title, href: p.path, note: p.note }))],
-  feature: { title: s.title, body: s.intro, image: s.image, position: FEATURE_POSITION[s.key] },
-}));
+/**
+ * Header menus. Eight destinations; each maps onto pages defined in
+ * src/config/sitemap.json. "Home" is the brand link on desktop and a list item
+ * in the mobile menu.
+ */
+export const NAV_LINKS: NavItem[] = [
+  {
+    key: "home",
+    label: "Home",
+    href: "/",
+    match: (p) => p === "/",
+    children: [],
+    mobileOnly: true,
+  },
+  {
+    key: "kingdom",
+    label: "Our Kingdom",
+    href: "/heritage/history",
+    match: startsWith("/heritage/history", "/heritage/origins", "/about"),
+    children: [
+      page("/heritage/history", "History of Ijebu-Igbo", "How a hunters' settlement became a kingdom"),
+      page("/heritage/origins", "Origins & Ancestry"),
+      page("/about/mission", "Mission & Vision"),
+      page("/about/editorial-policy"),
+      page("/about/contributors"),
+    ],
+    feature: { title: "Our Kingdom", body: "Who the people of Ijebu-Igbo are, where they came from, and how the kingdom came to be.", image: img("about") },
+  },
+  {
+    key: "towns",
+    label: "Seven Towns",
+    href: "/explore/towns",
+    match: startsWith("/explore/towns", "/towns"),
+    children: [],
+  },
+  {
+    key: "royal",
+    label: "Royal Institution",
+    href: "/royal",
+    match: startsWith("/royal"),
+    children: [
+      { label: "Overview", href: "/royal", note: "The Orimolusi and the seven Town Obas" },
+      page("/royal/orimolusi"),
+      page("/royal/obas"),
+      page("/royal/chiefs"),
+      page("/royal/institutions"),
+      page("/royal/history"),
+    ],
+    feature: { title: "The Royal Institution", body: "The Orimolusi, the seven Town Obas and the chiefs who serve them.", image: img("royal"), position: "50% 15%" },
+  },
+  {
+    key: "people",
+    label: "People",
+    href: "/people",
+    match: startsWith("/people"),
+    children: PEOPLE_LINKS,
+    feature: { title: "People", body: "Heroes, rulers, leaders, professionals and cultural contributors.", image: img("people"), position: "50% 30%" },
+  },
+  {
+    key: "culture",
+    label: "Culture & Heritage",
+    href: "/heritage/culture",
+    match: startsWith("/heritage/culture", "/heritage/festivals", "/heritage/food", "/heritage/language", "/heritage/music-and-dance", "/heritage/attire", "/heritage/arts-and-crafts", "/heritage/customs", "/events", "/heritage"),
+    children: [
+      page("/heritage/culture"),
+      page("/heritage/festivals"),
+      page("/heritage/customs"),
+      page("/heritage/food"),
+      page("/heritage/language"),
+      page("/heritage/music-and-dance"),
+      page("/heritage/attire"),
+      page("/heritage/arts-and-crafts"),
+    ],
+    feature: { title: "Culture & Heritage", body: "Festivals, customs, food, language, music and dress.", image: img("heritage") },
+  },
+  {
+    key: "archive",
+    label: "History & Archive",
+    href: "/heritage/timeline",
+    match: startsWith("/heritage/timeline", "/gallery", "/videos", "/documentaries", "/library", "/news", "/stories"),
+    children: [
+      page("/heritage/timeline"),
+      page("/gallery", "Photo Gallery", "Photographs, films and landmarks"),
+      page("/videos"),
+      page("/library/archives"),
+      page("/library/documents"),
+      page("/library/oral-history"),
+      page("/library/books"),
+      page("/library", "The Library", "Articles and research"),
+    ],
+    feature: { title: "History & Archive", body: "A catalogued, searchable record of photographs, documents, films and oral histories.", image: img("library") },
+  },
+  {
+    key: "explore",
+    label: "Explore",
+    href: "/explore",
+    match: startsWith("/explore", "/discover"),
+    children: [
+      { label: "Overview", href: "/explore", note: "Find your way around the kingdom" },
+      page("/explore/places"),
+      page("/explore/communities"),
+      page("/explore/tourism"),
+      page("/explore/map"),
+      page("/discover/businesses"),
+    ],
+    feature: { title: "Explore", body: "Places, communities, tourism and the practical side of a visit.", image: img("explore") },
+  },
+];
+
+const DESKTOP_LINKS = NAV_LINKS.filter((l) => !l.mobileOnly);
 
 const SECONDARY_LINKS = [
-  { label: "Home", href: "/" },
   { label: "Contact", href: "/contact" },
   { label: "Editorial policy", href: "/about/editorial-policy" },
 ];
@@ -70,7 +173,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
   useEffect(() => setOpen(false), [pathname]);
   // Open the mobile menu on the section the visitor is in.
   useEffect(() => {
-    if (open) setExpanded(NAV_LINKS.find((l) => l.children && l.match(pathname))?.label ?? null);
+    if (open) setExpanded(NAV_LINKS.find((l) => !l.mobileOnly && l.match(pathname))?.label ?? null);
   }, [open, pathname]);
 
   useEffect(() => {
@@ -133,7 +236,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
           {/* Desktop links */}
           <nav aria-label="Primary" className="hidden xl:block">
             <ul className="flex items-center gap-5 2xl:gap-7">
-              {NAV_LINKS.map((l, idx) => {
+              {DESKTOP_LINKS.map((l, idx) => {
                 const active = l.match(pathname);
                 return (
                   <li
@@ -152,7 +255,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                       )}
                     >
                       {l.label}
-                      {l.children && (
+                      {(l.children.length > 0 || l.key === "towns") && (
                         <ChevronDown size={13} className="opacity-60 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden />
                       )}
                       <span
@@ -163,7 +266,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                         aria-hidden
                       />
                     </Link>
-                    {l.key === "explore" ? <ExplorePanel item={l} /> : <MegaPanel item={l} align={idx < 2 ? "left" : idx >= NAV_LINKS.length - 3 ? "right" : "center"} />}
+                    {l.key === "towns" ? <ExplorePanel item={l} /> : l.children.length > 0 ? <MegaPanel item={l} align={idx < 2 ? "left" : idx >= DESKTOP_LINKS.length - 3 ? "right" : "center"} /> : null}
                   </li>
                 );
               })}
@@ -272,7 +375,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                               {l.label}
                             </span>
                           </Link>
-                          {l.children && (
+                          {(l.children.length > 0 || l.key === "towns") && (
                             <button
                               type="button"
                               onClick={() => setExpanded((v) => (v === l.label ? null : l.label))}
@@ -285,7 +388,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                             </button>
                           )}
                         </div>
-                        {l.children && (
+                        {(l.children.length > 0 || l.key === "towns") && (
                           <AnimatePresence initial={false}>
                             {expanded === l.label && (
                               <motion.ul
@@ -311,8 +414,8 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                                     </Link>
                                   </li>
                                 ))}
-                                {l.key === "explore" && (
-                                  <li className="mt-2 border-t border-white/10 pt-3">
+                                {l.key === "towns" && (
+                                  <li className="mt-1">
                                     <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-light">The seven towns</p>
                                     <ul className="mt-1 grid grid-cols-2 gap-x-4">
                                       {TOWNS.map((t) => (
@@ -440,10 +543,12 @@ function MegaPanel({ item, align }: { item: NavItem; align: keyof typeof ALIGN }
 function ExplorePanel({ item }: { item: NavItem }) {
   return (
     <div className={cn(PANEL_BASE, ALIGN.left)}>
-      <div className="flex w-[860px] border border-[hsl(var(--gold)/0.25)] bg-royal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]">
-        <div className="w-[250px] shrink-0 border-r border-white/10">
-          <PanelLinks links={item.children} />
-        </div>
+      <div className="flex w-[620px] border border-[hsl(var(--gold)/0.25)] bg-royal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]">
+        {item.children.length > 0 && (
+          <div className="w-[250px] shrink-0 border-r border-white/10">
+            <PanelLinks links={item.children} />
+          </div>
+        )}
         <div className="flex-1">
           <div className="flex items-baseline justify-between border-b border-white/10 px-6 py-4">
             <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-light">The Seven Towns</p>

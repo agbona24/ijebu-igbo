@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Img, Reveal, SectionHeader } from "@/components/site/primitives";
 import { ERAS, TIMELINE } from "@/data/timeline";
@@ -8,6 +10,11 @@ const HIGHLIGHTS = ["founding", "adeboye-1947", "markets-1949", "sopenlukale-200
 /** Homepage teaser for the historical journey: eras as chapters, five milestones as a filmstrip. */
 export default function HistoryJourney() {
   const highlights = HIGHLIGHTS.map((id) => TIMELINE.find((t) => t.id === id)!).filter(Boolean);
+  const strip = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  // The gold line draws itself as the milestones scroll into view.
+  const { scrollYProgress } = useScroll({ target: strip, offset: ["start 85%", "end 55%"] });
+  const draw = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
     <section aria-labelledby="journey-title" className="section-padding overflow-hidden bg-surface">
@@ -41,10 +48,14 @@ export default function HistoryJourney() {
       </div>
 
       {/* Filmstrip of milestones */}
-      <div className="container-main mt-14">
+      <div ref={strip} className="container-main relative mt-14">
+        <div aria-hidden className="absolute left-0 right-0 top-0 hidden h-px bg-foreground/15 lg:block">
+          <motion.span style={{ scaleX: reduce ? 1 : draw }} className="block h-full origin-left bg-[hsl(var(--gold))]" />
+        </div>
         <ul className="scrollbar-hide -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
           {highlights.map((m, i) => (
-            <li key={m.id} className="w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-auto">
+            <li key={m.id} className="relative w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-auto lg:pt-8">
+              <span aria-hidden className="absolute left-0 top-0 hidden h-[9px] w-[9px] -translate-y-1/2 rotate-45 bg-[hsl(var(--gold))] lg:block" />
               <Reveal delay={i * 0.07}>
                 <article className="group">
                   <div className="relative aspect-[4/5] overflow-hidden bg-royal">
