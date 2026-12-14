@@ -1,0 +1,1167 @@
+{
+  "_comment": "The site's information architecture: sections, their pages, what each page shows, and redirects from old URLs. Read by the app (routes, menus, footer, section pages) and by scripts/generate-og-pages.mjs (titles, descriptions, sitemap, redirect pages). Pages with a `component` are rendered by a dedicated page; the rest by the generic SectionPage from their `blocks`.",
+  "sections": [
+    {
+      "key": "explore",
+      "label": "Explore",
+      "title": "Explore Ijebu-Igbo",
+      "path": "/explore",
+      "tagline": "Seven towns, communities, places and tourism",
+      "pillar": "Our Towns",
+      "image": "/images/oke-sopen/royal-archway-oba-sopenlukale.webp",
+      "intro": "Find your way around the kingdom: the seven towns and their quarters, landmarks and institutions, and everything a visitor needs to plan a trip.",
+      "pages": [
+        {
+          "path": "/explore/towns",
+          "title": "The Seven Towns",
+          "nav": true,
+          "note": "Oke-Sopen to Aparaki",
+          "component": "towns"
+        },
+        {
+          "path": "/explore/communities",
+          "title": "Communities & Quarters",
+          "nav": true,
+          "note": "Quarters, odo and town life",
+          "intro": "How each town is organised into quarters and odo, the age-grade clubs that bind them, and the markets at their heart.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "ijebu-igbo-quarters-and-odo-explained",
+                "how-many-towns-make-up-ijebu-igbo",
+                "regberegbe-societies-ijebu-igbo",
+                "ugbo-marun-un-five-hunting-camps",
+                "ijebu-igbo-population-demographics"
+              ]
+            },
+            {
+              "type": "towns"
+            },
+            {
+              "type": "empty",
+              "title": "Quarter-by-quarter records are being documented",
+              "body": "Lists of quarters, their founding families and their Baales, town by town. Several town pages already list their Baales and villages.",
+              "contribute": "documents"
+            }
+          ]
+        },
+        {
+          "path": "/explore/places",
+          "title": "Places of Interest",
+          "nav": true,
+          "note": "Landmarks, heritage sites, institutions",
+          "component": "places"
+        },
+        {
+          "path": "/explore/tourism",
+          "title": "Tourism & Attractions",
+          "nav": true,
+          "note": "Getting there, staying, what to see",
+          "intro": "Plan a visit: routes from Lagos, where to stay and eat, what to see in a day, and practical tips.",
+          "blocks": [
+            {
+              "type": "articles",
+              "categories": [
+                "Travel Guide"
+              ],
+              "title": "Travel guide"
+            },
+            {
+              "type": "places",
+              "categories": [
+                "Culture & Heritage"
+              ],
+              "title": "Heritage sites to see"
+            },
+            {
+              "type": "places",
+              "categories": [
+                "Recreation"
+              ],
+              "title": "Stay, eat and gather"
+            }
+          ]
+        },
+        {
+          "path": "/explore/map",
+          "title": "Town Map",
+          "nav": true,
+          "note": "The seven towns on a map",
+          "component": "map"
+        },
+        {
+          "path": "/explore/markets",
+          "title": "Markets & Trade",
+          "intro": "Obada Market and the women traders who have long run Ijebu-Igbo's market economy.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "market-economy-women-traders-ijebu-igbo",
+                "who-was-princess-sopenlukale"
+              ]
+            },
+            {
+              "type": "places",
+              "ids": [
+                "obada-market",
+                "park-and-shop",
+                "obada-motor-park"
+              ],
+              "title": "Recorded markets and shops"
+            },
+            {
+              "type": "empty",
+              "title": "Market days and traders are being documented",
+              "body": "Market days, the goods each market is known for, and the stories of its traders.",
+              "contribute": "documents"
+            }
+          ]
+        },
+        {
+          "path": "/explore/education",
+          "title": "Education",
+          "intro": "Schools, colleges and the polytechnic, and the town's long emphasis on learning.",
+          "blocks": [
+            {
+              "type": "articles",
+              "categories": [
+                "Education"
+              ]
+            },
+            {
+              "type": "places",
+              "ids": [
+                "molusi-college",
+                "abraham-adesanya-polytechnic",
+                "sopen-comprehensive",
+                "moslem-primary",
+                "abusi-odumare"
+              ],
+              "title": "Schools recorded so far"
+            },
+            {
+              "type": "empty",
+              "title": "More schools are being documented",
+              "body": "Founding dates, past principals and notable alumni for every school in the seven towns.",
+              "contribute": "documents"
+            }
+          ]
+        },
+        {
+          "path": "/explore/religious-institutions",
+          "title": "Religious Institutions",
+          "intro": "Churches, mosques and praying grounds, and the traditional institutions that live alongside them.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "religion-in-ijebu-igbo",
+                "keegbo-of-atikori",
+                "agemo-priesthood-ijebu-igbo",
+                "ijebu-igbo-osugbo-society"
+              ]
+            },
+            {
+              "type": "places",
+              "ids": [
+                "st-james-church-atikori",
+                "st-thomas",
+                "st-john-olokuta",
+                "michael-adenuga-memorial",
+                "central-mosque",
+                "ansar-ud-deen",
+                "muslim-praying-ground"
+              ],
+              "title": "Places of worship"
+            }
+          ]
+        },
+        {
+          "path": "/explore/infrastructure",
+          "title": "Infrastructure & Public Services",
+          "intro": "Local government, courts, security, health and utilities serving the towns.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "ijebu-north-lga-headquarters-ijebu-igbo",
+                "police-area-command-ijebu-igbo",
+                "is-ijebu-igbo-safe-to-visit"
+              ]
+            },
+            {
+              "type": "places",
+              "ids": [
+                "lg-secretariat",
+                "customary-court",
+                "topon-police",
+                "police-area-command",
+                "oou-annex",
+                "maternity-obada",
+                "fire-station",
+                "post-office",
+                "water-corporation"
+              ],
+              "title": "Public services recorded"
+            },
+            {
+              "type": "empty",
+              "title": "Roads, power and water projects are being documented",
+              "body": "Infrastructure projects, when they were delivered and who delivered them, with sources.",
+              "contribute": "documents"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "heritage",
+      "label": "Heritage",
+      "title": "Our Heritage",
+      "path": "/heritage",
+      "tagline": "History, culture, food, festivals and traditions",
+      "pillar": "Our Heritage",
+      "image": "/images/oke-sopen/iledi-osugbo-ibile.webp",
+      "intro": "Where Ijebu-Igbo comes from and what makes it itself: its history and origins, its festivals, food, language, dress, music and customs.",
+      "pages": [
+        {
+          "path": "/heritage/history",
+          "title": "History of Ijebu-Igbo",
+          "nav": true,
+          "note": "From hunting camps to a kingdom",
+          "intro": "The documented history of the kingdom and its towns.",
+          "blocks": [
+            {
+              "type": "articles",
+              "categories": [
+                "History"
+              ]
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "label": "Historical timeline",
+                  "to": "/heritage/timeline"
+                },
+                {
+                  "label": "Royal history",
+                  "to": "/royal/history"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/heritage/origins",
+          "title": "Origins & Ancestry",
+          "nav": false,
+          "note": "Founders and the five hunting camps",
+          "intro": "The founders remembered in oral history and the five hunting camps that became Ijebu-Igbo.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "ugbo-marun-un-five-hunting-camps",
+                "who-was-ogunelegi",
+                "who-was-princess-sopenlukale",
+                "is-ijebu-igbo-yoruba-or-igbo",
+                "ijebu-igbo-vs-igbo-ethnic-group-again",
+                "how-orimolusi-got-its-name"
+              ]
+            },
+            {
+              "type": "people",
+              "categories": [
+                "heroes"
+              ],
+              "title": "Founding figures"
+            }
+          ]
+        },
+        {
+          "path": "/heritage/timeline",
+          "title": "Historical Timeline",
+          "nav": true,
+          "note": "Dated milestones",
+          "component": "timeline"
+        },
+        {
+          "path": "/heritage/culture",
+          "title": "Culture & Traditions",
+          "nav": true,
+          "note": "Oriki, dress, music, faith",
+          "component": "culture"
+        },
+        {
+          "path": "/heritage/festivals",
+          "title": "Festivals & Celebrations",
+          "nav": true,
+          "note": "Ojude Oba, Agemo, coronations",
+          "intro": "The festivals and ceremonies of Ijebu-Igbo, led by Ojude Oba.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "ojude-oba-festival-ijebu-igbo",
+                "when-is-ojude-oba-2026",
+                "agemo-priesthood-ijebu-igbo",
+                "coronation-traditions-ijebu-igbo"
+              ]
+            },
+            {
+              "type": "gallery",
+              "groups": [
+                "festivals"
+              ],
+              "title": "Festival films and photographs"
+            },
+            {
+              "type": "empty",
+              "title": "The festival calendar is being documented",
+              "body": "Town festivals, their dates and how they are celebrated, with photographs.",
+              "contribute": "event"
+            }
+          ]
+        },
+        {
+          "path": "/heritage/food",
+          "title": "Food & Cuisine",
+          "nav": true,
+          "note": "Dishes, recipes, markets",
+          "intro": "Traditional dishes and delicacies, ingredients and cooking methods, recipes, and the markets and vendors that feed the kingdom.",
+          "blocks": [
+            {
+              "type": "empty",
+              "title": "Ijebu-Igbo's dishes and recipes are being documented",
+              "body": "Traditional dishes, local delicacies, cooking methods, ingredients and family recipes. Send a recipe or the story of a dish and it will be reviewed before publication.",
+              "contribute": "food",
+              "needs": [
+                "Traditional Ijebu-Igbo dishes",
+                "Local delicacies",
+                "Traditional cooking methods",
+                "Local ingredients",
+                "Recipes and preparation"
+              ]
+            },
+            {
+              "type": "articles",
+              "slugs": [
+                "market-economy-women-traders-ijebu-igbo"
+              ],
+              "title": "Markets and traders"
+            },
+            {
+              "type": "places",
+              "ids": [
+                "obada-market",
+                "aroso-food-empire",
+                "chicken-and-co",
+                "sweet-world-foods"
+              ],
+              "title": "Food markets and vendors recorded"
+            }
+          ]
+        },
+        {
+          "path": "/heritage/language",
+          "title": "Language & Expressions",
+          "nav": true,
+          "note": "Oriki, proverbs, dialect",
+          "intro": "Praise poetry, proverbs, naming and the Ijebu dialect of Yoruba.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "what-is-oriki-yoruba-praise-poetry",
+                "oriki-oke-sopen-full-text",
+                "oriki-of-oba-sopenlukale",
+                "ijebu-dialect-of-yoruba",
+                "yoruba-naming-culture-ijebu-igbo",
+                "yoruba-proverbs-ijebu-igbo-wisdom"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/heritage/music-and-dance",
+          "title": "Music & Dance",
+          "intro": "The talking drum and the music of ceremony.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "talking-drum-music-culture-ijebu-igbo"
+              ]
+            },
+            {
+              "type": "empty",
+              "title": "Music and dance traditions are being documented",
+              "body": "Recordings, performers, songs and dances of the seven towns.",
+              "contribute": "oral-history"
+            }
+          ]
+        },
+        {
+          "path": "/heritage/attire",
+          "title": "Traditional Attire",
+          "intro": "Royal regalia and ceremonial dress.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "traditional-attire-ijebu-igbo"
+              ]
+            },
+            {
+              "type": "gallery",
+              "groups": [
+                "royalty"
+              ],
+              "title": "Regalia in the archive"
+            }
+          ]
+        },
+        {
+          "path": "/heritage/arts-and-crafts",
+          "title": "Arts & Crafts",
+          "intro": "Carving, weaving, beadwork and the makers of Ijebu-Igbo.",
+          "blocks": [
+            {
+              "type": "empty",
+              "title": "Arts and crafts are being documented",
+              "body": "Crafts practised in the towns, the families and makers behind them, and photographs of their work.",
+              "contribute": "photographs"
+            }
+          ]
+        },
+        {
+          "path": "/heritage/customs",
+          "title": "Customs & Ceremonies",
+          "nav": true,
+          "note": "Rites, titles, age grades",
+          "intro": "Coronation rites, chieftaincy titles, naming and the age-grade clubs.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "coronation-traditions-ijebu-igbo",
+                "ijebu-igbo-chieftaincy-titles-explained",
+                "yoruba-naming-culture-ijebu-igbo",
+                "regberegbe-societies-ijebu-igbo",
+                "women-in-ijebu-igbo-traditional-leadership"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "people",
+      "label": "People",
+      "title": "People of Ijebu-Igbo",
+      "path": "/people",
+      "tagline": "Heroes, politicians, notable people, leaders and achievers",
+      "pillar": "Our People",
+      "image": "/images/japara/japara-current-chiefs.webp",
+      "intro": "A directory of distinguished people of Ijebu-Igbo, past and present. Nobody who has contributed meaningfully to the town's history, identity, development or future should be overlooked.",
+      "component": "people",
+      "pages": []
+    },
+    {
+      "key": "royal",
+      "label": "Royalty",
+      "title": "Royal Institution",
+      "path": "/royal",
+      "tagline": "The Obas, the Orimolusi, chiefs and royal history",
+      "pillar": "Our Royalty",
+      "image": "/images/hero/orimolusi-portrait-800.webp",
+      "intro": "The paramount Orimolusi, the seven Town Obas, the chiefs and Baales, and the institutions and history of the throne.",
+      "pages": [
+        {
+          "path": "/royal/obas",
+          "title": "The Obas",
+          "nav": true,
+          "note": "The Orimolusi and seven Town Obas",
+          "component": "obas"
+        },
+        {
+          "path": "/royal/orimolusi",
+          "title": "The Orimolusi",
+          "nav": true,
+          "note": "The paramount throne",
+          "intro": "The Orimolusi of Ijebu-Igbo: the throne, its lineage and the reigning monarch.",
+          "blocks": [
+            {
+              "type": "kings"
+            },
+            {
+              "type": "articles",
+              "slugs": [
+                "who-is-the-orimolusi-of-ijebu-igbo",
+                "current-orimolusi-oba-jaiyeoba-profile",
+                "past-orimolusi-kings-history",
+                "how-orimolusi-got-its-name",
+                "what-does-orimolusi-mean",
+                "why-oke-sopen-is-seat-of-orimolusi"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/royal/chiefs",
+          "title": "Chiefs & Baales",
+          "nav": true,
+          "note": "Chieftaincy lines of the towns",
+          "intro": "Chiefs, Baales and Oloriwuns recorded on the town pages.",
+          "blocks": [
+            {
+              "type": "people",
+              "categories": [
+                "royal-families"
+              ]
+            },
+            {
+              "type": "articles",
+              "slugs": [
+                "ijebu-igbo-chieftaincy-titles-explained",
+                "women-in-ijebu-igbo-traditional-leadership"
+              ]
+            },
+            {
+              "type": "empty",
+              "title": "Chieftaincy lists for every town are being documented",
+              "body": "Several town pages list their chiefs and Baales. Send corrections or the lists for other towns.",
+              "contribute": "corrections"
+            }
+          ]
+        },
+        {
+          "path": "/royal/institutions",
+          "title": "Royal Institutions",
+          "nav": true,
+          "note": "Council of Obas and hierarchy",
+          "component": "hierarchy"
+        },
+        {
+          "path": "/royal/history",
+          "title": "Royal History",
+          "nav": true,
+          "note": "Rulers and promotions over time",
+          "intro": "Past rulers, how Obas are graded and promoted, and how the throne came to Oke-Tako.",
+          "blocks": [
+            {
+              "type": "articles",
+              "categories": [
+                "Kingship & History"
+              ]
+            },
+            {
+              "type": "articles",
+              "categories": [
+                "The Seven Towns"
+              ],
+              "title": "The Town Obas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "discover",
+      "label": "Discover",
+      "title": "Discover Ijebu-Igbo",
+      "path": "/discover",
+      "tagline": "Business, education, markets and development",
+      "pillar": "Our Lifestyle",
+      "image": "/images/oke-sopen/obada-market.webp",
+      "intro": "What Ijebu-Igbo has to offer today: businesses, food, markets, places to stay and things to do, and the projects shaping its future.",
+      "pages": [
+        {
+          "path": "/discover/businesses",
+          "title": "Businesses & Directory",
+          "nav": true,
+          "note": "Local businesses",
+          "intro": "Businesses recorded on the town pages. A full business directory will be built with the community.",
+          "blocks": [
+            {
+              "type": "places",
+              "ids": [
+                "abidap-hotel",
+                "rolatex-hotel",
+                "abinugbola-suites",
+                "de-royale-hall",
+                "omoilu-centre",
+                "yucateco-arena",
+                "chicken-and-co",
+                "aroso-food-empire",
+                "sweet-world-foods",
+                "park-and-shop",
+                "wema-bank",
+                "polaris-bank",
+                "fcmb-bank"
+              ],
+              "title": "Recorded so far"
+            },
+            {
+              "type": "empty",
+              "title": "The business directory is opening soon",
+              "body": "Businesses will be listed only with the owner's details and consent. Send a business for review.",
+              "contribute": "business",
+              "needs": [
+                "Business name",
+                "Town and address",
+                "What it does",
+                "Owner's consent to be listed",
+                "Contact details"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/discover/food",
+          "title": "Food & Restaurants",
+          "intro": "Restaurants, lounges and food vendors recorded in the towns.",
+          "blocks": [
+            {
+              "type": "places",
+              "ids": [
+                "chicken-and-co",
+                "aroso-food-empire",
+                "sweet-world-foods",
+                "obada-market"
+              ]
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "label": "Food & cuisine traditions",
+                  "to": "/heritage/food"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/discover/shopping",
+          "title": "Markets & Shopping",
+          "nav": true,
+          "note": "Markets and shops",
+          "intro": "Markets and shops recorded in the towns.",
+          "blocks": [
+            {
+              "type": "places",
+              "ids": [
+                "obada-market",
+                "park-and-shop"
+              ]
+            },
+            {
+              "type": "articles",
+              "slugs": [
+                "market-economy-women-traders-ijebu-igbo",
+                "money-currency-tips-visiting-ijebu-igbo"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/discover/accommodation",
+          "title": "Hotels & Accommodation",
+          "intro": "Hotels and suites recorded in Oke-Sopen.",
+          "blocks": [
+            {
+              "type": "places",
+              "ids": [
+                "abidap-hotel",
+                "rolatex-hotel",
+                "abinugbola-suites"
+              ]
+            },
+            {
+              "type": "articles",
+              "slugs": [
+                "where-to-stay-in-ijebu-igbo"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/discover/things-to-do",
+          "title": "Things to Do",
+          "intro": "Ideas for a first visit, a day trip and the events worth timing a trip around.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "things-to-do-in-ijebu-igbo",
+                "one-day-itinerary-ijebu-igbo",
+                "when-is-ojude-oba-2026"
+              ]
+            },
+            {
+              "type": "places",
+              "ids": [
+                "de-royale-hall",
+                "omoilu-centre",
+                "yucateco-arena"
+              ],
+              "title": "Venues"
+            }
+          ]
+        },
+        {
+          "path": "/discover/education",
+          "title": "Education",
+          "nav": true,
+          "note": "Schools and learning",
+          "redirect": "/explore/education"
+        },
+        {
+          "path": "/discover/economy",
+          "title": "Economy & Commerce",
+          "intro": "Trade, farming and enterprise in Ijebu-Igbo.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "market-economy-women-traders-ijebu-igbo",
+                "ijebu-igbo-hospitality-and-people",
+                "ijebu-igbo-population-demographics"
+              ]
+            },
+            {
+              "type": "empty",
+              "title": "Economic records are being documented",
+              "body": "Industries, cooperatives and figures on the local economy, with sources.",
+              "contribute": "documents"
+            }
+          ]
+        },
+        {
+          "path": "/discover/development",
+          "title": "Development Projects",
+          "nav": true,
+          "note": "Projects and initiatives",
+          "intro": "Community and public projects and the people behind them.",
+          "blocks": [
+            {
+              "type": "projects"
+            },
+            {
+              "type": "articles",
+              "slugs": [
+                "police-area-command-ijebu-igbo"
+              ]
+            },
+            {
+              "type": "empty",
+              "title": "Development projects for every town are being documented",
+              "body": "Projects, when they were delivered, who delivered them, and photographs.",
+              "contribute": "documents"
+            }
+          ]
+        },
+        {
+          "path": "/discover/investment",
+          "title": "Investment Opportunities",
+          "intro": "Opportunities to invest in Ijebu-Igbo.",
+          "blocks": [
+            {
+              "type": "empty",
+              "title": "Investment information is being prepared",
+              "body": "Verified opportunities will be published with their sources and contacts. Organisations can get in touch to be included.",
+              "contribute": "partner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stories",
+      "label": "Stories",
+      "title": "Stories & Media",
+      "path": "/stories",
+      "tagline": "News, events, gallery and videos",
+      "pillar": "Our Future",
+      "image": "/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp",
+      "intro": "Stories of Ijebu-Igbo by town, topic and date, with news, events, photographs and films.",
+      "component": "stories",
+      "pages": [
+        {
+          "path": "/news",
+          "title": "News & Updates",
+          "nav": true,
+          "note": "The latest from the towns",
+          "intro": "News and updates from the seven towns.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "police-area-command-ijebu-igbo",
+                "when-is-ojude-oba-2026"
+              ]
+            },
+            {
+              "type": "empty",
+              "title": "The newsroom is opening soon",
+              "body": "Community news will be published here with dates and sources. Send news from your town for review.",
+              "contribute": "story"
+            }
+          ]
+        },
+        {
+          "path": "/stories/community",
+          "title": "Community Stories",
+          "intro": "Stories from and about the people of the towns.",
+          "blocks": [
+            {
+              "type": "articles",
+              "categories": [
+                "Community Development",
+                "Festivals & Culture",
+                "Notable People"
+              ]
+            },
+            {
+              "type": "empty",
+              "title": "Share your story",
+              "body": "Family histories, memories and community stories, reviewed before publication.",
+              "contribute": "story"
+            }
+          ]
+        },
+        {
+          "path": "/stories/history",
+          "title": "Historical Stories",
+          "intro": "Stories from Ijebu-Igbo's past.",
+          "blocks": [
+            {
+              "type": "articles",
+              "categories": [
+                "History",
+                "Kingship & History"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/stories/interviews",
+          "title": "Interviews",
+          "intro": "Conversations with elders, leaders and achievers.",
+          "blocks": [
+            {
+              "type": "empty",
+              "title": "Interviews are being recorded",
+              "body": "Recorded and transcribed conversations with elders, chiefs and notable people. Suggest someone to interview.",
+              "contribute": "oral-history"
+            }
+          ]
+        },
+        {
+          "path": "/events",
+          "title": "Events & Festivals",
+          "nav": true,
+          "note": "Calendar of events",
+          "intro": "The festivals and ceremonies of the Ijebu-Igbo year, and dated events as they are confirmed.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "when-is-ojude-oba-2026",
+                "ojude-oba-festival-ijebu-igbo",
+                "agemo-priesthood-ijebu-igbo",
+                "coronation-traditions-ijebu-igbo"
+              ],
+              "title": "The festival year"
+            },
+            {
+              "type": "gallery",
+              "groups": [
+                "festivals"
+              ],
+              "title": "Festivals in the archive"
+            },
+            {
+              "type": "empty",
+              "title": "The events calendar is opening soon",
+              "body": "Dated events will be listed once an organiser or palace confirms them: festivals, coronation anniversaries, homecomings, lectures and community meetings.",
+              "contribute": "event",
+              "needs": [
+                "Event name",
+                "Date and time",
+                "Place",
+                "Organiser",
+                "Contact for confirmation"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/gallery",
+          "title": "Photo Gallery",
+          "nav": true,
+          "note": "Photographs and films",
+          "component": "gallery"
+        },
+        {
+          "path": "/videos",
+          "title": "Video Gallery",
+          "nav": true,
+          "note": "Films from the archive",
+          "intro": "Films held in the archive.",
+          "blocks": [
+            {
+              "type": "videos"
+            },
+            {
+              "type": "empty",
+              "title": "Send a film",
+              "body": "Ceremonies, festivals and interviews on video, reviewed before publication.",
+              "contribute": "photographs"
+            }
+          ]
+        },
+        {
+          "path": "/documentaries",
+          "title": "Documentaries",
+          "intro": "Long-form films about Ijebu-Igbo.",
+          "blocks": [
+            {
+              "type": "empty",
+              "title": "Documentaries are being gathered",
+              "body": "Documentaries about the towns, the throne and the people. Share one, or propose a project.",
+              "contribute": "partner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "library",
+      "label": "Library",
+      "title": "Heritage Library",
+      "path": "/library",
+      "tagline": "Archives, books, documents and oral history",
+      "pillar": "Our Heritage",
+      "image": "/images/ijebu-traditional-council-chart.webp",
+      "intro": "The knowledge repository of Ijebu-Igbo: articles, archives, royal records, photographs, oral histories, documents and research, each on a permanent address.",
+      "component": "library",
+      "pages": [
+        {
+          "path": "/library/archives",
+          "title": "Archives",
+          "nav": true,
+          "note": "Records and photographs",
+          "intro": "Royal records and historical photographs held in the archive.",
+          "blocks": [
+            {
+              "type": "gallery",
+              "groups": [
+                "archive",
+                "royalty"
+              ],
+              "title": "Historical photographs and royal portraits"
+            },
+            {
+              "type": "articles",
+              "slugs": [
+                "past-orimolusi-kings-history",
+                "ijebu-igbo-council-of-obas"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/library/documents",
+          "title": "Historical Documents",
+          "nav": true,
+          "note": "Letters, gazettes, records",
+          "intro": "Letters, gazettes, chieftaincy records and programmes.",
+          "blocks": [
+            {
+              "type": "empty",
+              "title": "Documents are being digitised",
+              "body": "Letters, gazettes, chieftaincy records, programmes and newspaper cuttings. Each will carry its source and date.",
+              "contribute": "documents"
+            }
+          ]
+        },
+        {
+          "path": "/library/oral-history",
+          "title": "Oral Histories",
+          "nav": true,
+          "note": "Oriki and elders' accounts",
+          "intro": "Praise poetry and the accounts of elders.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "oriki-oke-sopen-full-text",
+                "oriki-of-oba-sopenlukale",
+                "what-is-oriki-yoruba-praise-poetry"
+              ]
+            },
+            {
+              "type": "empty",
+              "title": "Recordings are being gathered",
+              "body": "Audio and written accounts from elders, families and chiefs.",
+              "contribute": "oral-history"
+            }
+          ]
+        },
+        {
+          "path": "/library/books",
+          "title": "Books & Publications",
+          "nav": true,
+          "note": "Books about Ijebu-Igbo",
+          "intro": "Books, manuscripts and publications about Ijebu-Igbo.",
+          "blocks": [
+            {
+              "type": "empty",
+              "title": "The bibliography is being compiled",
+              "body": "Books, manuscripts, theses and downloadable publications, with authors and dates.",
+              "contribute": "documents",
+              "needs": [
+                "Title",
+                "Author",
+                "Year",
+                "Publisher",
+                "Where it can be found"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/library/research",
+          "title": "Research",
+          "intro": "Research on Ijebu-Igbo and how to use this archive for it.",
+          "blocks": [
+            {
+              "type": "articles",
+              "categories": [
+                "FAQ"
+              ]
+            },
+            {
+              "type": "empty",
+              "title": "Research papers are being collected",
+              "body": "Academic research, theses and studies about Ijebu-Igbo.",
+              "contribute": "documents"
+            }
+          ]
+        },
+        {
+          "path": "/library/maps",
+          "title": "Maps & Records",
+          "intro": "Historical maps and records.",
+          "blocks": [
+            {
+              "type": "articles",
+              "slugs": [
+                "ijebu-igbo-location-ogun-state",
+                "ijebu-igbo-vs-ijebu-ode-differences"
+              ]
+            },
+            {
+              "type": "empty",
+              "title": "Historical maps are being collected",
+              "body": "Old maps, survey plans and boundary records.",
+              "contribute": "documents"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "label": "About",
+      "title": "About",
+      "path": "/about",
+      "tagline": "Our mission, contributors and contact",
+      "image": "/images/ijebu-igbo-council-of-obas.webp",
+      "intro": "Why this platform exists and how it is made.",
+      "component": "about",
+      "pages": [
+        {
+          "path": "/about/mission",
+          "title": "Mission & Vision",
+          "nav": true,
+          "note": "Why this platform exists",
+          "component": "mission"
+        },
+        {
+          "path": "/about/editorial-policy",
+          "title": "Editorial & Research Policy",
+          "nav": true,
+          "note": "Sources, review, corrections",
+          "component": "editorial"
+        },
+        {
+          "path": "/about/contributors",
+          "title": "Contributors",
+          "nav": true,
+          "note": "The people behind the record",
+          "intro": "The people who build and check this record.",
+          "blocks": [
+            {
+              "type": "credits"
+            },
+            {
+              "type": "empty",
+              "title": "Become a contributor",
+              "body": "Contributors will be credited here with their consent.",
+              "contribute": "contributor"
+            }
+          ]
+        },
+        {
+          "path": "/contact",
+          "title": "Contact",
+          "nav": true,
+          "note": "Get in touch",
+          "component": "contact"
+        }
+      ]
+    }
+  ],
+  "redirects": {
+    "/towns": "/explore/towns",
+    "/tourism": "/explore/places",
+    "/culture": "/heritage/culture",
+    "/history": "/heritage/timeline",
+    "/obas": "/royal/obas",
+    "/blog": "/library",
+    "/oke-sopen": "/towns/oke-sopen",
+    "/ojowo": "/towns/ojowo",
+    "/atikori": "/towns/atikori",
+    "/oke-agbo": "/towns/oke-agbo",
+    "/japara": "/towns/japara",
+    "/imope-ijebu": "/towns/imope-ijebu",
+    "/aparaki": "/towns/aparaki",
+    "/about/our-purpose": "/about/mission",
+    "/discover/education": "/explore/education",
+    "/discover/directory": "/discover/businesses",
+    "/people/obas": "/royal/obas",
+    "/people/orimolusi": "/royal/orimolusi",
+    "/people/chiefs": "/royal/chiefs",
+    "/people/royal-institutions": "/royal/institutions"
+  },
+  "patternRedirects": [
+    {
+      "from": "/obas/:slug",
+      "to": "/royal/obas/:slug"
+    },
+    {
+      "from": "/heritage/orimolusi/:slug",
+      "to": "/royal/orimolusi/:slug"
+    },
+    {
+      "from": "/blog/:slug",
+      "to": "/library/:slug"
+    }
+  ]
+}

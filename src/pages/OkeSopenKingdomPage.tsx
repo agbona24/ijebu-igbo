@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Crown, MapPin, Target, Users, BookOpen, Landmark, ScrollText } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
+import PageHero from "@/components/site/PageHero";
+import TownHeroLinks from "@/components/site/TownHeroLinks";
+import { TOWNS } from "@/data/towns";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
@@ -10,6 +13,7 @@ import AnimatedHeroBg from "@/components/AnimatedHeroBg";
 import Lightbox, { useLightbox, ZoomableImage } from "@/components/Lightbox";
 
 const ease = [0.16, 1, 0.3, 1] as const;
+const town = TOWNS.find((t) => t.key === "oke-sopen")!;
 
 // ── Data ──────────────────────────────────────────────────────────────────
 
@@ -321,29 +325,21 @@ export default function OkeSopenKingdomPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
-      <Seo path="/oke-sopen" />
+      <Navbar overlay />
+      <Seo path="/towns/oke-sopen" />
 
-      {/* Hero */}
-      <section className="relative min-h-[48vh] flex items-end pb-12 pt-24 bg-primary overflow-hidden">
-        <AnimatedHeroBg />
-        <div className="container-main relative z-10">
-          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="label-accent mb-2">
-            Ijebu-Igbo · Oke-Sopen Town
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-primary-foreground leading-tight">
-            Oke-Sopen
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-3 text-primary-foreground/70 max-w-xl text-sm sm:text-base leading-relaxed">
-            Home of the Sopenlukale, political and commercial headquarters of Ijebu-North, and the only seat the Oba Orimolusi has ever held — at Oke-Tako.
-          </motion.p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={`Town ${town.numeral} · ${town.institution}`}
+        title={town.name}
+        crumbs={[{ label: "Seven Towns", to: "/explore/towns" }, { label: town.name }]}
+        intro={<p>Home of the Sopenlukale, political and commercial headquarters of Ijebu-North, and the only seat the Oba Orimolusi has ever held — at Oke-Tako.</p>}
+        image={{ src: town.image, alt: town.imageAlt, position: town.imagePosition, crop: town.imageCrop }}
+      >
+        <TownHeroLinks town={town} />
+      </PageHero>
 
       {/* Royal Portrait */}
-      <section className="bg-[#fff8ec] py-10 sm:py-14">
+      <section className="bg-surface py-10 sm:py-14">
         <div className="container-main">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             transition={{ duration: 0.6, ease }} className="text-center max-w-[280px] mx-auto">

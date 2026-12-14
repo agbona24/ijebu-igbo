@@ -1,42 +1,65 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, X, ArrowRight, Crown, BookOpen, LayoutGrid, MapPin } from "lucide-react";
+import { Search, X, ArrowRight, Crown, BookOpen, LayoutGrid, MapPin, User, Landmark } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSanityKings } from "@/hooks/useSanityKings";
 import { BLOG_POSTS } from "@/data/blogPosts";
+import { TOWNS as TOWN_DATA } from "@/data/towns";
+import { PEOPLE, personHref, categoryLabel } from "@/data/people";
+import { PLACES } from "@/data/places";
+import { SECTIONS } from "@/lib/sitemap";
 
 interface SearchResult {
-  type: "oba" | "town" | "post" | "page";
+  type: "oba" | "town" | "post" | "page" | "person" | "place";
   title: string;
   subtitle: string;
   href: string;
+  /** Extra text that is searched but not shown. */
+  terms?: string;
 }
 
 const PAGES: SearchResult[] = [
-  { type: "page", title: "Home", subtitle: "Ijebu-Igbo Heritage Archive", href: "/" },
-  { type: "page", title: "About This Archive", subtitle: "Our story, mission and vision", href: "/about" },
-  { type: "page", title: "Heritage", subtitle: "The Orimolusi, the Council of Obas and the seven towns", href: "/heritage" },
-  { type: "page", title: "Tourism", subtitle: "Landmarks and heritage sites in Ijebu-Igbo", href: "/tourism" },
-  { type: "page", title: "Gallery", subtitle: "Photos of Ijebu-Igbo's towns and festivals", href: "/gallery" },
-  { type: "page", title: "Blog", subtitle: "History, culture and kingship articles", href: "/blog" },
-  { type: "page", title: "Contact", subtitle: "Get in touch", href: "/contact" },
+  { type: "page", title: "Home", subtitle: "Ijebu-Igbo Heritage", href: "/" },
+  { type: "page", title: "Contribute to Heritage", subtitle: "Send photographs, documents, stories and corrections", href: "/contribute" },
+  ...SECTIONS.flatMap((s) => [
+    { type: "page" as const, title: s.title, subtitle: s.tagline, href: s.path, terms: s.intro },
+    ...(s.pages ?? [])
+      .filter((p) => !p.redirect)
+      .map((p) => ({ type: "page" as const, title: p.title, subtitle: `${s.title}${p.note ? ` · ${p.note}` : ""}`, href: p.path, terms: p.intro })),
+  ]),
 ];
 
-const TOWNS: SearchResult[] = [
-  { type: "town", title: "Oke-Sopen", subtitle: "Seat of the Orimolusi", href: "/oke-sopen" },
-  { type: "town", title: "Atikori", subtitle: "Town Oba: Keegbo", href: "/atikori" },
-  { type: "town", title: "Japara", subtitle: "Town Oba: Abijaparako", href: "/japara" },
-  { type: "town", title: "Ojowo", subtitle: "Town Oba: Olokine", href: "/ojowo" },
-  { type: "town", title: "Oke-Agbo", subtitle: "Town Oba: Bejeroku", href: "/oke-agbo" },
-  { type: "town", title: "Imope-Ijebu", subtitle: "Town Oba: Onimope", href: "/imope-ijebu" },
-  { type: "town", title: "Aparaki", subtitle: "Town Oba: Alaparaki", href: "/aparaki" },
-];
+const TOWNS: SearchResult[] = TOWN_DATA.map((t) => ({
+  type: "town",
+  title: t.name,
+  subtitle: `${t.numeral} · ${t.oba.title} · ${t.tagline}`,
+  href: t.slug,
+  terms: `${t.oba.shortName} ${t.history}`,
+}));
+
+const PEOPLE_RESULTS: SearchResult[] = PEOPLE.map((p) => ({
+  type: p.categories.includes("traditional-rulers") ? "oba" : "person",
+  title: p.name,
+  subtitle: `${p.role} · ${p.town}`,
+  href: personHref(p),
+  terms: `${p.summary} ${p.categories.map(categoryLabel).join(" ")}`,
+}));
+
+const PLACE_RESULTS: SearchResult[] = PLACES.map((p) => ({
+  type: "place",
+  title: p.name,
+  subtitle: `${p.category} · ${p.town}`,
+  href: p.article ? `/library/${p.article}` : p.href,
+  terms: p.description,
+}));
 
 const TYPE_META: Record<string, { label: string; icon: React.ElementType; color: string }> = {
-  oba:  { label: "Oba",  icon: Crown,      color: "text-amber-500" },
-  town: { label: "Town", icon: MapPin,     color: "text-emerald-500" },
-  post: { label: "Blog", icon: BookOpen,   color: "text-blue-500" },
-  page: { label: "Page", icon: LayoutGrid, color: "text-purple-500" },
+  oba:    { label: "Royalty", icon: Crown,      color: "text-gold-ink" },
+  person: { label: "Person",  icon: User,       color: "text-gold-ink" },
+  town:   { label: "Town",    icon: MapPin,     color: "text-gold-ink" },
+  place:  { label: "Place",   icon: Landmark,   color: "text-gold-ink" },
+  post:   { label: "Article", icon: BookOpen,   color: "text-gold-ink" },
+  page:   { label: "Page",    icon: LayoutGrid, color: "text-gold-ink" },
 };
 
 interface Props {
@@ -87,37 +110,36 @@ export default function SearchModal({ open, onOpenChange }: Props) {
     const q = query.trim();
     const found: SearchResult[] = [];
 
+    const seen = new Set<string>();
+    const add = (r: SearchResult) => {
+      if (seen.has(r.href)) return;
+      seen.add(r.href);
+      found.push(r);
+    };
+    const test = (r: SearchResult) => match(q, r.title, r.subtitle, r.terms ?? "");
+
+    PEOPLE_RESULTS.filter(test).forEach(add);
     KINGS.forEach((k) => {
-      if (match(q, k.name, k.fullTitle ?? "", k.hometown ?? "")) {
-        found.push({
-          type: "oba",
-          title: k.name,
-          subtitle: k.fullTitle ?? k.hometown ?? "",
-          href: `/heritage/orimolusi/${k.slug}`,
-        });
-      }
+      if (match(q, k.name, k.fullTitle ?? "", k.hometown ?? ""))
+        add({ type: "oba", title: k.name, subtitle: k.fullTitle ?? k.hometown ?? "", href: `/royal/orimolusi/${k.slug}` });
     });
-
-    TOWNS.forEach((t) => {
-      if (match(q, t.title, t.subtitle)) found.push(t);
-    });
-
+    TOWNS.filter(test).forEach(add);
+    PLACE_RESULTS.filter(test).forEach(add);
+    PAGES.filter(test).forEach(add);
     BLOG_POSTS.forEach((p) => {
-      if (match(q, p.title, p.excerpt, p.category)) {
-        found.push({
-          type: "post",
-          title: p.title,
-          subtitle: p.category,
-          href: `/blog/${p.slug}`,
-        });
-      }
+      if (match(q, p.title, p.excerpt, p.category, p.keyword)) add({ type: "post", title: p.title, subtitle: p.category, href: `/library/${p.slug}` });
     });
 
-    PAGES.forEach((pg) => {
-      if (match(q, pg.title, pg.subtitle)) found.push(pg);
-    });
-
-    return found.slice(0, 12);
+    const lq = q.toLowerCase();
+    const score = (r: SearchResult) => {
+      const t = r.title.toLowerCase();
+      return t === lq ? 0 : t.startsWith(lq) ? 1 : t.includes(lq) ? 2 : 3;
+    };
+    return found
+      .map((r, i) => ({ r, i, s: score(r) }))
+      .sort((a, b) => a.s - b.s || a.i - b.i)
+      .map((x) => x.r)
+      .slice(0, 20);
   }, [query, KINGS]);
 
   const handleSelect = (href: string) => {
@@ -148,14 +170,14 @@ export default function SearchModal({ open, onOpenChange }: Props) {
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 bg-black/50 z-[60]"
+            className="fixed inset-0 bg-black/50 z-[75]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => onOpenChange(false)}
           />
 
-          <div className="fixed inset-0 z-[61] flex items-start justify-center pt-[12vh] px-4 pointer-events-none">
+          <div className="fixed inset-0 z-[76] flex items-start justify-center pt-[12vh] px-4 pointer-events-none">
             <motion.div
               className="w-full max-w-xl pointer-events-auto"
               initial={{ opacity: 0, scale: 0.95, y: -16 }}
@@ -172,7 +194,7 @@ export default function SearchModal({ open, onOpenChange }: Props) {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    placeholder="Search Obas, towns, articles, pages…"
+                    placeholder="Search people, towns, places, articles…"
                     className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground outline-none text-base"
                     role="combobox"
                     aria-expanded={results.length > 0}

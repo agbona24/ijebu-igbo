@@ -93,7 +93,10 @@ export const EVENTS_QUERY = `
 export const GALLERY_QUERY = `
   *[_type == "galleryImage"] | order(order asc) {
     "src": image.asset->url,
-    alt
+    alt,
+    caption,
+    category,
+    town
   }
 `;
 

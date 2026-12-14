@@ -169,7 +169,7 @@ function ObaCard({ oba, index }: { oba: typeof gradeTwo[0]; index: number }) {
             <div className="flex items-center shrink-0">
               <ImageWithSkeleton
                 src={"photo" in oba ? (oba.photo as string | null) : null}
-                alt={"name" in oba ? String(oba.name) : oba.title}
+                alt={oba.name}
                 className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-white/30 shadow-md"
                 imgClassName="object-cover rounded-full"
                 fallback={<User className="w-6 h-6 text-white/50" />}
@@ -236,12 +236,12 @@ function ObaCard({ oba, index }: { oba: typeof gradeTwo[0]; index: number }) {
                         <div className="text-center">
                           <ImageWithSkeleton
                             src={oba.photo as string}
-                            alt={"name" in oba ? String(oba.name) : oba.title}
+                            alt={oba.name}
                             className="w-full max-w-[200px] mx-auto rounded-2xl shadow-md border border-border aspect-[3/4]"
                             imgClassName="object-cover rounded-2xl"
                           />
                           <p className="text-xs font-semibold text-foreground mt-2 leading-snug">
-                            {"name" in oba ? String(oba.name) : `${oba.title} of ${oba.area}`}
+                            {oba.name}
                           </p>
                         </div>
                       )}
@@ -311,12 +311,12 @@ function ObaCard({ oba, index }: { oba: typeof gradeTwo[0]; index: number }) {
                     <div className="text-center">
                       <ImageWithSkeleton
                         src={oba.photo as string}
-                        alt={"name" in oba ? String(oba.name) : oba.title}
+                        alt={oba.name}
                         className="w-full max-w-[200px] mx-auto rounded-2xl shadow-md border border-border aspect-[3/4]"
                         imgClassName="object-cover rounded-2xl"
                       />
                       <p className="text-xs font-semibold text-foreground mt-2 leading-snug">
-                        {"name" in oba ? String(oba.name) : `${oba.title} of ${oba.area}`}
+                        {oba.name}
                       </p>
                     </div>
                   )}
@@ -370,7 +370,7 @@ function ObaCard({ oba, index }: { oba: typeof gradeTwo[0]; index: number }) {
 
 export default function RulingHierarchy() {
   return (
-    <section className="section-padding bg-[#f8f6f1]">
+    <section className="section-padding bg-surface">
       <div className="container-main">
 
         {/* Section header */}
@@ -424,8 +424,8 @@ export default function RulingHierarchy() {
           ].map((king, i) => (
             <Link
               key={i}
-              to={`/heritage/orimolusi/${king.slug}`}
-              className="group bg-white rounded-2xl border border-border overflow-hidden shadow-sm hover:shadow-xl hover:border-accent/40 transition-all duration-300"
+              to={`/royal/orimolusi/${king.slug}`}
+              className="group bg-card rounded-2xl border border-border overflow-hidden shadow-sm hover:shadow-xl hover:border-accent/40 transition-all duration-300"
             >
               <div className="aspect-[3/4] overflow-hidden relative">
                 <ImageWithSkeleton
@@ -479,7 +479,7 @@ export default function RulingHierarchy() {
           </div>
 
           {/* Council of Obas */}
-          <div className="mt-6 max-w-md mx-auto rounded-2xl overflow-hidden border border-border shadow-sm bg-white">
+          <div className="mt-6 max-w-md mx-auto rounded-2xl overflow-hidden border border-border shadow-sm bg-card">
             <ImageWithSkeleton
               src="/images/ijebu-igbo-council-of-obas.webp"
               alt="Ijebu-Igbo Council of Obas, chaired by the Orimolusi"
@@ -533,7 +533,7 @@ export default function RulingHierarchy() {
             {satelliteTowns.map((town) => (
               <span
                 key={town}
-                className="bg-white border border-border rounded-full px-4 py-2 text-sm font-semibold text-foreground shadow-sm"
+                className="bg-card border border-border rounded-full px-4 py-2 text-sm font-semibold text-foreground shadow-sm"
               >
                 {town}
               </span>
@@ -550,14 +550,14 @@ export default function RulingHierarchy() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease }}
-          className="bg-white rounded-2xl border border-border overflow-hidden shadow-sm"
+          className="bg-card rounded-2xl border border-border overflow-hidden shadow-sm"
         >
           <div className="bg-primary px-6 py-4">
             <h4 className="font-display font-bold text-white text-lg">Summary</h4>
           </div>
           <div className="divide-y divide-border">
             {summary.map(({ title, count }, i) => (
-              <div key={i} className={`flex items-center justify-between px-6 py-3.5 ${i % 2 === 0 ? "bg-white" : "bg-muted/30"}`}>
+              <div key={i} className={`flex items-center justify-between px-6 py-3.5 ${i % 2 === 0 ? "bg-card" : "bg-muted/30"}`}>
                 <span className="text-sm font-medium text-foreground">{title}</span>
                 <span className="text-sm font-bold text-accent">{count}</span>
               </div>

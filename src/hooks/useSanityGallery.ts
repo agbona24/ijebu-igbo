@@ -1,42 +1,26 @@
 import { useQuery } from "@tanstack/react-query";
-import { sanityClient, isSanityConfigured } from "@/lib/sanity";
+import { getSanityClient, isSanityConfigured } from "@/lib/sanityEnv";
 import { GALLERY_QUERY } from "@/lib/sanityQueries";
+import { ARCHIVE, type GalleryItem } from "@/data/gallery";
 
-export interface GalleryImage {
-  src: string;
-  alt: string;
-}
+export type GalleryImage = GalleryItem;
 
-const policeImages: GalleryImage[] = Array.from({ length: 23 }, (_, i) => ({
-  src: `/images/police_area_command/review${i + 1}.webp`,
-  alt: `Police Area Command Commissioning - ${i + 1}`,
-}));
-
-const FALLBACK_GALLERY: GalleryImage[] = [
-  { src: "/images/aafin-orimolusi-palace.webp", alt: "Aafin Orimolusi, the palace of the Orimolusi of Ijebu Igbo" },
-  { src: "/images/ijebu-igbo-council-of-obas.webp", alt: "The Ijebu Igbo Council of Obas" },
-  { src: "/images/oba-jaiyeoba-portrait.webp", alt: "Oba Lawrence Jaiyeoba Adebajo, the reigning Orimolusi" },
-  { src: "/images/atikori/atikori-market.webp", alt: "Atikori Market" },
-  { src: "/images/atikori/atikori-football-team.webp", alt: "Atikori Football Team" },
-  { src: "/images/oke-sopen/customary-court.webp", alt: "Oke-Sopen Customary Court" },
-  { src: "/images/japara/japara-current-chiefs.webp", alt: "Japara Quarter Chiefs" },
-  { src: "/images/ojowo/ojowo-important-places.webp", alt: "Important places in Ojowo" },
-  ...policeImages,
-];
+type SanityGalleryRecord = Partial<GalleryItem> & { src: string; alt: string };
 
 export function useSanityGallery() {
-  return useQuery<GalleryImage[]>({
+  return useQuery<GalleryItem[]>({
     queryKey: ["gallery"],
     queryFn: async () => {
-      if (!isSanityConfigured) return FALLBACK_GALLERY;
+      if (!isSanityConfigured) return ARCHIVE;
       try {
-        const results = await sanityClient.fetch<GalleryImage[]>(GALLERY_QUERY);
-        return results?.length ? results : FALLBACK_GALLERY;
+        const results = await (await getSanityClient()).fetch<SanityGalleryRecord[]>(GALLERY_QUERY);
+        if (!results?.length) return ARCHIVE;
+        return results.map((r) => ({ ...r, category: r.category ?? "Archive" }) as GalleryItem);
       } catch {
-        return FALLBACK_GALLERY;
+        return ARCHIVE;
       }
     },
     staleTime: 1000 * 60 * 5,
-    placeholderData: FALLBACK_GALLERY,
+    placeholderData: ARCHIVE,
   });
 }

@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
-import AnimatedHeroBg from "@/components/AnimatedHeroBg";
+import PageHero from "@/components/site/PageHero";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Mail, Phone, Globe, MessageCircle, Send,
@@ -71,8 +71,34 @@ const contacts = [
 ];
 
 /* ── Inline message form ─────────────────────────────────────── */
+const CONTRIBUTION_PROMPTS: Record<string, string> = {
+  photographs: "I would like to submit historical photographs. What they show, where and when (as far as I know):\n\n",
+  "oral-history": "I would like to share an oral history (oriki, family account or elder's story). Who it comes from and what it concerns:\n\n",
+  documents: "I would like to contribute historical documents. What they are and their approximate dates:\n\n",
+  corrections: "I would like to correct or supplement a record. Page / record concerned, and what should change (with sources if possible):\n\n",
+  food: "I would like to share a food tradition or recipe. The dish, where it is made and who taught it:\n\n",
+  person: "I would like to suggest a notable person from Ijebu-Igbo. Their name, town, what they are known for, and sources:\n\n",
+  business: "I would like a business listed. Name, town and address, what it does, and confirmation that the owner consents to the listing:\n\n",
+  contributor: "I would like to become a contributor. My town, what I can help with (research, photographs, translation, interviews) and how to credit me:\n\n",
+  event: "I would like to submit an event. Its name, date, place, organiser and a contact:\n\n",
+  partner: "I would like to partner with the archive. Who we are and what we propose:\n\n",
+  story: "I would like to share a story about Ijebu-Igbo. What it is about, who it concerns and where it comes from:\n\n",
+  support: "I would like to support preservation work (digitising, translating, cataloguing or connecting the archive with families and palaces):\n\n",
+};
+
 function MessageForm() {
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [params] = useSearchParams();
+  const topic = params.get("topic") ?? "";
+  const type = params.get("type") ?? "";
+  const record = params.get("record");
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    subject: topic === "contribution" ? "contribution" : "",
+    message: topic === "contribution"
+      ? `${record ? `Record: ${record}\n` : ""}${CONTRIBUTION_PROMPTS[type] ?? ""}`
+      : "",
+  });
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -98,7 +124,7 @@ function MessageForm() {
   };
 
   const inputClass =
-    "w-full px-4 py-3 bg-white border border-border rounded-xl text-foreground placeholder:text-muted-foreground " +
+    "w-full px-4 py-3 bg-card border border-border rounded-xl text-foreground placeholder:text-muted-foreground " +
     "focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200 text-sm";
 
   return (
@@ -170,6 +196,7 @@ function MessageForm() {
             </label>
             <select name="subject" value={form.subject} onChange={handleChange} className={inputClass} disabled={submitting}>
               <option value="">Select a topic…</option>
+              <option value="contribution">Contribute a record (photographs, oral history, documents, corrections)</option>
               <option value="membership">Membership Enquiry</option>
               <option value="events">Events & Programmes</option>
               <option value="partnership">Partnership & Sponsorship</option>
@@ -227,54 +254,17 @@ function MessageForm() {
 /* ── Page ────────────────────────────────────────────────────── */
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#f8f6f1]">
-      <Navbar />
+    <div className="min-h-screen bg-background">
+      <Navbar overlay />
       <Seo path="/contact" />
 
-      {/* Hero */}
-      <section className="relative pt-14 md:pt-20 overflow-hidden">
-        <div className="relative min-h-[300px] md:min-h-[340px] flex flex-col items-center justify-center">
-          <AnimatedHeroBg gradientClass="bg-gradient-to-br from-primary via-primary/90 to-[#0b2a6e]" />
-          <div className="absolute inset-0 bg-black/20" />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#f8f6f1] to-transparent z-10" />
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 text-center px-4 py-12"
-          >
-            <span className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white/80 text-xs font-bold tracking-[0.18em] uppercase px-4 py-2 rounded-full mb-5 backdrop-blur-sm">
-              <MessageCircle size={12} />
-              Connect With Us
-            </span>
-            <h1 className="font-display font-black text-white text-4xl sm:text-5xl md:text-6xl mb-4 leading-tight">
-              Get In Touch
-            </h1>
-            <p className="text-white/70 text-sm sm:text-base max-w-xl mx-auto mb-8">
-              Whether you want to join our community, ask a question, or partner with us — we'd love to hear from you.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="mailto:hello@ijebu-igbo-heritage.example"
-                className="inline-flex items-center gap-2 bg-accent text-primary font-bold text-sm px-5 py-3 rounded-xl hover:brightness-110 transition-all shadow-lg"
-              >
-                <Mail size={15} />
-                Email Us
-              </a>
-              <a
-                href="https://wa.me/2340000000000"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white font-bold text-sm px-5 py-3 rounded-xl hover:bg-white/25 transition-all backdrop-blur-sm"
-              >
-                <MessageCircle size={15} />
-                WhatsApp
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <main id="main">
+      <PageHero
+        eyebrow="Contact the Archive"
+        title={<>Get in <span className="italic text-gold-light">touch</span></>}
+        crumbs={[{ label: "Contact" }]}
+        intro="Questions, corrections, records to share or a partnership to propose — write to the archive's editors."
+      />
 
       {/* Response time ribbon */}
       <div className="bg-primary/5 border-y border-primary/10">
@@ -362,7 +352,7 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white rounded-3xl border border-border shadow-elevated p-6 sm:p-8"
+              className="bg-card rounded-3xl border border-border shadow-elevated p-6 sm:p-8"
             >
               <div className="mb-6">
                 <h3 className="font-display font-black text-xl sm:text-2xl text-primary mb-1">Send Us a Message</h3>
@@ -393,7 +383,7 @@ export default function ContactPage() {
               family histories and corrections are always welcome.
             </p>
             <Link
-              to="/heritage"
+              to="/royal/institutions"
               className="inline-flex items-center gap-2 bg-accent text-primary font-bold px-7 py-3.5 rounded-xl hover:brightness-110 transition-all shadow-lg text-sm sm:text-base"
             >
               Explore the Archive
@@ -403,6 +393,7 @@ export default function ContactPage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

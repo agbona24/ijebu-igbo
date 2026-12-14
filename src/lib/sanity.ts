@@ -1,6 +1,6 @@
 import { createClient } from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
-import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
+type SanityImageSource = Parameters<ReturnType<typeof imageUrlBuilder>["image"]>[0];
 
 export const sanityClient = createClient({
   projectId: import.meta.env.VITE_SANITY_PROJECT_ID ?? "placeholder",
@@ -14,6 +14,4 @@ export function urlForImage(source: SanityImageSource) {
   return builder.image(source).auto("format").url();
 }
 
-export const isSanityConfigured =
-  !!import.meta.env.VITE_SANITY_PROJECT_ID &&
-  import.meta.env.VITE_SANITY_PROJECT_ID !== "placeholder";
+export { isSanityConfigured } from "@/lib/sanityEnv";

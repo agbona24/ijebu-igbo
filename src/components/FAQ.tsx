@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { Plus } from "lucide-react";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -42,49 +42,57 @@ function FAQItem({
   isOpen: boolean;
   onToggle: () => void;
 }) {
+  const id = `faq-${index}`;
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.07, ease }}
-      className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
-        isOpen ? "border-accent/50 shadow-md" : "border-border bg-white hover:border-primary/30"
-      }`}
+      transition={{ duration: 0.5, delay: index * 0.07, ease }}
+      className="border-b border-foreground/15"
     >
-      <button
-        onClick={onToggle}
-        className="w-full text-left px-5 sm:px-6 py-4 sm:py-5 flex items-start gap-3 sm:gap-4"
-      >
-        <div className={`mt-0.5 shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-colors ${
-          isOpen ? "bg-accent text-charcoal" : "bg-primary/10 text-primary"
-        }`}>
-          <HelpCircle size={14} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-[10px] font-bold text-accent uppercase tracking-widest mb-1">{faq.category}</p>
-          <h4 className="font-display font-bold text-foreground text-sm sm:text-base leading-snug pr-6">
-            {faq.question}
-          </h4>
-        </div>
-        <ChevronDown
-          size={18}
-          className={`shrink-0 mt-1 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-180 text-accent" : ""}`}
-        />
-      </button>
+      <h3>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={`${id}-panel`}
+          id={`${id}-button`}
+          className="group flex w-full items-start gap-5 py-6 text-left"
+        >
+          <span className="w-8 shrink-0 pt-1 font-display text-lg italic text-gold-ink tabular-nums">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="flex-1">
+            <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-muted-foreground">{faq.category}</span>
+            <span className="mt-1.5 block font-display text-[1.35rem] font-semibold leading-snug text-foreground group-hover:text-gold-ink sm:text-2xl">
+              {faq.question}
+            </span>
+          </span>
+          <Plus
+            size={20}
+            strokeWidth={1.5}
+            aria-hidden
+            className={`mt-2 shrink-0 text-gold-ink transition-transform duration-500 ${isOpen ? "rotate-45" : ""}`}
+          />
+        </button>
+      </h3>
 
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
+            id={`${id}-panel`}
+            role="region"
+            aria-labelledby={`${id}-button`}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.4, ease }}
             className="overflow-hidden"
           >
-            <div className="px-5 sm:px-6 pb-5 sm:pb-6 pl-14 sm:pl-[4.25rem] space-y-3 border-t border-border pt-4">
+            <div className="space-y-3 pb-7 pl-[3.25rem] pr-8">
               {faq.answer.map((para, i) => (
-                <p key={i} className="text-sm sm:text-base text-foreground/75 leading-relaxed">
+                <p key={i} className="text-[15px] leading-relaxed text-foreground/75 sm:text-base">
                   {para}
                 </p>
               ))}
@@ -97,27 +105,27 @@ function FAQItem({
 }
 
 export default function FAQ({ limit }: { limit?: number }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   const visible = limit ? faqs.slice(0, limit) : faqs;
 
   return (
-    <section className="section-padding bg-background">
-      <div className="container-main max-w-3xl mx-auto">
+    <section aria-labelledby="faq-title" className="section-padding bg-background">
+      <div className="container-main grid gap-10 lg:grid-cols-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease }}
-          className="text-center mb-8 sm:mb-12"
+          className="lg:col-span-4"
         >
-          <h2 className="label-accent">Got Questions?</h2>
-          <h3 className="heading-section">Frequently Asked Questions</h3>
-          <p className="text-body mt-3">
+          <p className="label-accent">Questions</p>
+          <h2 id="faq-title" className="heading-section">Often asked</h2>
+          <p className="text-body mt-5 max-w-sm">
             Answers to common questions about Ijebu-Igbo, its towns and Obas, and this archive.
           </p>
         </motion.div>
 
-        <div className="space-y-3">
+        <div className="border-t border-foreground/15 lg:col-span-8">
           {visible.map((faq, i) => (
             <FAQItem
               key={i}

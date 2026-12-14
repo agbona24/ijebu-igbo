@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import storyImg from "@/assets/story-history.jpg";
-import festivalImg from "@/assets/gallery-festival.jpg";
+const storyImg = "/images/atikori/oke-oyinbo-colonial-office.webp";
+const festivalImg = "/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -9,8 +9,8 @@ export default function Story() {
     <section id="story" className="section-padding bg-surface">
       <div className="container-main">
         <div className="text-center max-w-2xl mx-auto mb-20">
-          <h2 className="label-accent">Our Heritage</h2>
-          <h3 className="heading-section">Our Roots, Our Responsibility</h3>
+          <p className="label-accent justify-center">Our Heritage</p>
+          <h2 className="heading-section">Our Roots, Our Responsibility</h2>
           <p className="text-body mt-4 sm:mt-6">
             Ijebu-Igbo is a land rich in culture, tradition, and history. This archive exists
             to preserve that legacy accurately — for the town's people today, and for
@@ -29,7 +29,8 @@ export default function Story() {
           >
             <img
               src={storyImg}
-              alt="Historic Ijebu Igbo architecture"
+              alt="The old colonial office at Oke-Oyinbo, Atikori, Ijebu-Igbo"
+              loading="lazy"
               className="w-full h-[360px] lg:h-[440px] object-cover"
             />
           </motion.div>
@@ -40,9 +41,9 @@ export default function Story() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease }}
           >
-            <h4 className="text-2xl md:text-3xl font-display font-bold text-primary mb-6">
+            <h3 className="text-3xl md:text-4xl font-display font-semibold text-foreground mb-6">
               A Rich History of Enterprise
-            </h4>
+            </h3>
             <p className="text-body mb-4">
               Ijebu Igbo, a historic town in Ogun State, Nigeria, has long been
               known for its enterprising spirit. The Ijebu people are among the
@@ -66,9 +67,9 @@ export default function Story() {
             transition={{ duration: 0.7, ease }}
             className="order-2 lg:order-1"
           >
-            <h4 className="text-2xl md:text-3xl font-display font-bold text-primary mb-6">
+            <h3 className="text-3xl md:text-4xl font-display font-semibold text-foreground mb-6">
               Ojude Oba & Cultural Festivals
-            </h4>
+            </h3>
             <p className="text-body mb-4">
               The Ojude Oba festival is a spectacular annual celebration where
               Ijebu people gather to pay homage to the Awujale — the traditional
@@ -92,7 +93,8 @@ export default function Story() {
           >
             <img
               src={festivalImg}
-              alt="Ojude Oba festival celebration"
+              alt="Celebrants in aso-oke at Ojude Oba Orimolusi 2026, Ijebu-Igbo"
+              loading="lazy"
               className="w-full h-[360px] lg:h-[440px] object-cover"
             />
           </motion.div>

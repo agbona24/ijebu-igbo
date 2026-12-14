@@ -1,7 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import seoConfig from "@/config/seo.json";
+import { sitemapMeta } from "@/lib/sitemap";
 
-type RouteMeta = { title: string; description: string };
+type RouteMeta = { title: string; description: string; image?: string };
 const routes = seoConfig.routes as Record<string, RouteMeta>;
 
 interface Props {
@@ -21,12 +22,11 @@ interface Props {
 }
 
 export default function Seo({ path, title, description, image, type = "website", canonicalPath, jsonLd }: Props) {
-  const cfg = path ? routes[path] : undefined;
+  const cfg = path ? routes[path] ?? sitemapMeta(path) : undefined;
   const resolvedTitle = title ?? cfg?.title ?? seoConfig.siteName;
   const resolvedDesc = description ?? cfg?.description ?? "";
-  const resolvedImage = (image ?? seoConfig.defaultImage).startsWith("http")
-    ? (image ?? seoConfig.defaultImage)
-    : `${seoConfig.siteUrl}${image ?? seoConfig.defaultImage}`;
+  const img = image ?? cfg?.image ?? seoConfig.defaultImage;
+  const resolvedImage = img.startsWith("http") ? img : `${seoConfig.siteUrl}${img}`;
   const urlPath = canonicalPath ?? path ?? "/";
   const canonical = `${seoConfig.siteUrl}${urlPath}`;
 

@@ -1,298 +1,301 @@
-import { useEffect } from "react";
-import { motion } from "framer-motion";
-import { MapPin, ExternalLink } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import {
+  ArrowRight,
+  Building2,
+  Crown,
+  GraduationCap,
+  Landmark,
+  LayoutGrid,
+  Mail,
+  MapPin,
+  Plus,
+  Search,
+  Trees,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
-import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
-import AnimatedHeroBg from "@/components/AnimatedHeroBg";
-import ImageWithSkeleton from "@/components/ImageWithSkeleton";
+import { Img, Reveal } from "@/components/site/primitives";
+import BannerHero from "@/components/site/BannerHero";
+import { ArticleCard } from "@/components/site/TopicShelf";
+import { PLACES, PLACE_CATEGORIES, TOWNS_WITHOUT_PLACES, type Place, type PlaceCategory } from "@/data/places";
+import { TOWNS } from "@/data/towns";
+import { BLOG_POSTS } from "@/data/blogPosts";
+import { cn } from "@/lib/utils";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+const ICONS: Record<PlaceCategory | "All", LucideIcon> = {
+  All: LayoutGrid,
+  "Culture & Heritage": Crown,
+  Landmarks: Landmark,
+  Institutions: GraduationCap,
+  Recreation: Trees,
+  Community: Users,
+};
 
-interface Place {
-  id: string;
-  name: string;
-  subtitle?: string;
-  badge?: string;
-  badgeColor?: string;
-  location: string;
-  image: string | null;
-  description: string[];
-  quote?: string;
-  mapLink?: string;
-}
+const PAGE = 12;
+const TRAVEL = BLOG_POSTS.filter((p) => p.category === "Travel Guide").slice(0, 4);
 
-const PLACES: Place[] = [
-  {
-    id: "aafin-orimolusi-palace",
-    name: "Aafin Orimolusi Palace",
-    subtitle: "Ijebu-Igbo Kingdom",
-    badge: "Royal Heritage",
-    badgeColor: "bg-accent text-white",
-    location: "Ijebu-Igbo, Ogun State, Nigeria",
-    image: "/images/aafin-orimolusi-palace.webp",
-    description: [
-      "Standing majestically at the heart of Ijebu-Igbo, the Aafin Orimolusi Palace represents the rich cultural heritage, history, and traditional leadership of the Ijebu-Igbo Kingdom. As the official residence of the Orimolusi of Ijebu-Igbo, the palace serves as a symbol of unity, peace, progress, and the enduring traditions of the Yoruba people.",
-      "The iconic entrance, adorned with royal insignia and distinguished architectural features, welcomes visitors into a kingdom deeply rooted in honour, wisdom, and community development. Beyond its gates lies a legacy that has guided generations, preserved cultural values, and fostered growth within the kingdom.",
-      "Aafin Orimolusi remains not only a seat of traditional authority but also a beacon of cultural identity, where history meets modern aspirations for the prosperity of the people of Ijebu-Igbo.",
-    ],
-    quote: "Preserving Our Heritage, Inspiring Future Generations.",
-    mapLink: "https://maps.google.com/?q=Aafin+Orimolusi+Palace,+Ijebu-Igbo,+Ogun+State,+Nigeria",
-  },
-  {
-    id: "ojowo-important-places",
-    name: "Important Places in Ojowo",
-    subtitle: "Ojowo Quarter, Ijebu-Igbo",
-    badge: "Heritage Site",
-    badgeColor: "bg-blue-700 text-white",
-    location: "Ojowo, Ijebu-Igbo, Ogun State, Nigeria",
-    image: "/images/ojowo/ojowo-important-places.webp",
-    description: [
-      "Ojowo is one of the five historic quarters of Ijebu-Igbo, governed under the traditional leadership of the Olokine. The quarter is home to a number of landmarks, sacred sites, and community spaces that have shaped the identity and daily life of its people across generations.",
-      "These places of interest reflect the deep cultural roots, communal spirit, and living heritage of the Ojowo people — from traditional meeting grounds and community centres to historically significant locations that have witnessed the growth of Ijebu-Igbo over the centuries.",
-    ],
-    quote: "The roots of Ojowo run deep — in its land, its people, and its legacy.",
-  },
-  {
-    id: "st-james-church-atikori",
-    name: "St James Anglican Church",
-    subtitle: "Atikori Quarter, Ijebu-Igbo",
-    badge: "Oldest Church in Ijebu Igbo",
-    badgeColor: "bg-emerald-700 text-white",
-    location: "Atikori, Ijebu-Igbo, Ogun State, Nigeria",
-    image: "/images/atikori/st-james-church-atikori.webp",
-    description: [
-      "St James Anglican Church holds the distinguished honour of being the first and oldest church in Ijebu-Igbo, standing as a living monument to the earliest introduction of Christianity into the region. Located in the Atikori quarter, this historic church has been a cornerstone of faith, community, and education for generations.",
-      "As a landmark of spiritual and cultural significance, St James has witnessed the growth and transformation of Ijebu-Igbo across the centuries, its walls carrying the stories of families, community leaders, and milestones that have shaped the identity of the town.",
-    ],
-    quote: "Faith that has stood the test of time.",
-  },
-  {
-    id: "abraham-adesanya-polytechnic",
-    name: "Abraham Adesanya Polytechnic",
-    subtitle: "Atikori Quarter, Ijebu-Igbo",
-    badge: "Education",
-    badgeColor: "bg-emerald-600 text-white",
-    location: "Atikori, Ijebu-Igbo, Ogun State, Nigeria",
-    image: "/images/atikori/abraham-adesanya-polytechnic-atikori.webp",
-    description: [
-      "Abraham Adesanya Polytechnic is a key tertiary educational institution situated in the Atikori quarter of Ijebu-Igbo. Named in honour of the late Chief Abraham Adesanya, a towering figure in Yoruba and Nigerian politics, the institution stands as a tribute to his legacy of advocacy, leadership, and commitment to the development of the Yoruba people.",
-      "The polytechnic plays a vital role in providing accessible higher education and vocational training to students from Ijebu-Igbo and the wider Ogun State region, contributing to the intellectual and economic development of the community.",
-    ],
-  },
-  {
-    id: "atikori-football-team",
-    name: "Atikori Football Team",
-    subtitle: "Community Sport & Youth",
-    badge: "Community Sport",
-    badgeColor: "bg-orange-600 text-white",
-    location: "Atikori, Ijebu-Igbo, Ogun State, Nigeria",
-    image: "/images/atikori/atikori-football-team.webp",
-    description: [
-      "Football is more than a sport in Atikori — it is a vehicle for community pride, youth development, and local identity. The Atikori Football Team represents the heart of the quarter's youth, bringing together young men who compete with discipline and passion to carry the name of Atikori forward.",
-      "The team's success on the pitch is a reflection of the strong communal bonds and the investment that community elders and leaders make in nurturing the next generation. Their victories are celebrated by the whole quarter as shared achievements.",
-    ],
-    quote: "United on the pitch, united as a community.",
-  },
-];
-
-function PlaceCard({ place, index }: { place: Place; index: number }) {
-  const isEven = index % 2 === 0;
-
+function PlaceCard({ place }: { place: Place }) {
+  const Icon = ICONS[place.category];
+  const more = place.article ? `/library/${place.article}` : place.href;
   return (
-    <motion.div
-      id={place.id}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.7, ease }}
-      className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500"
-    >
-      <div className={`flex flex-col ${isEven ? "md:flex-row" : "md:flex-row-reverse"}`}>
-        {/* Image */}
-        <div className="relative md:w-1/2 h-56 sm:h-72 md:h-auto md:min-h-[300px] overflow-hidden">
-          <ImageWithSkeleton
-            src={place.image}
-            alt={place.name}
-            className="w-full h-full"
-            imgClassName="object-cover"
-            fallback={<MapPin className="w-16 h-16 text-primary/20" />}
-          />
-          {/* Gradient overlay */}
-          <div
-            className={`absolute inset-0 bg-gradient-to-${isEven ? "r" : "l"} from-transparent to-card/20 pointer-events-none`}
-          />
-          {/* Badge */}
-          {place.badge && (
-            <span
-              className={`absolute top-4 ${isEven ? "left-4" : "right-4"} px-3 py-1 text-xs font-bold rounded-full shadow ${place.badgeColor}`}
-            >
-              {place.badge}
-            </span>
+    <article className="group flex h-full flex-col overflow-hidden border border-foreground/10 bg-card shadow-[0_1px_0_rgba(0,0,0,0.02)] transition-shadow duration-500 hover:shadow-[0_24px_50px_-24px_rgba(23,21,19,0.35)] sm:flex-row">
+      <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-surface sm:aspect-auto sm:w-[46%]">
+        <Img
+          src={place.image}
+          alt={place.name}
+          className="h-full w-full object-cover transition-transform duration-[1.2s] ease-weighted group-hover:scale-[1.05]"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <span className="inline-flex items-center gap-1.5 self-start border border-[hsl(var(--gold)/0.35)] bg-[hsl(var(--gold)/0.08)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-ink">
+          <Icon size={12} aria-hidden /> {place.category}
+        </span>
+        <h3 className="mt-3 font-display text-[1.45rem] font-semibold leading-[1.15] text-foreground">{place.name}</h3>
+        <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+          <MapPin size={12} aria-hidden /> {place.town}, Ijebu-Igbo
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          {place.description ?? `Recorded among the places of ${place.town === "Ijebu-Igbo" ? "the town" : place.town}. A fuller description is still being documented.`}
+        </p>
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
+          <Link to={more} className="btn-primary !h-10 !px-4 !text-[11px]">
+            Learn more <ArrowRight size={13} aria-hidden />
+            <span className="sr-only"> about {place.name}</span>
+          </Link>
+          {place.href !== more && (
+            <Link to={place.href} className="link-gold text-xs text-foreground">
+              {place.town} page
+            </Link>
           )}
-        </div>
-
-        {/* Content */}
-        <div className="md:w-1/2 p-5 sm:p-7 lg:p-10 flex flex-col justify-center">
-          {place.subtitle && (
-            <p className="label-accent mb-2">{place.subtitle}</p>
-          )}
-          <h2 className="font-display text-2xl sm:text-3xl font-black text-foreground mb-1">
-            {place.name}
-          </h2>
-
-          <div className="flex items-center gap-1.5 text-muted-foreground text-sm mb-5">
-            <MapPin size={13} className="shrink-0" />
-            <span>{place.location}</span>
-          </div>
-
-          <div className="space-y-3">
-            {place.description.map((para, i) => (
-              <p key={i} className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-                {para}
-              </p>
-            ))}
-          </div>
-
-          {place.quote && (
-            <blockquote className="mt-5 border-l-4 border-accent pl-4 text-foreground font-semibold italic text-sm sm:text-base">
-              "{place.quote}"
-            </blockquote>
-          )}
-
-          {place.mapLink && (
+          {place.mapQuery && (
             <a
-              href={place.mapLink}
+              href={`https://maps.google.com/?q=${encodeURIComponent(place.mapQuery)}`}
               target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-accent hover:text-accent/80 font-semibold text-sm transition-colors"
+              rel="noreferrer"
+              className="link-gold text-xs text-foreground"
             >
-              <MapPin size={15} />
-              View on Google Maps
-              <ExternalLink size={13} />
+              Map
             </a>
           )}
         </div>
       </div>
-    </motion.div>
+    </article>
   );
 }
 
 export default function TourismPage() {
+  const [params, setParams] = useSearchParams();
+  const active = (params.get("category") as PlaceCategory | null) ?? null;
+  const [query, setQuery] = useState("");
+  const [shown, setShown] = useState(PAGE);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return PLACES.filter(
+      (p) =>
+        (!active || p.category === active) &&
+        (!q || `${p.name} ${p.town} ${p.category}`.toLowerCase().includes(q)),
+    );
+  }, [active, query]);
+
+  const setCategory = (c: PlaceCategory | null) => {
+    const next = new URLSearchParams(params);
+    if (c) next.set("category", c);
+    else next.delete("category");
+    setParams(next, { replace: true });
+    setShown(PAGE);
+  };
+
+  const count = (c: PlaceCategory) => PLACES.filter((p) => p.category === c).length;
+  const townsWithPlaces = new Set(PLACES.map((p) => p.town).filter((t) => t !== "Ijebu-Igbo")).size;
+
+  const STATS = [
+    { icon: MapPin, value: String(TOWNS.length), label: "Towns", note: `${townsWithPlaces} with places recorded` },
+    { icon: Building2, value: String(PLACES.length), label: "Places recorded", note: "and growing" },
+    { icon: Crown, value: String(count("Culture & Heritage")), label: "Heritage sites", note: "palaces, shrines, colonial relics" },
+    { icon: GraduationCap, value: String(count("Institutions")), label: "Institutions", note: "schools, courts, health, civic" },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
-      <Seo path="/tourism" />
+      <Navbar overlay />
+      <Seo path="/explore/places" />
 
-      {/* Hero */}
-      <section className="relative min-h-[42vh] flex items-end pb-12 pt-24 bg-primary overflow-hidden">
-        <AnimatedHeroBg />
-        <div className="container-main relative z-10">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="label-accent mb-2"
-          >
-            Ijebu-Igbo
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-primary-foreground leading-tight"
-          >
-            Notable Places of Interest
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-3 text-primary-foreground/70 max-w-xl text-sm sm:text-base leading-relaxed"
-          >
-            Discover the landmarks, heritage sites, and community projects that define
-            the spirit and identity of Ijebu-Igbo — past, present, and future.
-          </motion.p>
-        </div>
-      </section>
+      <main id="main">
+        <BannerHero
+          eyebrow="Explore Ijebu-Igbo"
+          crumb="Places of interest"
+          title={<>Notable Places<span className="block italic text-gold-light">of Interest</span></>}
+          intro="Discover key landmarks, institutions and locations that showcase the rich history, culture and development of Ijebu-Igbo."
+        />
 
-      {/* Places */}
-      <section className="section-padding">
-        <div className="container-main space-y-8 sm:space-y-12">
-          {PLACES.map((place, index) => (
-            <PlaceCard key={place.id} place={place} index={index} />
-          ))}
-        </div>
-      </section>
-
-      {/* Atikori Anthem */}
-      <section className="section-padding bg-primary relative overflow-hidden">
-        <AnimatedHeroBg />
-        <div className="container-main relative z-10 max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease }}
-            className="text-center mb-8"
-          >
-            <p className="label-accent mb-2">Ọmọ Atikori</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-black text-primary-foreground">
-              Atikori Anthem
-            </h2>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease, delay: 0.1 }}
-            className="bg-primary-foreground/5 border border-primary-foreground/15 rounded-2xl p-6 sm:p-10 backdrop-blur-sm"
-          >
-            <p className="font-display text-base sm:text-lg text-primary-foreground/90 leading-loose text-center whitespace-pre-line italic">
-              {`Atikori ilu mi
-Ilu Olola Olokiki
-Ng o gbe o leke okan mi
-Ng o ma wa ilosiwaju re
-Keegbo eni gba
-Keegba eni juse
-Olorun Oba ranmi lowo
-Lati gbe Atikori soke
-Konibaje lowo mi`}
-            </p>
-
-            <div className="my-7 flex items-center justify-center gap-3">
-              <span className="h-px w-12 bg-accent/50" />
-              <span className="text-accent text-xs font-bold tracking-[0.2em] uppercase">The Quarters</span>
-              <span className="h-px w-12 bg-accent/50" />
+        {/* ── Filters ──────────────────────────────────────────────────── */}
+        <div className="sticky top-16 z-30 overflow-x-clip border-b border-foreground/10 bg-background/95 backdrop-blur-md">
+          <div className="container-main flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="scrollbar-hide -mx-5 flex min-w-0 gap-2 overflow-x-auto px-5 lg:mx-0 lg:px-0" role="group" aria-label="Filter places by category">
+              {[null, ...PLACE_CATEGORIES].map((c) => {
+                const Icon = ICONS[c ?? "All"];
+                const on = active === c;
+                return (
+                  <button
+                    key={c ?? "all"}
+                    type="button"
+                    onClick={() => setCategory(c)}
+                    aria-pressed={on}
+                    className={cn(
+                      "inline-flex h-10 shrink-0 items-center gap-2 border px-4 text-[13px] font-medium transition-colors",
+                      on
+                        ? "border-royal bg-royal text-ivory"
+                        : "border-foreground/15 bg-card text-foreground hover:border-[hsl(var(--gold)/0.7)]",
+                    )}
+                  >
+                    <Icon size={15} className={on ? "text-gold-light" : "text-gold-ink"} aria-hidden />
+                    {c ?? "All places"}
+                    <span className={cn("text-[11px]", on ? "text-white/55" : "text-muted-foreground")}>
+                      {c ? count(c) : PLACES.length}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
+            <label className="relative block lg:w-64">
+              <span className="sr-only">Search places</span>
+              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setShown(PAGE);
+                }}
+                placeholder="Search places or towns"
+                className="h-10 w-full border border-foreground/15 bg-card pl-9 pr-3 text-sm outline-none focus:border-[hsl(var(--gold))]"
+              />
+            </label>
+          </div>
+        </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
-              {["Bogije", "Etitale", "Oriwu", "Oridan", "Igodo", "Aboyin", "Oke-Moje", "Itun-Tapa"].map((q) => (
-                <div
-                  key={q}
-                  className="bg-primary-foreground/10 border border-primary-foreground/10 rounded-xl py-2.5 px-2 text-center"
-                >
-                  <span className="font-display font-bold text-primary-foreground text-sm uppercase tracking-wide">{q}</span>
+        {/* ── Grid ─────────────────────────────────────────────────────── */}
+        <section aria-label="Places" className="py-12 sm:py-16">
+          <div className="container-main">
+            <p className="mb-6 text-sm text-muted-foreground" aria-live="polite">
+              {filtered.length} {filtered.length === 1 ? "place" : "places"}
+              {active ? ` in ${active}` : ""}
+              {query ? ` matching “${query}”` : ""}
+            </p>
+            {filtered.length ? (
+              <ul className="grid gap-5 lg:grid-cols-2 lg:gap-6">
+                {filtered.slice(0, shown).map((p) => (
+                  <li key={p.id}>
+                    <PlaceCard place={p} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="border border-dashed border-foreground/20 p-10 text-center text-muted-foreground">
+                No places match. Try another category or search.
+              </p>
+            )}
+            {filtered.length > shown && (
+              <div className="mt-10 text-center">
+                <button type="button" onClick={() => setShown((n) => n + PAGE)} className="btn-outline">
+                  Show more places ({filtered.length - shown})
+                </button>
+              </div>
+            )}
+
+            <Reveal className="mt-12 flex flex-col gap-5 border border-dashed border-[hsl(var(--gold)/0.6)] bg-[hsl(var(--gold)/0.06)] p-7 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink">Being documented</p>
+                <p className="mt-2 font-display text-2xl leading-tight text-foreground">
+                  Places in {TOWNS_WITHOUT_PLACES.join(", ").replace(/, ([^,]*)$/, " and $1")} are still being recorded
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">Send a photograph and a few lines about a landmark, and the archive team will review it.</p>
+              </div>
+              <Link to="/contact?topic=contribution&type=photographs" className="btn-dark shrink-0 self-start sm:self-auto">
+                <Plus size={15} aria-hidden /> Add a place
+              </Link>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── Stats ────────────────────────────────────────────────────── */}
+        <section aria-label="Places in numbers" className="container-main">
+          <div className="grain relative grid grid-cols-2 gap-y-8 bg-royal px-6 py-10 text-ivory sm:px-10 lg:grid-cols-4">
+            {STATS.map((s, i) => (
+              <div key={s.label} className={cn("flex items-start gap-4 lg:px-6", i > 0 && "lg:border-l lg:border-white/10")}>
+                <s.icon size={30} strokeWidth={1.4} className="mt-1 shrink-0 text-gold-light" aria-hidden />
+                <div>
+                  <p className="font-display text-[2.4rem] font-semibold leading-none">{s.value}</p>
+                  <p className="mt-1 text-sm font-medium">{s.label}</p>
+                  <p className="mt-0.5 text-xs text-white/50">{s.note}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-            <p className="font-display text-base sm:text-lg text-primary-foreground/90 leading-loose text-center whitespace-pre-line italic">
-              {`Parapo dokan soso
-Eje ka jose koda
-Awa larole Kegbo
-Tanrin Larinkoye
-Kajose kodara.`}
-            </p>
-          </motion.div>
-        </div>
-      </section>
+        {/* ── Plan your visit ──────────────────────────────────────────── */}
+        {TRAVEL.length > 0 && (
+          <section aria-labelledby="plan-title" className="section-padding">
+            <div className="container-main">
+              <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <p className="label-accent">Travel guide</p>
+                  <h2 id="plan-title" className="heading-section">Plan your visit</h2>
+                </div>
+                <Link to="/library?category=Travel%20Guide" className="link-gold text-foreground">All travel guides</Link>
+              </Reveal>
+              <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                {TRAVEL.map((p) => (
+                  <li key={p.slug}><ArticleCard post={p} /></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* ── Updates (no mailing list yet: shown, not faked) ──────────── */}
+        <section aria-labelledby="updates-title" className="container-main pb-20">
+          <div className="flex flex-col gap-6 border border-foreground/10 bg-surface p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex items-start gap-5">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--gold)/0.15)] text-gold-ink">
+                <Mail size={24} aria-hidden />
+              </span>
+              <div>
+                <h2 id="updates-title" className="font-display text-[1.8rem] font-semibold leading-tight text-foreground">
+                  Stay updated on Ijebu-Igbo Heritage
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Email updates are coming soon. Until then, new stories and records appear first in the{" "}
+                  <Link to="/library" className="link-gold text-foreground">Heritage Library</Link>.
+                </p>
+              </div>
+            </div>
+            <form className="flex w-full gap-2 lg:max-w-md" onSubmit={(e) => e.preventDefault()} aria-describedby="updates-note">
+              <label className="sr-only" htmlFor="updates-email">Email address</label>
+              <input
+                id="updates-email"
+                type="email"
+                disabled
+                placeholder="Email updates coming soon"
+                className="h-12 min-w-0 flex-1 border border-foreground/15 bg-card px-4 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+              />
+              <button type="submit" disabled className="btn-dark disabled:cursor-not-allowed disabled:opacity-60">
+                Subscribe
+              </button>
+              <span id="updates-note" className="sr-only">The mailing list is not open yet.</span>
+            </form>
+          </div>
+        </section>
+      </main>
 
       <Footer />
-      <FloatingContact />
       <BackToTop />
     </div>
   );

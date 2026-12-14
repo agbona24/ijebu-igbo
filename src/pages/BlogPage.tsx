@@ -1,212 +1,186 @@
-import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { Calendar, ArrowRight, Search, X, ChevronLeft, ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
-import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
-import AnimatedHeroBg from "@/components/AnimatedHeroBg";
+import PageHero from "@/components/site/PageHero";
+import { Img, Reveal } from "@/components/site/primitives";
 import { BLOG_POSTS } from "@/data/blogPosts";
+import { cn } from "@/lib/utils";
 
-const CATEGORIES = ["All", ...Array.from(new Set(BLOG_POSTS.map((p) => p.category)))];
 const PAGE_SIZE = 12;
+const CATEGORIES = ["All", ...Array.from(new Set(BLOG_POSTS.map((p) => p.category)))];
+const readingTime = (content: string[]) => Math.max(1, Math.round(content.join(" ").split(/\s+/).length / 220));
 
 export default function BlogPage() {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
+  const [params, setParams] = useSearchParams();
+  const category = CATEGORIES.includes(params.get("category") ?? "") ? (params.get("category") as string) : "All";
+  const [query, setQuery] = useState(params.get("q") ?? "");
   const [page, setPage] = useState(1);
+
+  const setCategory = (c: string) => {
+    const next = new URLSearchParams(params);
+    if (c === "All") next.delete("category");
+    else next.set("category", c);
+    setParams(next, { replace: true });
+    setPage(1);
+  };
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return BLOG_POSTS.filter((p) => {
-      const matchesCategory = category === "All" || p.category === category;
-      const matchesQuery =
-        !q ||
-        p.title.toLowerCase().includes(q) ||
-        p.keyword.toLowerCase().includes(q) ||
-        p.excerpt.toLowerCase().includes(q);
-      return matchesCategory && matchesQuery;
-    });
+    return BLOG_POSTS.filter(
+      (p) =>
+        (category === "All" || p.category === category) &&
+        (!q || `${p.title} ${p.keyword} ${p.excerpt}`.toLowerCase().includes(q)),
+    );
   }, [query, category]);
 
-  useEffect(() => { setPage(1); }, [query, category]);
-
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const isBrowsing = category === "All" && !query.trim();
+  const lead = isBrowsing ? filtered[0] : undefined;
+  const rest = isBrowsing ? filtered.slice(1) : filtered;
+  const pageCount = Math.max(1, Math.ceil(rest.length / PAGE_SIZE));
+  const paginated = rest.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const goToPage = (p: number) => {
     setPage(Math.min(Math.max(p, 1), pageCount));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById("library-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
-      <Seo path="/blog" />
+      <Navbar overlay />
+      <Seo path="/library" />
+      <main id="main">
+        <PageHero
+          eyebrow="The Heritage Library"
+          title={<>Histories, records <span className="italic text-gold-light">&amp; accounts</span></>}
+          crumbs={[{ label: "Heritage Library" }]}
+          intro={`${BLOG_POSTS.length} articles on the history of Ijebu-Igbo, its royal institutions, traditional leadership, personalities, landmarks, culture and oral history.`}
+        />
 
-      {/* Hero */}
-      <section className="relative min-h-[40vh] flex items-end pb-10 pt-24 bg-primary overflow-hidden">
-        <AnimatedHeroBg />
-        <div className="container-main relative z-10">
-          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="label-accent mb-2">
-            The Ijebu-Igbo Journal
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-foreground">
-            Blog &amp; Guides
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-3 text-primary-foreground/70 max-w-xl">
-            {BLOG_POSTS.length} articles on Ijebu-Igbo's history, kingship, culture and travel.
-          </motion.p>
-        </div>
-      </section>
-
-      {/* Search + Filters */}
-      <section className="border-b border-border bg-card/50 sticky top-16 z-30 backdrop-blur-md">
-        <div className="container-main py-4">
-          <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-            <div className="relative flex-1 max-w-md">
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search articles..."
-                className="w-full pl-9 pr-9 py-2 rounded-full border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-accent/40"
-              />
-              {query && (
-                <button onClick={() => setQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
-                  <X size={14} />
-                </button>
-              )}
-            </div>
-            <div className="flex flex-wrap gap-2 overflow-x-auto">
+        {/* Shelves + search */}
+        <section aria-label="Browse the library" className="sticky top-16 z-30 border-b border-foreground/10 bg-background/95 backdrop-blur">
+          <div className="container-main flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="scrollbar-hide -mx-5 flex gap-1.5 overflow-x-auto px-5 lg:mx-0 lg:flex-wrap lg:px-0">
               {CATEGORIES.map((c) => (
                 <button
                   key={c}
+                  type="button"
                   onClick={() => setCategory(c)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
-                    category === c ? "bg-accent text-white" : "bg-muted text-muted-foreground hover:bg-muted/70"
-                  }`}
+                  aria-pressed={category === c}
+                  className={cn(
+                    "min-h-[40px] shrink-0 border px-3.5 text-[13px] transition-colors",
+                    category === c ? "border-foreground bg-foreground text-background" : "border-foreground/15 text-foreground/75 hover:border-foreground/40",
+                  )}
                 >
                   {c}
                 </button>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Articles Grid */}
-      <section className="section-padding">
-        <div className="container-main">
-          <p className="text-sm text-muted-foreground mb-6">
-            {filtered.length === 0
-              ? "No articles found"
-              : `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, filtered.length)} of ${filtered.length} articles`}
-          </p>
-          {filtered.length === 0 ? (
-            <div className="text-center py-20 text-muted-foreground">
-              <p className="text-lg">No articles match your search.</p>
+            <div className="relative lg:w-72">
+              <label htmlFor="library-search" className="sr-only">Search the library</label>
+              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden />
+              <input
+                id="library-search"
+                type="search"
+                value={query}
+                onChange={(e) => { setQuery(e.target.value); setPage(1); }}
+                placeholder="Search articles…"
+                className="min-h-[40px] w-full border border-foreground/15 bg-card pl-9 pr-9 text-[13px] focus:border-accent focus:outline-none"
+              />
+              {query && (
+                <button type="button" onClick={() => setQuery("")} className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-muted-foreground" aria-label="Clear search">
+                  <X size={14} />
+                </button>
+              )}
             </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {paginated.map((post, index) => (
-                <motion.article
-                  key={post.slug}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: (index % 12) * 0.05 }}
-                  className="group overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-xl transition-all duration-400 border border-border"
-                >
-                  <Link to={`/blog/${post.slug}`} className="block">
-                    <div className="relative h-44 overflow-hidden">
-                      <img
-                        src={post.image}
-                        alt={post.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                      <span className="absolute top-3 left-3 px-3 py-1 bg-accent text-white text-xs font-semibold rounded-full">
-                        {post.category}
-                      </span>
-                    </div>
-                    <div className="p-5">
-                      <div className="flex items-center gap-2 text-muted-foreground text-xs mb-2">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <time>{post.date}</time>
-                      </div>
-                      <h2 className="font-bold text-foreground text-base leading-snug line-clamp-2 mb-2 group-hover:text-accent transition-colors">
-                        {post.title}
-                      </h2>
-                      <p className="text-muted-foreground text-sm line-clamp-2 mb-4">{post.excerpt}</p>
-                      <div className="flex items-center gap-1.5 text-accent text-sm font-semibold">
-                        Read Article
-                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                      </div>
-                    </div>
+          </div>
+        </section>
+
+        {/* Lead story */}
+        {lead && page === 1 && (
+          <section className="bg-background pt-14 sm:pt-20" aria-label="Featured article">
+            <div className="container-main">
+              <Reveal>
+                <article className="group grid gap-8 border-b border-foreground/15 pb-14 lg:grid-cols-12 lg:items-center lg:gap-12">
+                  <Link to={`/library/${lead.slug}`} tabIndex={-1} aria-hidden className="block aspect-[16/10] overflow-hidden bg-surface lg:col-span-7">
+                    <Img src={lead.image} alt="" position="50% 25%" eager className="transition-transform duration-1000 group-hover:scale-[1.03]" />
                   </Link>
-                </motion.article>
-              ))}
+                  <div className="lg:col-span-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-ink">Featured · {lead.category}</p>
+                    <h2 className="mt-4 font-display text-[clamp(2rem,1.4rem+2vw,3rem)] font-semibold leading-[1.05] text-foreground">
+                      <Link to={`/library/${lead.slug}`} className="hover:text-gold-ink">{lead.title}</Link>
+                    </h2>
+                    <p className="mt-5 text-lead">{lead.excerpt}</p>
+                    <p className="mt-6 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                      {lead.date} · {readingTime(lead.content)} min read
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
             </div>
-          )}
+          </section>
+        )}
 
-          {pageCount > 1 && (
-            <nav aria-label="Blog pagination" className="mt-12 flex items-center justify-center gap-1.5">
-              <button
-                onClick={() => goToPage(page - 1)}
-                disabled={page === 1}
-                className="w-9 h-9 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:border-primary hover:text-primary disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                aria-label="Previous page"
-              >
-                <ChevronLeft size={16} />
-              </button>
+        {/* Article list */}
+        <section id="library-list" className="section-padding !pt-14 scroll-mt-32 bg-background" aria-live="polite">
+          <div className="container-main">
+            <p className="mb-10 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              {filtered.length === 0 ? "No articles found" : `${filtered.length} ${filtered.length === 1 ? "article" : "articles"}${category !== "All" ? ` · ${category}` : ""}`}
+            </p>
 
-              {Array.from({ length: pageCount }, (_, i) => i + 1)
-                .filter((p) => p === 1 || p === pageCount || Math.abs(p - page) <= 1)
-                .map((p, i, arr) => (
-                  <span key={p} className="flex items-center gap-1.5">
-                    {i > 0 && arr[i - 1] !== p - 1 && (
-                      <span className="w-9 h-9 flex items-center justify-center text-muted-foreground/50 text-sm">…</span>
-                    )}
-                    <button
-                      onClick={() => goToPage(p)}
-                      className={`w-9 h-9 rounded-full text-sm font-semibold transition-colors ${
-                        p === page ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
-                      }`}
-                      aria-current={p === page ? "page" : undefined}
-                    >
-                      {p}
-                    </button>
-                  </span>
+            {filtered.length === 0 ? (
+              <p className="py-16 text-center font-display text-2xl text-foreground/60">No articles match your search.</p>
+            ) : (
+              <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+                {paginated.map((post, i) => (
+                  <Reveal key={post.slug} delay={(i % 3) * 0.05}>
+                    <article className="group flex h-full flex-col">
+                      <Link to={`/library/${post.slug}`} tabIndex={-1} aria-hidden className="block aspect-[3/2] overflow-hidden bg-surface">
+                        <Img src={post.image} alt="" position="50% 30%" className="transition-transform duration-1000 group-hover:scale-[1.04]" />
+                      </Link>
+                      <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{post.category}</p>
+                      <h2 className="mt-2 font-display text-[1.55rem] font-semibold leading-[1.12] text-foreground">
+                        <Link to={`/library/${post.slug}`} className="hover:text-gold-ink">{post.title}</Link>
+                      </h2>
+                      <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                      <p className="mt-auto flex items-center justify-between pt-5 text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                        <span>{readingTime(post.content)} min read</span>
+                        <ArrowUpRight size={15} className="text-gold-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+                      </p>
+                    </article>
+                  </Reveal>
                 ))}
+              </div>
+            )}
 
-              <button
-                onClick={() => goToPage(page + 1)}
-                disabled={page === pageCount}
-                className="w-9 h-9 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:border-primary hover:text-primary disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                aria-label="Next page"
-              >
-                <ChevronRight size={16} />
-              </button>
-            </nav>
-          )}
-
-          <div className="mt-8 text-center">
-            <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm">
-              ← Back to Home
-            </Link>
+            {pageCount > 1 && (
+              <nav aria-label="Library pagination" className="mt-16 flex items-center justify-center gap-1.5">
+                <button type="button" onClick={() => goToPage(page - 1)} disabled={page === 1} className="tap-target border border-foreground/15 disabled:opacity-30" aria-label="Previous page">
+                  <ChevronLeft size={16} />
+                </button>
+                {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => goToPage(p)}
+                    aria-current={p === page ? "page" : undefined}
+                    className={cn("tap-target text-sm tabular-nums", p === page ? "bg-foreground text-background" : "text-foreground/70 hover:bg-surface")}
+                  >
+                    {p}
+                  </button>
+                ))}
+                <button type="button" onClick={() => goToPage(page + 1)} disabled={page === pageCount} className="tap-target border border-foreground/15 disabled:opacity-30" aria-label="Next page">
+                  <ChevronRight size={16} />
+                </button>
+              </nav>
+            )}
           </div>
-        </div>
-      </section>
-
+        </section>
+      </main>
       <Footer />
-      <FloatingContact />
       <BackToTop />
     </div>
   );

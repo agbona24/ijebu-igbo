@@ -1,399 +1,327 @@
-import { useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Crown, MapPin, Quote, ArrowLeft, ChevronLeft, ChevronRight, BookOpen, Star } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Crown } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
+import Lightbox, { useLightbox } from "@/components/Lightbox";
+import { EASE, Img, Reveal } from "@/components/site/primitives";
 import { useSanityKings } from "@/hooks/useSanityKings";
+import { BLOG_POSTS } from "@/data/blogPosts";
+import { TOWN_OBAS } from "@/data/towns";
+import seo from "@/config/seo.json";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+/** Plain photographs to lead with, ahead of the commemorative posters in the record. */
+const LEAD_PORTRAIT: Record<string, { src: string; alt: string }> = {
+  "jaiyeoba-adebajo": { src: "/images/hero/orimolusi-portrait-1200.webp", alt: "Oba Lawrence Jaiyeoba Adebajo in white agbada with coral beads" },
+  adeboye: { src: "/images/oba-adeboye-2.webp", alt: "Archival photograph of Late Oba Joel Adeboye in beaded crown and robes" },
+};
 
+/**
+ * Orimolusi profile — an editorial record of one reign.
+ * (All hooks run before any early return: fixes the former conditional useState.)
+ */
 export default function KingProfile() {
-  const { slug } = useParams();
+  const { slug = "" } = useParams();
   const { data: kings = [] } = useSanityKings();
   const king = kings.find((k) => k.slug === slug);
+  const [active, setActive] = useState(0);
+
+  const photos = useMemo(() => {
+    if (!king) return [];
+    const lead = LEAD_PORTRAIT[king.slug];
+    const record = (king.photos?.length ? king.photos : [king.photo]).map((src, i) => ({ src, alt: `${king.name} — photograph ${i + 1}` }));
+    return lead ? [lead, ...record.filter((p) => p.src !== lead.src)] : record;
+  }, [king]);
+
+  const related = useMemo(() => {
+    if (!king) return [];
+    const surname = king.name.split(" ").slice(-1)[0].toLowerCase();
+    return BLOG_POSTS.filter((p) => `${p.title} ${p.excerpt}`.toLowerCase().includes(surname) || p.category === "Kingship & History").slice(0, 4);
+  }, [king]);
+
+  const lightbox = useLightbox(photos);
 
   if (!king) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="text-center">
-          <p className="text-muted-foreground mb-4">Profile not found.</p>
-          <Link to="/heritage" className="text-primary underline text-sm">← Back to Heritage</Link>
-        </div>
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main id="main" className="container-main flex min-h-[70vh] flex-col items-center justify-center pt-24 text-center">
+          <p className="label-accent justify-center">The Orimolusi</p>
+          <h1 className="heading-section">Profile not found</h1>
+          <Link to="/royal/obas" className="link-gold mt-8 text-foreground">Meet the Obas <ArrowRight size={14} aria-hidden /></Link>
+        </main>
+        <Footer />
       </div>
     );
   }
 
   const isPresent = king.status === "Present";
-  const [activePhoto, setActivePhoto] = useState(0);
-  const photos = king.photos ?? [king.photo];
-  const prevPhoto = () => setActivePhoto((i) => (i - 1 + photos.length) % photos.length);
-  const nextPhoto = () => setActivePhoto((i) => (i + 1) % photos.length);
+  const others = kings.filter((k) => k.slug !== king.slug);
+  const url = `${seo.siteUrl}/heritage/orimolusi/${king.slug}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: king.name,
+      alternateName: king.fullTitle,
+      jobTitle: "Orimolusi of Ijebu-Igbo",
+      description: king.subtitle,
+      image: `${seo.siteUrl}${photos[0]?.src ?? king.photo}`,
+      url,
+      homeLocation: { "@type": "Place", name: king.hometown },
+      ...(king.quote ? { knowsAbout: "Ijebu-Igbo" } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: seo.siteUrl },
+        { "@type": "ListItem", position: 2, name: "The Obas", item: `${seo.siteUrl}/obas` },
+        { "@type": "ListItem", position: 3, name: king.name, item: url },
+      ],
+    },
+  ];
+
+  const facts = [
+    ["Reign", king.reign],
+    ...(king.born ? [["Born", king.born]] : []),
+    ...(king.died ? [["Died", king.died]] : []),
+    ["Hometown", king.hometown],
+  ];
 
   return (
-    <div className="min-h-screen bg-[#f8f6f1]">
+    <div className="min-h-screen bg-background">
       <Seo
-        title={`${king.name}${king.subtitle ? ` — ${king.subtitle}` : ""} | Ijebu Igbo Heritage`}
+        title={`${king.name}${king.subtitle ? ` — ${king.subtitle}` : ""} | Ijebu-Igbo Heritage`}
         description={`${king.name}, ${king.subtitle ?? "an Orimolusi of Ijebu-Igbo"}. Read the history, reign and legacy of this Ijebu-Igbo king.`.slice(0, 155)}
-        image={king.photo}
-        type="article"
-        canonicalPath={`/heritage/orimolusi/${king.slug}`}
+        image={photos[0]?.src ?? king.photo}
+        type="profile"
+        canonicalPath={`/royal/orimolusi/${king.slug}`}
+        jsonLd={jsonLd}
       />
-      <Navbar />
+      <Navbar overlay />
 
-      {/* ── HERO ── */}
-      <section className="relative pt-14 md:pt-20 overflow-hidden bg-primary">
-        <div className="container-main py-12 sm:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-
-            {/* Portrait gallery */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, ease }}
-              className="relative mx-auto max-w-xs lg:max-w-sm w-full"
-            >
-              {/* Gold border frame */}
-              <div className="absolute inset-0 rounded-2xl border-4 border-accent/60 scale-[1.04] z-0" />
-              <div className="absolute inset-0 rounded-2xl border border-accent/20 scale-[1.08] z-0" />
-              <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl aspect-[3/4]">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={activePhoto}
-                    src={photos[activePhoto]}
-                    alt={`${king.name} portrait ${activePhoto + 1}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.4 }}
-                    className="w-full h-full object-cover object-top"
-                  />
-                </AnimatePresence>
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent" />
-
-                {/* Arrow controls */}
-                {photos.length > 1 && (
-                  <>
-                    <button onClick={prevPhoto} className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center text-white transition-colors">
-                      <ChevronLeft size={16} />
-                    </button>
-                    <button onClick={nextPhoto} className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center text-white transition-colors">
-                      <ChevronRight size={16} />
-                    </button>
-                  </>
-                )}
-
-                <div className="absolute bottom-0 inset-x-0 p-4 flex flex-col items-center gap-2">
-                  <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full ${
-                    isPresent ? "bg-accent text-charcoal" : "bg-white/20 text-white"
-                  }`}>
-                    <Crown size={11} />
-                    {king.reign}
-                  </span>
-                  {/* Dot indicators */}
-                  {photos.length > 1 && (
-                    <div className="flex gap-1.5">
-                      {photos.map((_, i) => (
-                        <button
-                          key={i}
-                          onClick={() => setActivePhoto(i)}
-                          className={`w-1.5 h-1.5 rounded-full transition-all ${i === activePhoto ? "bg-accent w-3" : "bg-white/40"}`}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Thumbnail strip */}
-              {photos.length > 1 && (
-                <div className="flex gap-2 justify-center mt-3">
-                  {photos.map((src, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setActivePhoto(i)}
-                      className={`w-14 h-14 rounded-lg overflow-hidden border-2 transition-all ${i === activePhoto ? "border-accent" : "border-white/20 opacity-60"}`}
-                    >
-                      <img src={src} alt="" className="w-full h-full object-cover object-top" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-
-            {/* Info */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.15, ease }}
-              className="text-white"
-            >
-              <Link
-                to="/heritage"
-                className="inline-flex items-center gap-1.5 text-white/50 hover:text-accent text-xs font-semibold mb-6 transition-colors"
-              >
-                <ArrowLeft size={13} /> Back to Heritage
-              </Link>
-
-              <p className="text-accent text-xs sm:text-sm font-bold uppercase tracking-[0.2em] mb-3">
-                The Orimolusi of Ijebu-Igbo
+      <main id="main">
+        {/* ── Masthead ─────────────────────────────────────────────── */}
+        <section className="grain relative overflow-hidden bg-royal text-ivory">
+          <div className="container-main relative z-10 grid gap-14 pb-16 pt-28 sm:pt-32 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-24 lg:pt-36">
+            <div className="lg:col-span-7">
+              <nav aria-label="Breadcrumb" className="mb-10 text-[11px] uppercase tracking-[0.2em] text-white/45">
+                <Link to="/" className="hover:text-gold-light">Home</Link>
+                <span className="mx-2 opacity-50">/</span>
+                <Link to="/royal/obas" className="hover:text-gold-light">The Obas</Link>
+                <span className="mx-2 opacity-50">/</span>
+                <span className="text-white/70" aria-current="page">The Orimolusi</span>
+              </nav>
+              <p className="mb-6 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-gold-light sm:text-xs">
+                <span className="h-px w-10 bg-accent" aria-hidden />
+                {isPresent ? "The Reigning Orimolusi" : "Orimolusi of Ijebu-Igbo"}
               </p>
-
-              <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl leading-tight mb-2">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, ease: EASE }}
+                className="heading-display text-[clamp(2.6rem,1.5rem+4.4vw,5.6rem)] text-ivory"
+              >
                 {king.name}
-              </h1>
-
+              </motion.h1>
               {king.subtitle && (
-                <p className="text-accent/80 text-sm sm:text-base italic mb-4">{king.subtitle}</p>
+                <p className="mt-6 max-w-2xl font-display text-xl italic leading-snug text-gold-light sm:text-2xl">{king.subtitle}</p>
               )}
+              <dl className="mt-10 grid max-w-2xl border-t border-white/10 sm:grid-cols-2">
+                {facts.map(([k, v]) => (
+                  <div key={k} className="border-b border-white/10 py-4 sm:pr-6">
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">{k}</dt>
+                    <dd className="mt-1 text-[15px] text-white/80">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
-              <div className="flex items-center gap-2 text-white/60 text-sm mb-4">
-                <MapPin size={13} />
-                {king.hometown}
-              </div>
-
-              {/* Born / Died */}
-              {(king.born || king.died) && (
-                <div className="flex flex-col gap-1 mb-5 text-sm">
-                  {king.born && <span className="text-white/70"><span className="text-white/40 mr-1">Born:</span>{king.born}</span>}
-                  {king.died && <span className="text-white/70"><span className="text-white/40 mr-1">Died:</span>{king.died}</span>}
+            {/* Portrait */}
+            <div className="lg:col-span-5">
+              <figure className="relative mx-auto max-w-[420px]">
+                <div className="relative">
+                <span aria-hidden className="absolute -right-3 -top-3 bottom-3 left-3 border border-[hsl(var(--gold)/0.5)] sm:-right-5 sm:-top-5" />
+                <button
+                  type="button"
+                  onClick={() => lightbox.open(active)}
+                  className="relative block aspect-[4/5] w-full overflow-hidden bg-white/5"
+                  aria-label="Enlarge portrait"
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={photos[active]?.src}
+                      src={photos[active]?.src}
+                      alt={photos[active]?.alt}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.4 }}
+                      className={`h-full w-full object-cover object-top ${king.slug === "adeboye" && active === 0 ? "grayscale" : ""}`}
+                    />
+                  </AnimatePresence>
+                </button>
                 </div>
-              )}
+                {photos.length > 1 && (
+                  <div className="mt-4 flex gap-2" role="group" aria-label="Choose portrait">
+                    {photos.map((p, i) => (
+                      <button
+                        key={p.src}
+                        type="button"
+                        onClick={() => setActive(i)}
+                        aria-pressed={i === active}
+                        aria-label={`Show photograph ${i + 1}`}
+                        className={`h-16 w-14 overflow-hidden border transition-opacity ${i === active ? "border-accent" : "border-white/15 opacity-55 hover:opacity-90"}`}
+                      >
+                        <img src={p.src} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </figure>
+            </div>
+          </div>
+        </section>
 
-              {/* Titles */}
-              <div className="flex flex-wrap gap-2 mb-8">
-                {king.titles.map((t) => (
-                  <span
-                    key={t}
-                    className="text-xs font-semibold bg-white/10 border border-white/20 text-white/80 px-3 py-1 rounded-full"
-                  >
-                    {t}
-                  </span>
+        {/* ── Quote ─────────────────────────────────────────────────── */}
+        {king.quote && (
+          <section className="border-b border-foreground/10 bg-background py-16 sm:py-24">
+            <Reveal className="container-main mx-auto max-w-4xl text-center">
+              <span className="font-display text-6xl leading-none text-gold" aria-hidden>“</span>
+              <blockquote className="font-display text-[clamp(1.6rem,1.1rem+2vw,2.8rem)] leading-[1.25] text-foreground">
+                {king.quote}
+              </blockquote>
+              <p className="mt-6 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">— {king.quoteAuthor ?? king.name}</p>
+            </Reveal>
+          </section>
+        )}
+
+        {/* ── Biography ─────────────────────────────────────────────── */}
+        <section aria-labelledby="bio" className="section-padding bg-background">
+          <div className="container-main grid gap-14 lg:grid-cols-12">
+            <aside className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <p className="label-accent">Titles &amp; honours</p>
+                <ul className="border-t border-foreground/15">
+                  {king.titles.map((t) => (
+                    <li key={t} className="flex items-start gap-3 border-b border-foreground/15 py-3.5 text-[15px] text-foreground/85">
+                      <Crown size={13} className="mt-1.5 shrink-0 text-gold" aria-hidden /> {t}
+                    </li>
+                  ))}
+                </ul>
+                {king.author && <p className="mt-6 text-xs italic text-muted-foreground">Biography {king.author.replace(/^By /i, "by ")}</p>}
+              </div>
+            </aside>
+            <div className="lg:col-span-8">
+              <Reveal>
+                <p className="label-accent">Biography</p>
+                <h2 id="bio" className="heading-section mb-10">The life and reign</h2>
+              </Reveal>
+              <div className="max-w-[68ch] space-y-6 text-[17px] leading-[1.8] text-foreground/85">
+                {king.biography.map((p, i) => (
+                  <p key={i} className={i === 0 ? "drop-cap" : undefined}>{p}</p>
                 ))}
               </div>
-
-              {/* Quote */}
-              {king.quote && (
-                <div className="border-l-4 border-accent pl-4">
-                  <Quote size={20} className="text-accent mb-2 opacity-60" />
-                  <p className="text-white/80 italic text-sm sm:text-base leading-relaxed">
-                    "{king.quote}"
-                  </p>
-                  {king.quoteAuthor && (
-                    <p className="text-white/40 text-xs mt-2">— {king.quoteAuthor}</p>
-                  )}
-                </div>
-              )}
-
-              {king.author && (
-                <p className="text-white/30 text-xs mt-6 italic">{king.author}</p>
-              )}
-            </motion.div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── BIOGRAPHY ── */}
-      <div className="container-main py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-3 gap-10">
-
-        {/* Main biography */}
-        <div className="lg:col-span-2 space-y-8">
-          {/* ── BIOGRAPHY ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease }}
-            className="bg-white rounded-3xl border border-border shadow-sm overflow-hidden"
-          >
-            {/* Card header */}
-            <div className="flex items-center gap-4 px-6 sm:px-8 py-5 border-b border-border bg-gradient-to-r from-primary/5 to-accent/5">
-              <div className="w-11 h-11 rounded-2xl bg-primary flex items-center justify-center shrink-0 shadow-sm">
-                <BookOpen size={18} className="text-accent" />
-              </div>
-              <div>
-                <h2 className="font-display font-bold text-foreground text-xl sm:text-2xl leading-tight">Biography</h2>
-                <p className="text-muted-foreground text-xs mt-0.5">Life &amp; Legacy</p>
-              </div>
+        {/* ── Contributions / milestones ────────────────────────────── */}
+        {king.achievements?.length > 0 && (
+          <section aria-labelledby="contrib" className="grain relative bg-royal text-ivory">
+            <div className="container-main relative z-10 section-padding">
+              <Reveal className="on-dark mb-12">
+                <p className="label-accent">Historical record</p>
+                <h2 id="contrib" className="heading-section text-ivory">{isPresent ? "Milestones" : "Contributions & legacy"}</h2>
+              </Reveal>
+              <ol className="grid border-t border-white/10 md:grid-cols-2">
+                {king.achievements.map((a, i) => (
+                  <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-white/10 py-5 md:odd:pr-8 md:even:border-l md:even:pl-8">
+                    <span className="font-display text-2xl italic text-gold-light tabular-nums">{a.year}</span>
+                    <span className="text-[15px] leading-relaxed text-white/75">{a.event}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
+          </section>
+        )}
 
-            {/* Body */}
-            <div className="px-6 sm:px-8 py-7 space-y-5">
-              {/* Lead paragraph — larger, with left accent */}
-              {king.biography[0] && (
-                <p className="text-foreground text-base sm:text-lg leading-relaxed font-medium border-l-4 border-accent pl-5 italic">
-                  {king.biography[0]}
-                </p>
-              )}
-              {/* Remaining paragraphs */}
-              {king.biography.slice(1).map((para, i) => (
-                <p key={i} className="text-foreground/75 text-sm sm:text-base leading-relaxed">
-                  {para}
-                </p>
+        {/* ── Photographs ───────────────────────────────────────────── */}
+        <section aria-labelledby="photos" className="section-padding bg-background">
+          <div className="container-main">
+            <Reveal>
+              <p className="label-accent">Photographs</p>
+              <h2 id="photos" className="heading-section mb-10">From the archive</h2>
+            </Reveal>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {photos.map((p, i) => (
+                <li key={p.src}>
+                  <button type="button" onClick={() => lightbox.open(i)} className="group block aspect-[4/5] w-full overflow-hidden bg-surface" aria-label={`Enlarge: ${p.alt}`}>
+                    <Img src={p.src} alt={p.alt} position="50% 15%" className="transition-transform duration-700 group-hover:scale-105" />
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
+          </div>
+        </section>
 
-            {/* Footer quote strip */}
-            {king.quote && (
-              <div className="mx-6 sm:mx-8 mb-7 rounded-2xl bg-primary/5 border border-primary/10 px-6 py-5">
-                <Quote size={22} className="text-accent mb-2 opacity-50" />
-                <p className="text-foreground/80 italic text-sm sm:text-base leading-relaxed">
-                  "{king.quote}"
-                </p>
-                {king.quoteAuthor && (
-                  <p className="text-muted-foreground text-xs mt-2">— {king.quoteAuthor}</p>
-                )}
-              </div>
-            )}
-          </motion.div>
+        {/* ── Lineage & related ─────────────────────────────────────── */}
+        <section aria-labelledby="lineage" className="section-padding bg-surface">
+          <div className="container-main grid gap-14 lg:grid-cols-2">
+            <Reveal>
+              <p className="label-accent">The lineage</p>
+              <h2 id="lineage" className="heading-section mb-8">Other Orimolusi on record</h2>
+              <ul className="border-t border-foreground/15">
+                {others.map((k) => (
+                  <li key={k.slug} className="border-b border-foreground/15">
+                    <Link to={`/royal/orimolusi/${k.slug}`} className="group flex items-center justify-between gap-4 py-5">
+                      <span>
+                        <span className="block font-display text-2xl text-foreground group-hover:text-gold-ink">{k.name}</span>
+                        <span className="text-sm text-muted-foreground">{k.reign}</span>
+                      </span>
+                      <ArrowUpRight size={16} className="text-gold-ink" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+                <li className="border-b border-foreground/15 py-5 text-sm text-muted-foreground">1994 – 2022 · The throne stood vacant.</li>
+              </ul>
+              <p className="mt-8 text-sm text-muted-foreground">The Town Obas under the Orimolusi:</p>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                {TOWN_OBAS.map((o) => (
+                  <li key={o.slug}>
+                    <Link to={`/royal/obas/${o.slug}`} className="font-display text-lg text-foreground hover:text-gold-ink">The {o.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
 
-          {/* ── KEY MILESTONES ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1, ease }}
-            className="bg-white rounded-3xl border border-border shadow-sm overflow-hidden"
-          >
-            {/* Card header */}
-            <div className="flex items-center gap-4 px-6 sm:px-8 py-5 border-b border-border bg-gradient-to-r from-accent/5 to-primary/5">
-              <div className="w-11 h-11 rounded-2xl bg-accent flex items-center justify-center shrink-0 shadow-sm">
-                <Star size={18} className="text-primary" />
-              </div>
-              <div>
-                <h2 className="font-display font-bold text-foreground text-xl sm:text-2xl leading-tight">Key Milestones</h2>
-                <p className="text-muted-foreground text-xs mt-0.5">Defining moments of the reign</p>
-              </div>
-            </div>
-
-            {/* Timeline */}
-            <div className="px-6 sm:px-8 py-7">
-              <div className="relative">
-                {/* Vertical gradient line */}
-                <div className="absolute left-[18px] top-2 bottom-2 w-0.5 bg-gradient-to-b from-accent via-accent/30 to-transparent" />
-
-                <div className="space-y-0">
-                  {king.achievements.map((item, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, x: -16 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.45, delay: i * 0.06, ease }}
-                      className="relative flex gap-5 pb-7 last:pb-0"
-                    >
-                      {/* Node */}
-                      <div className="relative z-10 shrink-0 w-9 h-9 rounded-full bg-primary border-2 border-accent flex items-center justify-center shadow-sm">
-                        <span className="font-display font-black text-accent text-xs">{i + 1}</span>
-                      </div>
-
-                      {/* Content card */}
-                      <div className="flex-1 bg-[#f8f6f1] rounded-2xl px-5 py-4 border border-border hover:border-accent/30 hover:shadow-sm transition-all duration-200">
-                        {item.year !== "—" && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-accent bg-accent/15 px-2.5 py-0.5 rounded-full mb-2">
-                            <Crown size={9} />
-                            {item.year}
-                          </span>
-                        )}
-                        <p className="text-sm sm:text-base text-foreground/80 leading-relaxed">{item.event}</p>
-                      </div>
-                    </motion.div>
+            {related.length > 0 && (
+              <Reveal delay={0.1}>
+                <p className="label-accent">Related records</p>
+                <h2 className="heading-section mb-8">In the Heritage Library</h2>
+                <ul className="border-t border-foreground/15">
+                  {related.map((p) => (
+                    <li key={p.slug} className="border-b border-foreground/15">
+                      <Link to={`/library/${p.slug}`} className="group block py-5">
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{p.category}</span>
+                        <span className="mt-1 block font-display text-xl font-semibold leading-snug text-foreground group-hover:text-gold-ink">{p.title}</span>
+                      </Link>
+                    </li>
                   ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+                </ul>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      </main>
 
-        {/* Sidebar */}
-        <div className="space-y-6">
-          {/* Reign info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1, ease }}
-            className="bg-primary rounded-2xl p-6 text-white shadow-sm"
-          >
-            <h3 className="font-display font-bold text-accent text-sm uppercase tracking-widest mb-4">
-              Royal Details
-            </h3>
-            <div className="space-y-3 text-sm">
-              <div>
-                <p className="text-white/50 text-xs font-semibold uppercase tracking-wider mb-0.5">Title</p>
-                <p className="text-white font-semibold">Orimolusi of Ijebu-Igbo</p>
-              </div>
-              <div>
-                <p className="text-white/50 text-xs font-semibold uppercase tracking-wider mb-0.5">Reign</p>
-                <p className={`font-bold ${isPresent ? "text-accent" : "text-white/70"}`}>{king.reign}</p>
-              </div>
-              {king.born && (
-                <div>
-                  <p className="text-white/50 text-xs font-semibold uppercase tracking-wider mb-0.5">Born</p>
-                  <p className="text-white/80">{king.born}</p>
-                </div>
-              )}
-              {king.died && (
-                <div>
-                  <p className="text-white/50 text-xs font-semibold uppercase tracking-wider mb-0.5">Died</p>
-                  <p className="text-white/80">{king.died}</p>
-                </div>
-              )}
-              <div>
-                <p className="text-white/50 text-xs font-semibold uppercase tracking-wider mb-0.5">Hometown</p>
-                <p className="text-white/80">{king.hometown}</p>
-              </div>
-              <div>
-                <p className="text-white/50 text-xs font-semibold uppercase tracking-wider mb-0.5">Grade</p>
-                <p className="text-white/80">Grade One Oba (Paramount Ruler)</p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Other king */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2, ease }}
-            className="bg-white rounded-2xl border border-border overflow-hidden shadow-sm"
-          >
-            <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest px-5 pt-5 pb-3">
-              Also See
-            </p>
-            {kings
-              .filter((k) => k.slug !== king.slug)
-              .map((other) => (
-                <Link
-                  key={other.slug}
-                  to={`/heritage/orimolusi/${other.slug}`}
-                  className="flex items-center gap-3 px-5 pb-5 group"
-                >
-                  <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-border">
-                    <img src={other.photo} alt={other.name} className="w-full h-full object-cover object-top" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-accent font-bold">{other.reign}</p>
-                    <p className="text-sm font-display font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
-                      {other.name}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-          </motion.div>
-
-          {/* Back to heritage */}
-          <Link
-            to="/heritage"
-            className="flex items-center justify-center gap-2 w-full border border-border bg-white rounded-xl py-3 text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-colors shadow-sm"
-          >
-            <ArrowLeft size={14} /> Back to Heritage
-          </Link>
-        </div>
-      </div>
-
+      <Lightbox images={photos} index={lightbox.index} direction={lightbox.direction} onClose={lightbox.close} onPrev={lightbox.prev} onNext={lightbox.next} />
       <Footer />
+      <BackToTop />
     </div>
   );
 }

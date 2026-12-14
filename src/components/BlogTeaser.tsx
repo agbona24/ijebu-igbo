@@ -23,7 +23,7 @@ export default function BlogTeaser() {
             <h2 className="label-accent">From the Archive</h2>
             <h3 className="heading-section">History, Kingship & Culture</h3>
           </div>
-          <Link to="/blog" className="text-sm font-semibold text-primary hover:text-accent transition-colors inline-flex items-center gap-1.5 shrink-0">
+          <Link to="/library" className="text-sm font-semibold text-primary hover:text-accent transition-colors inline-flex items-center gap-1.5 shrink-0">
             All {BLOG_POSTS.length} articles <ArrowRight size={14} />
           </Link>
         </motion.div>
@@ -37,7 +37,7 @@ export default function BlogTeaser() {
             transition={{ duration: 0.7, ease }}
             className="lg:col-span-3"
           >
-            <Link to={`/blog/${featured.slug}`} className="group block">
+            <Link to={`/library/${featured.slug}`} className="group block">
               <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-muted">
                 <img
                   src={featured.image}
@@ -68,7 +68,7 @@ export default function BlogTeaser() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease }}
               >
-                <Link to={`/blog/${post.slug}`} className="group flex items-start gap-3 py-4 first:pt-0">
+                <Link to={`/library/${post.slug}`} className="group flex items-start gap-3 py-4 first:pt-0">
                   <BookOpen size={15} className="text-accent shrink-0 mt-1" />
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">

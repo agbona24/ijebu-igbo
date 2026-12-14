@@ -48,6 +48,14 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         surface: "hsl(var(--surface))",
+        gold: {
+          DEFAULT: "hsl(var(--gold) / <alpha-value>)",
+          ink: "hsl(var(--gold-ink) / <alpha-value>)",
+          light: "hsl(var(--gold-light) / <alpha-value>)",
+        },
+        ivory: "hsl(var(--ivory) / <alpha-value>)",
+        royal: "hsl(var(--royal) / <alpha-value>)",
+        brown: "hsl(var(--brown) / <alpha-value>)",
         charcoal: "hsl(var(--charcoal))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -61,13 +69,16 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Fraunces"', 'serif'],
-        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Cormorant Garamond"', '"Cormorant"', 'Georgia', 'serif'],
+        sans: ['"Inter"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 1px)",
+        sm: "2px",
+        xl: "0.375rem",
+        "2xl": "0.5rem",
+        "3xl": "0.75rem",
       },
       keyframes: {
         "accordion-down": {
@@ -82,6 +93,9 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+      },
+      transitionTimingFunction: {
+        weighted: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
     },
   },

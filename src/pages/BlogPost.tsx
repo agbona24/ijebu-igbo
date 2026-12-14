@@ -1,38 +1,64 @@
-import { useEffect } from "react";
-import { motion } from "framer-motion";
-import { Calendar, ArrowLeft, Share2, Tag } from "lucide-react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowUpRight, Check, Link2, Share2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
-import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
+import { Img, Reveal } from "@/components/site/primitives";
 import { BLOG_POSTS } from "@/data/blogPosts";
+import NotFound from "@/pages/NotFound";
+import seo from "@/config/seo.json";
+
+const readingTime = (content: string[]) => Math.max(1, Math.round(content.join(" ").split(/\s+/).length / 220));
 
 export default function BlogPost() {
   const { slug } = useParams();
   const post = slug ? BLOG_POSTS.find((p) => p.slug === slug) ?? null : null;
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
+  if (!post) return <NotFound />;
 
-  if (!post) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Navbar />
-        <div className="container-main py-20 text-center pt-32">
-          <h1 className="text-3xl font-bold mb-4">Article Not Found</h1>
-          <Link to="/blog" className="text-accent hover:underline">
-            Back to Blog
-          </Link>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
+  const sameShelf = BLOG_POSTS.filter((p) => p.category === post.category && p.slug !== post.slug);
+  const related = (sameShelf.length >= 3 ? sameShelf : [...sameShelf, ...BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category !== post.category)]).slice(0, 3);
+  const index = BLOG_POSTS.findIndex((p) => p.slug === post.slug);
+  const nextPost = BLOG_POSTS[(index + 1) % BLOG_POSTS.length];
+  const url = `${seo.siteUrl}/blog/${post.slug}`;
 
-  const related = BLOG_POSTS.filter((p) => p.category === post.category && p.slug !== post.slug).slice(0, 3);
+  const share = async () => {
+    if (navigator.share) {
+      navigator.share({ title: post.title, url: window.location.href }).catch(() => undefined);
+    } else {
+      await navigator.clipboard?.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: post.title,
+      description: post.excerpt,
+      image: post.image.startsWith("http") ? post.image : `${seo.siteUrl}${post.image}`,
+      articleSection: post.category,
+      keywords: post.keyword,
+      inLanguage: "en",
+      url,
+      mainEntityOfPage: url,
+      publisher: { "@type": "Organization", name: seo.siteName, logo: { "@type": "ImageObject", url: `${seo.siteUrl}/logo.png` } },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: seo.siteUrl },
+        { "@type": "ListItem", position: 2, name: "Heritage Library", item: `${seo.siteUrl}/blog` },
+        { "@type": "ListItem", position: 3, name: post.title, item: url },
+      ],
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -41,105 +67,124 @@ export default function BlogPost() {
         description={post.excerpt}
         image={post.image}
         type="article"
-        canonicalPath={`/blog/${post.slug}`}
+        canonicalPath={`/library/${post.slug}`}
+        jsonLd={jsonLd}
       />
       <Navbar />
 
-      <article className="pt-20 lg:pt-24">
-        <div className="container-main py-4 sm:py-6">
-          <Link to="/blog" className="inline-flex items-center gap-2 text-primary hover:text-accent transition-colors font-medium">
-            <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span>Back to Blog</span>
-          </Link>
-        </div>
+      <main id="main">
+        <article>
+          {/* Masthead */}
+          <header className="bg-background pt-28 sm:pt-32">
+            <div className="container-main">
+              <nav aria-label="Breadcrumb" className="mb-10 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                <Link to="/library" className="inline-flex items-center gap-2 hover:text-foreground">
+                  <ArrowLeft size={13} aria-hidden /> Heritage Library
+                </Link>
+                <span className="mx-2 opacity-50">/</span>
+                <Link to={`/library?category=${encodeURIComponent(post.category)}`} className="hover:text-foreground">{post.category}</Link>
+              </nav>
 
-        <div className="relative h-[280px] sm:h-[380px] lg:h-[460px] mb-8 sm:mb-12">
-          <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        </div>
-
-        <div className="container-main max-w-4xl pb-12 sm:pb-16 lg:pb-20">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-            <span className="inline-block px-3 py-1 sm:px-4 sm:py-1.5 bg-accent text-white text-xs sm:text-sm font-semibold rounded-full">
-              {post.category}
-            </span>
-            <div className="flex items-center gap-2 text-muted-foreground text-sm sm:text-base">
-              <Calendar className="w-4 h-4" />
-              <time>{post.date}</time>
-            </div>
-            <button
-              onClick={() => {
-                if (navigator.share) {
-                  navigator.share({ title: post.title, url: window.location.href });
-                }
-              }}
-              className="ml-auto inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 border border-border rounded-lg hover:bg-muted transition-colors text-sm sm:text-base"
-            >
-              <Share2 className="w-4 h-4" />
-              <span className="hidden sm:inline">Share</span>
-            </button>
-          </div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4 sm:mb-6"
-          >
-            {post.title}
-          </motion.h1>
-
-          <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-8 sm:mb-10">
-            <Tag className="w-3.5 h-3.5" />
-            <span>Keyword focus: {post.keyword}</span>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="prose prose-sm sm:prose-base lg:prose-lg max-w-none"
-          >
-            {post.content.map((para, index) => (
-              <p key={index} className="text-foreground/80 leading-relaxed mb-4 sm:mb-6 text-base sm:text-lg">
-                {para}
-              </p>
-            ))}
-          </motion.div>
-
-          {related.length > 0 && (
-            <div className="mt-12 sm:mt-16 pt-8 sm:pt-12 border-t border-border">
-              <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-6">More on {post.category}</h2>
-              <div className="grid sm:grid-cols-3 gap-4">
-                {related.map((r) => (
-                  <Link
-                    key={r.slug}
-                    to={`/blog/${r.slug}`}
-                    className="block rounded-xl border border-border overflow-hidden bg-card hover:shadow-md transition-shadow"
-                  >
-                    <div className="h-28 overflow-hidden">
-                      <img src={r.image} alt={r.title} className="w-full h-full object-cover" />
-                    </div>
-                    <div className="p-3">
-                      <p className="text-sm font-semibold text-foreground leading-snug line-clamp-2">{r.title}</p>
-                    </div>
-                  </Link>
-                ))}
+              <div className="mx-auto max-w-4xl text-center">
+                <p className="label-accent justify-center">{post.category}</p>
+                <h1 className="heading-display text-[clamp(2.4rem,1.5rem+3.6vw,4.6rem)] text-foreground">{post.title}</h1>
+                <p className="mx-auto mt-7 max-w-2xl font-display text-xl italic leading-snug text-foreground/70 sm:text-2xl">{post.excerpt}</p>
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                  <span>Ijebu-Igbo Heritage</span>
+                  <span aria-hidden>·</span>
+                  <span>{post.date}</span>
+                  <span aria-hidden>·</span>
+                  <span>{readingTime(post.content)} min read</span>
+                  <button type="button" onClick={share} className="inline-flex min-h-[36px] items-center gap-1.5 hover:text-foreground">
+                    {copied ? <Check size={13} aria-hidden /> : <Share2 size={13} aria-hidden />}
+                    {copied ? "Link copied" : "Share"}
+                  </button>
+                </div>
               </div>
             </div>
-          )}
+          </header>
 
-          <div className="mt-12 sm:mt-16 pt-8 sm:pt-12 border-t border-border">
-            <Link to="/blog" className="inline-flex items-center gap-2 text-primary hover:text-accent transition-colors font-semibold">
-              <ArrowLeft className="w-5 h-5" />
-              <span>Back to Blog</span>
-            </Link>
+          <figure className="container-main mt-12 sm:mt-16">
+            <div className="mx-auto aspect-[16/9] max-w-6xl overflow-hidden bg-surface">
+              <Img src={post.image} alt={post.title} position="50% 25%" eager />
+            </div>
+          </figure>
+
+          {/* Body */}
+          <div className="container-main py-14 sm:py-20">
+            <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
+              <aside className="hidden lg:col-span-3 lg:block">
+                <div className="sticky top-28 border-t border-foreground/15 pt-5 text-sm">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Subject</p>
+                  <p className="mt-1.5 font-display text-lg text-foreground">{post.keyword}</p>
+                  <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Shelf</p>
+                  <Link to={`/library?category=${encodeURIComponent(post.category)}`} className="mt-1.5 block font-display text-lg text-foreground hover:text-gold-ink">
+                    {post.category}
+                  </Link>
+                </div>
+              </aside>
+
+              <div className="lg:col-span-8">
+                <div className="max-w-[68ch] space-y-7 text-[18px] leading-[1.8] text-foreground/85">
+                  {post.content.map((para, i) => (
+                    <p key={i} className={i === 0 ? "drop-cap" : undefined}>{para}</p>
+                  ))}
+                </div>
+
+                {/* Sources & corrections */}
+                <aside className="mt-14 max-w-[68ch] border-l-2 border-accent bg-card px-6 py-6">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-ink">Sources &amp; corrections</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-foreground/75">
+                    This account draws on the archive's documented records and the oral traditions of Ijebu-Igbo's towns
+                    and royal houses. Know a source, a variant telling or a correction?
+                  </p>
+                  <Link
+                    to={`/contact?topic=contribution&type=corrections&record=${encodeURIComponent(post.title)}`}
+                    className="link-gold mt-4 text-foreground"
+                  >
+                    Suggest a correction <ArrowUpRight size={13} aria-hidden />
+                  </Link>
+                </aside>
+
+                <div className="mt-10 flex items-center gap-3 text-sm text-muted-foreground lg:hidden">
+                  <Link2 size={14} aria-hidden /> Filed under{" "}
+                  <Link to={`/library?category=${encodeURIComponent(post.category)}`} className="text-foreground underline underline-offset-4">{post.category}</Link>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+
+        {/* Related */}
+        <section aria-labelledby="related" className="section-padding bg-surface">
+          <div className="container-main">
+            <Reveal className="mb-10 flex items-end justify-between gap-6">
+              <div>
+                <p className="label-accent">Continue reading</p>
+                <h2 id="related" className="heading-section">Related articles</h2>
+              </div>
+              <Link to={`/library/${nextPost.slug}`} className="link-gold hidden text-foreground sm:inline-flex">
+                Next article <ArrowUpRight size={13} aria-hidden />
+              </Link>
+            </Reveal>
+            <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((r) => (
+                <article key={r.slug} className="group">
+                  <Link to={`/library/${r.slug}`} tabIndex={-1} aria-hidden className="block aspect-[3/2] overflow-hidden bg-background">
+                    <Img src={r.image} alt="" position="50% 30%" className="transition-transform duration-1000 group-hover:scale-[1.04]" />
+                  </Link>
+                  <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{r.category}</p>
+                  <h3 className="mt-2 font-display text-[1.45rem] font-semibold leading-snug text-foreground">
+                    <Link to={`/library/${r.slug}`} className="hover:text-gold-ink">{r.title}</Link>
+                  </h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
 
       <Footer />
-      <FloatingContact />
       <BackToTop />
     </div>
   );
