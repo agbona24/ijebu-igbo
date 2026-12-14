@@ -96,7 +96,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(5,minmax(0,1fr))] lg:gap-x-8">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Link to="/" className="flex items-center gap-3" aria-label="Ijebu-Igbo Heritage — home">
-              <img src="/logo-tp.webp" alt="" width={48} height={48} className="h-12 w-12" loading="lazy" />
+              <img src="/logo-tp-96.webp" srcSet="/logo-tp-96.webp 1x, /logo-tp-192.webp 2x" alt="" width={48} height={48} className="h-12 w-12" loading="lazy" />
               <span className="flex flex-col leading-none">
                 <span className="font-display text-2xl font-semibold">Ijebu-Igbo</span>
                 <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.34em] text-gold-light">Heritage</span>

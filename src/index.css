@@ -319,3 +319,34 @@
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* ── Cinematic story atmosphere ─────────────────────────── */
+.story-rays {
+  background: conic-gradient(from 200deg at 70% 20%, transparent 0deg, rgba(243, 216, 154, 0.08) 12deg, transparent 24deg,
+      rgba(243, 216, 154, 0.05) 40deg, transparent 52deg, rgba(243, 216, 154, 0.07) 70deg, transparent 84deg);
+  filter: blur(18px);
+  animation: story-rays 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes story-rays {
+  from { transform: rotate(-3deg) translateX(0); }
+  to { transform: rotate(4deg) translateX(-2%); }
+}
+.story-mote {
+  opacity: 0;
+  box-shadow: 0 0 8px rgba(243, 216, 154, 0.6);
+  animation-name: story-mote;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+@keyframes story-mote {
+  0% { transform: translate3d(0, 20px, 0); opacity: 0; }
+  20% { opacity: 0.55; }
+  80% { opacity: 0.35; }
+  100% { transform: translate3d(30px, -140px, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-rays, .story-mote { animation: none; }
+  .story-mote { opacity: 0.3; }
+}

@@ -60,6 +60,8 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  // Menu photographs load on the first hover or focus of the menu, not with the page.
+  const [warm, setWarm] = useState(false);
   const { lang, setLang } = useLang();
   const { theme, toggle: toggleTheme } = useTheme();
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -123,7 +125,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
         >
           {/* Brand */}
           <Link to="/" className="group flex items-center gap-3 shrink-0" aria-label="Ijebu-Igbo Heritage — home">
-            <img src="/logo-tp.webp" alt="" width={44} height={44} className="h-10 w-10 md:h-11 md:w-11" />
+            <img src="/logo-tp-96.webp" srcSet="/logo-tp-96.webp 1x, /logo-tp-192.webp 2x" alt="" width={44} height={44} className="h-10 w-10 md:h-11 md:w-11" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-[1.2rem] font-semibold text-[hsl(var(--ivory))] tracking-wide">Ijebu-Igbo</span>
               <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.34em] text-gold-light">Heritage</span>
@@ -131,7 +133,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
           </Link>
 
           {/* Desktop links */}
-          <nav aria-label="Primary" className="hidden xl:block">
+          <nav aria-label="Primary" className="hidden xl:block" onPointerEnter={() => setWarm(true)} onFocus={() => setWarm(true)}>
             <ul className="flex items-center gap-5 2xl:gap-7">
               {NAV_LINKS.map((l, idx) => {
                 const active = l.match(pathname);
@@ -163,7 +165,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                         aria-hidden
                       />
                     </Link>
-                    {l.key === "explore" ? <ExplorePanel item={l} /> : <MegaPanel item={l} align={idx < 2 ? "left" : idx >= NAV_LINKS.length - 3 ? "right" : "center"} />}
+                    {l.key === "explore" ? <ExplorePanel item={l} warm={warm} /> : <MegaPanel item={l} warm={warm} align={idx < 2 ? "left" : idx >= NAV_LINKS.length - 3 ? "right" : "center"} />}
                   </li>
                 );
               })}
@@ -402,11 +404,11 @@ function PanelLinks({ links, cols = 1 }: { links: SubLink[]; cols?: 1 | 2 }) {
   );
 }
 
-function Feature({ feature }: { feature: NonNullable<NavItem["feature"]> }) {
+function Feature({ feature, warm }: { feature: NonNullable<NavItem["feature"]>; warm: boolean }) {
   return (
     <div className="relative w-[210px] shrink-0 overflow-hidden">
       <img
-        src={feature.image}
+        src={warm ? feature.image : undefined}
         alt=""
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover"
@@ -422,12 +424,12 @@ function Feature({ feature }: { feature: NonNullable<NavItem["feature"]> }) {
 }
 
 /** Desktop dropdown: opens on hover and on keyboard focus within the item. */
-function MegaPanel({ item, align }: { item: NavItem; align: keyof typeof ALIGN }) {
+function MegaPanel({ item, align, warm }: { item: NavItem; align: keyof typeof ALIGN; warm: boolean }) {
   const two = item.children.length > 5;
   return (
     <div className={cn(PANEL_BASE, ALIGN[align])}>
       <div className={cn("flex border border-[hsl(var(--gold)/0.25)] bg-royal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]", two ? "w-[640px]" : "w-[520px]")}>
-        {item.feature && <Feature feature={item.feature} />}
+        {item.feature && <Feature feature={item.feature} warm={warm} />}
         <div className="flex-1">
           <PanelLinks links={item.children} cols={two ? 2 : 1} />
         </div>
@@ -437,7 +439,7 @@ function MegaPanel({ item, align }: { item: NavItem; align: keyof typeof ALIGN }
 }
 
 /** Desktop Explore dropdown: the section's pages, and every town with its photograph, numeral and Oba. */
-function ExplorePanel({ item }: { item: NavItem }) {
+function ExplorePanel({ item, warm }: { item: NavItem; warm: boolean }) {
   return (
     <div className={cn(PANEL_BASE, ALIGN.left)}>
       <div className="flex w-[860px] border border-[hsl(var(--gold)/0.25)] bg-royal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]">
@@ -455,7 +457,7 @@ function ExplorePanel({ item }: { item: NavItem }) {
                 <Link to={t.slug} className="group/town flex items-center gap-3 p-2.5 transition-colors hover:bg-white/5">
                   <span className="relative h-12 w-16 shrink-0 overflow-hidden bg-charcoal">
                     <img
-                      src={t.image}
+                      src={warm ? t.image : undefined}
                       alt=""
                       loading="lazy"
                       className="h-full w-full object-cover opacity-80 transition duration-500 group-hover/town:scale-110 group-hover/town:opacity-100"
