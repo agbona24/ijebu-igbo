@@ -235,7 +235,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
 
           {/* Desktop links */}
           <nav aria-label="Primary" className="hidden xl:block">
-            <ul className="flex items-center gap-5 2xl:gap-7">
+            <ul className="flex items-center gap-3 2xl:gap-7">
               {DESKTOP_LINKS.map((l, idx) => {
                 const active = l.match(pathname);
                 return (
@@ -250,7 +250,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                       to={l.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "relative flex items-center gap-1 py-5 text-[13px] font-medium tracking-wide transition-colors",
+                        "relative flex items-center gap-1 whitespace-nowrap py-5 text-[12.5px] font-medium tracking-wide transition-colors 2xl:text-[13px]",
                         active ? "text-[hsl(var(--ivory))]" : "text-white/70 hover:text-white",
                       )}
                     >
@@ -305,10 +305,11 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
             <Link
               to="/contribute"
               className={cn(
-                "hidden md:inline-flex items-center gap-2 ml-2 h-10 px-4 border text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors",
+                "hidden md:inline-flex items-center gap-2 ml-1 h-10 px-3.5 border text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors",
                 pathname === "/contribute"
                   ? "border-accent bg-accent text-royal"
                   : "border-[hsl(var(--gold)/0.6)] text-gold-light hover:bg-accent hover:text-royal",
+                !solid && pathname !== "/contribute" && "bg-royal/70 backdrop-blur-sm",
               )}
             >
               <span className="2xl:hidden">Contribute</span>

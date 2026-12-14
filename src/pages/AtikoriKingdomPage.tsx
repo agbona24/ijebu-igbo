@@ -6,6 +6,7 @@ import PageHero from "@/components/site/PageHero";
 import TownHeroLinks from "@/components/site/TownHeroLinks";
 import { TOWNS } from "@/data/towns";
 import Footer from "@/components/Footer";
+import TownLandmarks from "@/components/site/TownLandmarks";
 import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
 import AnimatedHeroBg from "@/components/AnimatedHeroBg";
@@ -375,6 +376,7 @@ export default function AtikoriKingdomPage() {
 
       <Lightbox images={galleryImages} index={index} direction={direction} onClose={close} onPrev={prev} onNext={next} />
 
+      <TownLandmarks town={town} />
       <Footer />
       <FloatingContact />
       <BackToTop />

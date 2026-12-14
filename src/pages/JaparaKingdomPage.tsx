@@ -7,6 +7,7 @@ import PageHero from "@/components/site/PageHero";
 import TownHeroLinks from "@/components/site/TownHeroLinks";
 import { TOWNS } from "@/data/towns";
 import Footer from "@/components/Footer";
+import TownLandmarks from "@/components/site/TownLandmarks";
 import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
 import Lightbox, { useLightbox, ZoomableImage } from "@/components/Lightbox";
@@ -616,6 +617,7 @@ export default function JaparaKingdomPage() {
 
       <Lightbox images={galleryImages} index={index} direction={direction} onClose={close} onPrev={prev} onNext={next} />
 
+      <TownLandmarks town={town} />
       <Footer />
       <FloatingContact />
       <BackToTop />
