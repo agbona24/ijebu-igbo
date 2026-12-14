@@ -1,18 +1,10 @@
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
-import Hero from "@/components/Hero";
-import ExplorePortal from "@/components/home/ExplorePortal";
-import CultureFestivals from "@/components/home/CultureFestivals";
-import PeopleSection from "@/components/home/PeopleSection";
-import KingdomIntro from "@/components/home/KingdomIntro";
-import SevenTowns from "@/components/home/SevenTowns";
-import OrimolusiFeature from "@/components/home/OrimolusiFeature";
-import SevenObas from "@/components/home/SevenObas";
-import HistoryJourney from "@/components/home/HistoryJourney";
-import ArchiveTeaser from "@/components/home/ArchiveTeaser";
-import LibraryTeaser from "@/components/home/LibraryTeaser";
-import ContributeSection from "@/components/home/ContributeSection";
-import FAQ, { faqs } from "@/components/FAQ";
+import CinematicHero from "@/components/cinematic/CinematicHero";
+import { lazy, Suspense } from "react";
+import { faqs } from "@/components/FAQ";
+
+const HomeSections = lazy(() => import("@/components/cinematic/HomeSections"));
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import seo from "@/config/seo.json";
@@ -27,7 +19,7 @@ const SITE_JSONLD = {
     "A living archive of Ijebu-Igbo, a Yoruba kingdom of seven towns in Ijebu-North, Ogun State, Nigeria — its Orimolusi, its Town Obas, its history and its heritage.",
   potentialAction: {
     "@type": "SearchAction",
-    target: `${seo.siteUrl}/blog?q={search_term_string}`,
+    target: `${seo.siteUrl}/library?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
   about: {
@@ -58,19 +50,11 @@ const Index = () => {
       <Navbar overlay />
       <Seo path="/" image="/images/hero/heritage-banner-1200.webp" jsonLd={[SITE_JSONLD, HOME_FAQ_JSONLD]} />
       <main id="main">
-        <Hero />
-        <ExplorePortal />
-        <KingdomIntro />
-        <SevenTowns />
-        <OrimolusiFeature />
-        <SevenObas />
-        <CultureFestivals />
-        <HistoryJourney />
-        <PeopleSection />
-        <ArchiveTeaser />
-        <LibraryTeaser />
-        <ContributeSection />
-        <FAQ limit={3} />
+        {/* The story, then the archive */}
+        <CinematicHero />
+        <Suspense fallback={<div className="h-screen bg-background" aria-busy="true" />}>
+          <HomeSections />
+        </Suspense>
       </main>
       <Footer />
       <BackToTop />
