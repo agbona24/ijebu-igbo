@@ -69,7 +69,7 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', '"Cormorant"', 'Georgia', 'serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
         sans: ['"Inter"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
       borderRadius: {
