@@ -173,6 +173,13 @@
   }
 }
 
+@layer utilities {
+  /* Cormorant has a small x-height; keep headings optically as large as before. */
+  .font-display { font-size-adjust: 0.47; }
+  /* Cormorant's figures are old-style (they dip below the line). Numerals use the body face. */
+  .font-num { font-family: "Manrope", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.02em; }
+}
+
 @layer components {
   /* Buttons — square, editorial, uppercase */
   .btn-primary {

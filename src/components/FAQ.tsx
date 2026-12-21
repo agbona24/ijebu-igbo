@@ -60,7 +60,7 @@ function FAQItem({
           id={`${id}-button`}
           className="group flex w-full items-start gap-5 py-6 text-left"
         >
-          <span className="w-8 shrink-0 pt-1 font-display text-lg italic text-gold-ink tabular-nums">
+          <span className="w-8 shrink-0 pt-1 font-num text-lg text-gold-ink tabular-nums">
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className="flex-1">

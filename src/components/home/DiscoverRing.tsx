@@ -205,7 +205,7 @@ export default function DiscoverRing() {
                 </motion.div>
             </div>
             <div className="shrink-0 text-right">
-              <p className="font-display text-4xl tabular-nums text-gold-light">
+              <p className="font-num text-4xl tabular-nums text-gold-light">
                 {String(active + 1).padStart(2, "0")}
                 <span className="text-lg text-white/35"> / {N}</span>
               </p>

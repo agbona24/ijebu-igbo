@@ -25,7 +25,7 @@ function Entry({ e, index }: { e: TimelineEntry; index: number }) {
       <article className="relative grid gap-6 border-t border-foreground/15 py-10 md:grid-cols-12 md:gap-10 md:py-14">
         {/* Date column */}
         <div className="md:col-span-3">
-          <p className="font-display text-[clamp(2rem,1.5rem+1.6vw,3rem)] italic leading-none text-gold-ink tabular-nums">{e.date}</p>
+          <p className="font-num text-[clamp(2rem,1.5rem+1.6vw,3rem)] leading-none text-gold-ink tabular-nums">{e.date}</p>
         </div>
 
         {/* Text */}

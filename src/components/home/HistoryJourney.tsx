@@ -66,7 +66,7 @@ export default function HistoryJourney() {
                       <Img src={m.image.src} alt={m.image.alt} position={m.image.position} className="transition-transform duration-1000 group-hover:scale-105" />
                     ) : (
                       <div className="grain flex h-full items-end bg-royal p-5">
-                        <span className="relative z-10 font-display text-5xl italic text-gold-light/80">{m.date}</span>
+                        <span className="relative z-10 font-num text-5xl text-gold-light/80">{m.date}</span>
                       </div>
                     )}
                   </div>

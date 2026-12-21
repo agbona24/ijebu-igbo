@@ -53,7 +53,7 @@ export default function LibraryTeaser() {
                 <Reveal key={p.slug} delay={i * 0.06}>
                   <li className="border-b border-foreground/15">
                     <Link to={`/library/${p.slug}`} className="group grid grid-cols-[2.25rem_1fr] gap-3 py-6">
-                      <span className="font-display text-xl italic text-gold-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-num text-xl text-gold-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                       <span>
                         <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">{p.category}</span>
                         <span className="mt-1.5 block font-display text-[1.35rem] font-semibold leading-snug text-foreground group-hover:text-gold-ink">

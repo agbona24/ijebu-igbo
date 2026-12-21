@@ -126,7 +126,7 @@ export default function KingdomIntro() {
               >
                 <dt className="sr-only">{f.label}</dt>
                 <dd>
-                  <span className="block font-display text-[clamp(2.75rem,2rem+2.5vw,4.25rem)] font-medium leading-none text-foreground tabular-nums">
+                  <span className="block font-num text-[clamp(2.75rem,2rem+2.5vw,4.25rem)] font-medium leading-none text-foreground tabular-nums">
                     <CountUp value={Number(f.value)} />
                   </span>
                   <span className="mt-3 block text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground">{f.label}</span>

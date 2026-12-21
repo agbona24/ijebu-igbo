@@ -241,7 +241,7 @@ export default function KingProfile() {
               <ol className="grid border-t border-white/10 md:grid-cols-2">
                 {king.achievements.map((a, i) => (
                   <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-white/10 py-5 md:odd:pr-8 md:even:border-l md:even:pl-8">
-                    <span className="font-display text-2xl italic text-gold-light tabular-nums">{a.year}</span>
+                    <span className="font-num text-2xl text-gold-light tabular-nums">{a.year}</span>
                     <span className="text-[15px] leading-relaxed text-white/75">{a.event}</span>
                   </li>
                 ))}
