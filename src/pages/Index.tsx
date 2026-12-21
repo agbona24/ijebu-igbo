@@ -5,7 +5,6 @@ import DiscoverRing from "@/components/home/DiscoverRing";
 import CultureFestivals from "@/components/home/CultureFestivals";
 import PeopleSection from "@/components/home/PeopleSection";
 import KingdomIntro from "@/components/home/KingdomIntro";
-import TownsJourney from "@/components/home/TownsJourney";
 import OrimolusiFeature from "@/components/home/OrimolusiFeature";
 import SevenObas from "@/components/home/SevenObas";
 import HistoryJourney from "@/components/home/HistoryJourney";
@@ -61,7 +60,6 @@ const Index = () => {
         <Hero />
         <KingdomIntro />
         <DiscoverRing />
-        <TownsJourney />
         <OrimolusiFeature />
         <SevenObas />
         <CultureFestivals />
