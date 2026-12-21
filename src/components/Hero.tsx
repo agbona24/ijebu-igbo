@@ -90,6 +90,70 @@ function TownLine({ town, i, p }: { town: (typeof TOWNS)[number]; i: number; p: 
   );
 }
 
+/**
+ * A full-bleed scene that zooms in out of the previous one (scale from `from`
+ * to 1), holds with a slow push, and zooms through the camera on exit
+ * (scale to `to`). `range` is [fadeInStart, fadeInEnd, exitStart, exitEnd] on
+ * the whole-section scroll progress.
+ */
+function ZoomScene({
+  p, range, from, to, src, srcSet, mobileSrc, alt, position, eyebrow, title, line, cta,
+}: {
+  p: MotionValue<number>;
+  range: [number, number, number, number];
+  from: number;
+  to: number;
+  src: string;
+  srcSet?: string;
+  mobileSrc?: string;
+  alt: string;
+  position: string;
+  eyebrow: string;
+  title: string;
+  line: string;
+  cta: { to: string; label: string };
+}) {
+  const [a, b, c, d] = range;
+  const last = d > 1;
+  const opacity = useTransform(p, last ? [a, b] : [a, b, c, d], last ? [0, 1] : [0, 1, 1, 0]);
+  const scale = useTransform(p, last ? [a, b, 1] : [a, b, c, d], last ? [from, 1.04, to] : [from, 1.04, 1.0, to]);
+  const vis = useVisibility(p, a, last ? 1.01 : d);
+  const textOpacity = useTransform(p, last ? [b - 0.01, b + 0.05] : [b, b + 0.05, c - 0.04, c], last ? [0, 1] : [0, 1, 1, 0]);
+  const textY = useTransform(p, [b, b + 0.06], [22, 0]);
+  return (
+    <motion.div style={{ opacity, visibility: vis }} className="absolute inset-0 bg-[#0b0f1c]">
+      <motion.picture style={{ scale }} className="absolute inset-0 block will-change-transform">
+        {mobileSrc && <source media="(max-width: 767px)" srcSet={mobileSrc} />}
+        <img
+          src={src}
+          srcSet={srcSet}
+          sizes="100vw"
+          alt={alt}
+          loading="lazy"
+          style={{ objectPosition: position }}
+          className="h-full w-full object-cover"
+        />
+      </motion.picture>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(11,15,28,0.92)_0%,rgba(11,15,28,0.45)_38%,rgba(11,15,28,0.1)_65%,rgba(11,15,28,0.35)_100%)] md:bg-[linear-gradient(90deg,rgba(11,15,28,0.85)_0%,rgba(11,15,28,0.5)_32%,transparent_58%)]" />
+      <div className="container-main absolute inset-0 grid">
+        <motion.div style={{ opacity: textOpacity, y: textY }} className="self-end pb-28 md:self-center md:max-w-[min(34rem,46vw)] md:pb-0 md:pt-20">
+          <p className="mb-4 flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.38em] text-[#E9B949] sm:text-xs">
+            <span className="h-px w-10 bg-[#E9B949]/80" aria-hidden />
+            {eyebrow}
+          </p>
+          <h2 className="font-display text-[clamp(2rem,min(4.2vw,7.5vh),4.4rem)] font-bold leading-[1] text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.4)]">
+            {title}
+          </h2>
+          <p className="mt-4 max-w-[28rem] font-display text-lg leading-snug text-white/90 sm:text-xl">{line}</p>
+          <Link to={cta.to} className="link-gold mt-6 inline-block py-1 text-sm uppercase tracking-[0.2em] text-white hover:text-[#E9B949]">
+            {cta.label}
+          </Link>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion() ?? false;
@@ -99,7 +163,10 @@ export default function Hero() {
   // Smooth the camera so wheel steps glide instead of jumping.
   const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.35 });
   const still = useMotionValue(0);
-  const p = reduce ? still : smooth;
+  const pAll = reduce ? still : smooth;
+  // Acts I and II play through the first half of the scroll; the two new
+  // scenes (the palace, the arch) take the second half.
+  const p = useTransform(pAll, [0, 0.5], [0, 1], { clamp: true });
 
   /* Pointer tilt (desktop only) */
   const px = useMotionValue(0);
@@ -135,7 +202,11 @@ export default function Hero() {
   const act2Vis = useVisibility(p, 0.4, 1.01);
   const finaleOpacity = useTransform(p, [0.84, 0.92], [0, 1]);
   const finaleY = useTransform(p, [0.84, 0.92], [18, 0]);
-  const rail = useTransform(p, [0, 1], [0, 1]);
+  const rail = useTransform(pAll, [0, 1], [0, 1]);
+  // Act II zooms through the camera as the palace scene takes over
+  const act2ExitOpacity = useTransform(pAll, [0.45, 0.54], [1, 0]);
+  const act2ExitScale = useTransform(pAll, [0.45, 0.56], [1, 1.35]);
+  const act2ExitVis = useVisibility(pAll, 0, 0.55);
 
   const enter = (delay: number, y = 24) =>
     reduce
@@ -148,7 +219,7 @@ export default function Hero() {
     <section
       ref={ref}
       aria-labelledby="hero-title"
-      className={`relative bg-[#0b0f1c] text-white ${reduce ? "" : "h-[230svh] lg:h-[270vh]"}`}
+      className={`relative bg-[#0b0f1c] text-white ${reduce ? "" : "h-[400svh] lg:h-[460vh]"}`}
     >
       <div
         onPointerMove={onPointerMove}
@@ -276,9 +347,10 @@ export default function Hero() {
               {/* Act II */}
               {!reduce && (
                 <motion.div
-                  style={{ opacity: act2Opacity, z: act2Z, visibility: act2Vis }}
+                  style={{ opacity: act2ExitOpacity, scale: act2ExitScale, visibility: act2ExitVis }}
                   className="[grid-area:1/1] self-end will-change-transform md:self-center"
                 >
+                <motion.div style={{ opacity: act2Opacity, z: act2Z, visibility: act2Vis }}>
                   <p className="mb-4 flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.38em] text-[#E9B949] sm:text-xs lg:mb-6">
                     <span className="h-px w-12 bg-[#E9B949]/80" aria-hidden />
                     Seven Towns · Seven Obas
@@ -297,10 +369,46 @@ export default function Hero() {
                     </Link>
                   </motion.div>
                 </motion.div>
+                </motion.div>
               )}
             </motion.div>
           </div>
         </div>
+
+        {/* ── Scenes III and IV: zoom-through transitions ────────────────── */}
+        {!reduce && (
+          <>
+            <ZoomScene
+              p={pAll}
+              range={[0.46, 0.58, 0.72, 0.82]}
+              from={1.6}
+              to={1.75}
+              src="/images/hero/aafin-orimolusi-palace-1448.webp"
+              srcSet="/images/hero/aafin-orimolusi-palace-960.webp 960w, /images/hero/aafin-orimolusi-palace-1448.webp 1448w"
+              alt="The gate of Aafin Orimolusi, the palace of the Orimolusi of Ijebu-Igbo"
+              position="50% 45%"
+              eyebrow="Scene III · The Throne"
+              title="Aafin Orimolusi"
+              line="The palace of the Orimolusi, seat of the paramount throne of Ijebu-Igbo."
+              cta={{ to: "/royal/obas", label: "Meet the Orimolusi" }}
+            />
+            <ZoomScene
+              p={pAll}
+              range={[0.72, 0.84, 1.001, 1.002]}
+              from={1.6}
+              to={1}
+              src="/images/places/ijebu-igbo-arch-sunset-1774.webp"
+              srcSet="/images/places/ijebu-igbo-arch-sunset-800.webp 800w, /images/places/ijebu-igbo-arch-sunset-1200.webp 1200w, /images/places/ijebu-igbo-arch-sunset-1774.webp 1774w"
+              mobileSrc="/images/places/ijebu-igbo-arch-sunset-portrait.webp"
+              alt="The Ijebu-Igbo arch at sunset"
+              position="50% 55%"
+              eyebrow="Scene IV · The Arch"
+              title="Ijebu-Igbo at Golden Hour"
+              line="Seven towns, one arch, and a story still being written."
+              cta={{ to: "/explore/places", label: "See the places" }}
+            />
+          </>
+        )}
 
         {/* ── Scroll rail + cue ─────────────────────────────────────────── */}
         {!reduce && (
