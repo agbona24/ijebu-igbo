@@ -5,8 +5,6 @@ import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import PageHero from "@/components/site/PageHero";
-import ExplorePortal from "@/components/home/ExplorePortal";
-import ContributeSection from "@/components/home/ContributeSection";
 import { Img, Reveal, SectionHeader } from "@/components/site/primitives";
 import { TOWNS, TOWN_OBAS } from "@/data/towns";
 import { TOWNS_WITHOUT_PLACES } from "@/data/places";
@@ -195,9 +193,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Everything, one place */}
-        <ExplorePortal />
-
         {/* Principles */}
         <section aria-labelledby="pillars-title" className="section-padding">
           <div className="container-main">
@@ -251,8 +246,6 @@ export default function AboutPage() {
             </Link>
           </div>
         </section>
-
-        <ContributeSection compact />
       </main>
       <Footer />
       <BackToTop />

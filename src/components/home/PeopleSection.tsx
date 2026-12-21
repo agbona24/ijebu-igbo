@@ -16,21 +16,21 @@ export default function PeopleSection() {
           action={{ to: "/people", label: "Meet the people" }}
         />
 
-        <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
           {shelves.map((s, i) => {
             const lead = posts(s.slugs)[0];
             return (
               <li key={s.id}>
                 <Reveal delay={0.05 * i} className="h-full">
                   <Link to={`/people#${s.id}`} className="group flex h-full flex-col">
-                    <div className="aspect-[4/5] overflow-hidden bg-surface">
+                    <div className="aspect-[4/3] overflow-hidden bg-surface">
                       {lead && (
                         <Img src={lead.image} alt="" className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.05]" />
                       )}
                     </div>
-                    <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink">{s.eyebrow}</p>
-                    <h3 className="mt-2 font-display text-[1.45rem] font-semibold leading-tight text-foreground group-hover:text-gold-ink">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.intro}</p>
+                    <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink">{s.eyebrow}</p>
+                    <h3 className="mt-1.5 font-display text-lg font-semibold sm:text-[1.35rem] leading-tight text-foreground group-hover:text-gold-ink">{s.title}</h3>
+                    <p className="mt-2 hidden text-sm leading-relaxed text-muted-foreground sm:block">{s.intro}</p>
                     <span className="mt-auto inline-flex items-center gap-2 pt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
                       {posts(s.slugs).length} articles <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" aria-hidden />
                     </span>
@@ -41,10 +41,10 @@ export default function PeopleSection() {
           })}
         </ul>
 
-        <Reveal className="mt-14 flex flex-col gap-5 border border-dashed border-[hsl(var(--gold)/0.6)] bg-[hsl(var(--gold)/0.06)] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+        <Reveal className="mt-10 flex flex-col gap-5 border border-dashed border-[hsl(var(--gold)/0.6)] bg-[hsl(var(--gold)/0.06)] p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
           <div className="max-w-2xl">
             <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink">Directory of notable people</p>
-            <p className="mt-2 font-display text-2xl leading-tight text-foreground">
+            <p className="mt-2 font-display text-xl leading-tight text-foreground sm:text-2xl">
               Politicians, public servants, artists, athletes and community builders
             </p>
             <p className="mt-2 text-sm text-muted-foreground">

@@ -46,8 +46,8 @@ function Panel({ town, i, x, pinned }: { town: Town; i: number; x?: MotionValue<
   return (
     <li
       className={cn(
-        "relative flex shrink-0 items-center gap-6 lg:gap-10",
-        pinned ? "h-full" : "w-full snap-center px-5 sm:w-[60vw] sm:px-0",
+        "relative flex shrink-0 items-center gap-4 lg:gap-10",
+        pinned ? "h-full" : "w-[78vw] snap-start sm:w-[44vw] md:w-[34vw]",
         !pinned && "flex-col items-stretch",
       )}
     >
@@ -55,7 +55,7 @@ function Panel({ town, i, x, pinned }: { town: Town; i: number; x?: MotionValue<
         to={town.slug}
         tabIndex={-1}
         aria-hidden
-        className={cn("group relative block overflow-hidden bg-charcoal", pinned ? FRAMES[i % FRAMES.length] : "aspect-[4/5]")}
+        className={cn("group relative block overflow-hidden bg-charcoal", pinned ? FRAMES[i % FRAMES.length] : "aspect-[4/3]")}
       >
         <motion.div style={{ x: drift }} className="absolute -inset-x-[8%] inset-y-0">
           <Img
@@ -72,11 +72,11 @@ function Panel({ town, i, x, pinned }: { town: Town; i: number; x?: MotionValue<
       <div className={cn("relative", pinned ? "w-[24vw] max-w-sm" : "")}>
         <span
           aria-hidden
-          className="pointer-events-none block font-display text-[clamp(4rem,9vw,8rem)] font-medium italic leading-[0.8] text-transparent [-webkit-text-stroke:1px_hsl(var(--gold)/0.55)]"
+          className="pointer-events-none hidden font-display lg:block text-[clamp(4rem,9vw,8rem)] font-medium italic leading-[0.8] text-transparent [-webkit-text-stroke:1px_hsl(var(--gold)/0.55)]"
         >
           {town.numeral}
         </span>
-        <p className="mt-4 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light">
+        <p className="mt-0 flex items-center gap-2 text-[11px] lg:mt-4 font-semibold uppercase tracking-[0.22em] text-gold-light">
           <Crown size={12} aria-hidden /> {town.institution}
         </p>
         <h3 className="mt-3 font-display text-[clamp(2rem,3vw,3.2rem)] font-semibold leading-[1.02] text-ivory">
@@ -85,7 +85,7 @@ function Panel({ town, i, x, pinned }: { town: Town; i: number; x?: MotionValue<
           </Link>
         </h3>
         <p className="mt-3 font-display text-lg italic leading-snug text-white/80">{town.tagline}</p>
-        <p className="mt-4 line-clamp-4 text-sm leading-relaxed text-white/60">{town.history}</p>
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-white/60 lg:mt-4 lg:line-clamp-4">{town.history}</p>
         <Link to={town.slug} className="link-gold mt-5 text-ivory hover:text-gold-light">
           Explore {town.name} <ArrowRight size={14} aria-hidden />
         </Link>
@@ -96,14 +96,14 @@ function Panel({ town, i, x, pinned }: { town: Town; i: number; x?: MotionValue<
 
 function Intro({ pinned }: { pinned: boolean }) {
   return (
-    <li className={cn("shrink-0", pinned ? "flex h-full w-[34vw] max-w-xl flex-col justify-center pr-6" : "px-5 pb-10")}>
+    <li className={cn("shrink-0", pinned ? "flex h-full w-[34vw] max-w-xl flex-col justify-center pr-6" : "")}>
       <p className="label-accent on-dark">The Seven Towns</p>
       <h2 id="towns-title" className="heading-section text-ivory">
         Seven towns, <span className="italic text-gold-light">one kingdom</span>
       </h2>
       <p className="mt-6 max-w-md text-[15px] leading-relaxed text-white/70 sm:text-base">
-        Five hunting camps became the founding towns of Ijebu-Igbo; two more have since been raised to Obaship. Each keeps
-        its own Oba, chiefs, quarters and memory, and all stand under the Orimolusi.
+        Each keeps its own Oba, chiefs, quarters and memory. Follow them from the seat of the Orimolusi at Oke-Sopen to
+        the newest Obaships.
       </p>
       <Link to="/explore/towns" className="link-gold mt-7 self-start text-gold-light">
         All seven towns <ArrowRight size={14} aria-hidden />
@@ -149,18 +149,15 @@ export default function TownsJourney() {
 
   if (!pinned) {
     return (
-      <section aria-labelledby="towns-title" className="grain relative overflow-hidden bg-royal py-20 text-ivory">
-        <ul className="scrollbar-hide flex snap-x snap-mandatory flex-col gap-10 overflow-x-auto sm:flex-row sm:gap-8 sm:px-5 sm:pb-4">
+      <section aria-labelledby="towns-title" className="grain relative overflow-hidden bg-royal py-14 text-ivory sm:py-16">
+        <ul className="container-main">
           <Intro pinned={false} />
+        </ul>
+        <ul className="scrollbar-hide mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-2 sm:scroll-px-6 sm:px-6 lg:scroll-pl-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))]">
           {TOWNS.map((town, i) => (
             <Panel key={town.key} town={town} i={i} pinned={false} />
           ))}
         </ul>
-        <div className="container-main mt-10 sm:hidden">
-          <Link to="/explore/towns" className="link-gold text-gold-light">
-            All seven towns <ArrowRight size={14} aria-hidden />
-          </Link>
-        </div>
       </section>
     );
   }

@@ -279,7 +279,7 @@ export default function GalleryPage() {
           </div>
         </section>
 
-        <ContributeSection compact />
+        <ContributeSection />
       </main>
 
       <ArchiveLightbox items={visible} index={active} onClose={() => setActive(null)} onIndex={setActive} />

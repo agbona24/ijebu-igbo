@@ -48,7 +48,7 @@ export default function HistoryJourney() {
       </div>
 
       {/* Filmstrip of milestones */}
-      <div ref={strip} className="container-main relative mt-14">
+      <div ref={strip} className="container-main relative mt-10">
         <div aria-hidden className="absolute left-0 right-0 top-0 hidden h-px bg-foreground/15 lg:block">
           <motion.span style={{ scaleX: reduce ? 1 : draw }} className="block h-full origin-left bg-[hsl(var(--gold))]" />
         </div>

@@ -20,7 +20,7 @@ export default function CultureFestivals() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Feature: Ojude Oba */}
           <Reveal className="lg:col-span-5">
             <Link to="/heritage/culture#festivals" className="group relative block overflow-hidden bg-charcoal">

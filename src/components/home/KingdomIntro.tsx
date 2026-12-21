@@ -16,7 +16,7 @@ export default function KingdomIntro() {
   return (
     <section aria-labelledby="intro-title" className="section-padding bg-background">
       <div className="container-main">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-4">
             <p className="label-accent">The Kingdom</p>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
@@ -52,11 +52,11 @@ export default function KingdomIntro() {
         </div>
 
         <Reveal delay={0.15}>
-          <dl className="mt-16 grid grid-cols-2 border-t border-foreground/15 lg:grid-cols-4">
+          <dl className="mt-10 grid grid-cols-2 border-t border-foreground/15 lg:grid-cols-4">
             {FIGURES.map((f, i) => (
               <div
                 key={f.label}
-                className={`py-8 pr-4 ${i % 2 === 1 ? "pl-6 border-l border-foreground/15" : ""} ${i >= 2 ? "border-t border-foreground/15 lg:border-t-0" : ""} lg:pl-8 lg:first:pl-0 ${i > 0 ? "lg:border-l lg:border-foreground/15" : ""}`}
+                className={`py-6 pr-4 ${i % 2 === 1 ? "pl-6 border-l border-foreground/15" : ""} ${i >= 2 ? "border-t border-foreground/15 lg:border-t-0" : ""} lg:pl-8 lg:first:pl-0 ${i > 0 ? "lg:border-l lg:border-foreground/15" : ""}`}
               >
                 <dt className="sr-only">{f.label}</dt>
                 <dd>

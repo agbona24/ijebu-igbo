@@ -40,7 +40,7 @@ export default function PageHero({ eyebrow, title, intro, crumbs, image, backdro
         </div>
       )}
 
-      <div className="container-main relative z-10 pt-28 pb-14 sm:pt-32 md:pt-36 lg:pb-20">
+      <div className="container-main relative z-10 pt-28 pb-12 sm:pt-32 md:pt-32 lg:pb-16">
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-10">
             <ol className="flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-white/45">

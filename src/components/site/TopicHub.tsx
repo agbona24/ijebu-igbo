@@ -71,7 +71,7 @@ export default function TopicHub({
             </p>
           </div>
         </section>
-        <ContributeSection compact />
+        <ContributeSection />
       </main>
       <Footer />
       <BackToTop />

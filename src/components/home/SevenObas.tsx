@@ -38,6 +38,32 @@ export function ObaCard({ oba }: { oba: (typeof TOWN_OBAS)[number] }) {
   );
 }
 
+/** Compact portrait for the homepage row: picture, title and name only. */
+function ObaTile({ oba }: { oba: (typeof TOWN_OBAS)[number] }) {
+  return (
+    <Link to={`/royal/obas/${oba.slug}`} className="group flex h-full flex-col">
+      <span className="relative block aspect-[3/4] overflow-hidden bg-surface">
+        <Img
+          src={oba.portrait}
+          alt=""
+          position={oba.portraitPosition}
+          crop={oba.portraitCrop}
+          className="transition-transform duration-[1.2s] ease-weighted group-hover:scale-[1.05]"
+        />
+        <span className="absolute inset-0 ring-1 ring-inset ring-black/5" />
+        <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
+        <span className="absolute bottom-2.5 left-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/90">
+          {oba.town.name}
+        </span>
+      </span>
+      <span className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-ink">The {oba.title}</span>
+      <span className="mt-1 font-display text-[1.05rem] font-semibold leading-snug text-foreground transition-colors group-hover:text-gold-ink">
+        {oba.shortName}
+      </span>
+    </Link>
+  );
+}
+
 export default function SevenObas() {
   return (
     <section aria-labelledby="obas-title" className="section-padding bg-background">
@@ -49,32 +75,16 @@ export default function SevenObas() {
           action={{ to: "/royal/obas", label: "Meet all the Obas" }}
         />
 
-        {/* Mobile: swipeable shelf. Desktop: four-column grid. */}
-        <div className="scrollbar-hide -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+        {/* Mobile: swipeable shelf. Wider screens: all seven in one or two rows. */}
+        <ul className="scrollbar-hide -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-x-5 sm:gap-y-8 sm:overflow-visible sm:px-0 xl:grid-cols-7">
           {TOWN_OBAS.map((oba, i) => (
-            <Reveal key={oba.slug} delay={(i % 4) * 0.07} className="w-[76%] shrink-0 snap-start sm:w-auto">
-              <ObaCard oba={oba} />
-            </Reveal>
+            <li key={oba.slug} className="w-[42%] shrink-0 snap-start sm:w-auto">
+              <Reveal delay={(i % 7) * 0.05} className="h-full">
+                <ObaTile oba={oba} />
+              </Reveal>
+            </li>
           ))}
-
-          {/* Eighth cell: the council as a whole */}
-          <Reveal delay={0.2} className="w-[76%] shrink-0 snap-start sm:w-auto">
-            <Link
-              to="/royal/institutions"
-              className="group flex h-full min-h-[340px] flex-col justify-between bg-royal p-7 text-ivory transition-colors hover:bg-brown"
-            >
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-light">Ruling hierarchy</span>
-              <span>
-                <span className="block font-display text-[2rem] leading-[1.05]">
-                  One Orimolusi, seven Town Obas, and the Baales of their villages.
-                </span>
-                <span className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-light">
-                  See the full council <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden />
-                </span>
-              </span>
-            </Link>
-          </Reveal>
-        </div>
+        </ul>
       </div>
     </section>
   );

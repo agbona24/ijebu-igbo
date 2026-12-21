@@ -22,14 +22,14 @@ function Entry({ e, index }: { e: TimelineEntry; index: number }) {
   const flip = index % 2 === 1;
   return (
     <Reveal>
-      <article className="relative grid gap-6 border-t border-foreground/15 py-10 md:grid-cols-12 md:gap-10 md:py-14">
+      <article className="relative grid gap-6 border-t border-foreground/15 py-7 md:grid-cols-12 md:gap-10 md:py-9">
         {/* Date column */}
         <div className="md:col-span-3">
           <p className="font-display text-[clamp(2rem,1.5rem+1.6vw,3rem)] italic leading-none text-gold-ink tabular-nums">{e.date}</p>
         </div>
 
         {/* Text */}
-        <div className={cn("md:col-span-5", e.image && flip && "md:order-3")}>
+        <div className={cn("md:col-span-6 lg:col-span-5", e.image && flip && "md:order-3")}>
           <h3 className="font-display text-[1.75rem] font-semibold leading-tight text-foreground sm:text-[2rem]">{e.title}</h3>
           <p className="mt-4 text-[15px] leading-relaxed text-foreground/75 sm:text-base">{e.description}</p>
 
@@ -65,8 +65,8 @@ function Entry({ e, index }: { e: TimelineEntry; index: number }) {
 
         {/* Image */}
         {e.image ? (
-          <figure className={cn("md:col-span-4", flip && "md:order-2")}>
-            <div className="aspect-[4/3] overflow-hidden bg-surface md:aspect-[4/5]">
+          <figure className={cn("md:col-span-3 lg:col-span-4", flip && "md:order-2")}>
+            <div className="aspect-[4/3] overflow-hidden bg-surface">
               <Img src={e.image.src} alt={e.image.alt} position={e.image.position} />
             </div>
             <figcaption className="mt-2 text-xs text-muted-foreground">{e.image.alt}</figcaption>
@@ -146,8 +146,8 @@ export default function HistoryPage() {
               const list = entries.filter((e) => e.era === era.name);
               if (!list.length) return null;
               return (
-                <div key={era.name} id={eraId(era.name)} className="scroll-mt-36 pb-10">
-                  <Reveal className="grid gap-4 pb-8 pt-10 md:grid-cols-12">
+                <div key={era.name} id={eraId(era.name)} className="scroll-mt-36 pb-6">
+                  <Reveal className="grid gap-4 pb-6 pt-8 md:grid-cols-12">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-ink md:col-span-3">
                       Chapter {["I", "II", "III", "IV", "V"][ei]} · {era.span}
                     </p>

@@ -54,17 +54,19 @@ export default function OkeAgboKingdomPage() {
       </PageHero>
 
       {/* Royal Portrait */}
-      <section className="bg-surface py-10 sm:py-14">
+      <section className="bg-surface py-8 sm:py-10">
         <div className="container-main">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.6, ease }} className="text-center max-w-[280px] mx-auto">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[3/4] mb-4">
+            transition={{ duration: 0.6, ease }} className="mx-auto flex max-w-xl items-center gap-5 text-left sm:gap-8">
+            <div className="relative w-28 shrink-0 rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[3/4] sm:w-36">
               <ZoomableImage src={galleryImages[0].src} alt={galleryImages[0].alt} onClick={() => open(0)} />
             </div>
-            <h3 className="font-display font-black text-foreground text-lg leading-tight">
-              His Royal Highness Oba Stephen Adekoya
-            </h3>
-            <p className="text-accent font-semibold text-sm mt-1">The Bejeroku of Oke-Agbo, Ijebu Igbo</p>
+            <div>
+              <h3 className="font-display font-black text-foreground text-lg leading-tight">
+                His Royal Highness Oba Stephen Adekoya
+              </h3>
+              <p className="text-accent font-semibold text-sm mt-1">The Bejeroku of Oke-Agbo, Ijebu Igbo</p>
+            </div>
           </motion.div>
         </div>
       </section>

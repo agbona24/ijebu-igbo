@@ -88,7 +88,7 @@ export default function OrimolusiFeature() {
             )}
 
             {/* Lineage */}
-            <Reveal delay={0.2} className="mt-12">
+            <Reveal delay={0.2} className="mt-8">
               <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-white/50">The documented lineage</h3>
               <ol className="mt-4 border-t border-white/10">
                 {lineage.map((k) => (

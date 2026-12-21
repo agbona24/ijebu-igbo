@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
  */
 const LAYOUT: Record<string, { col: string; aspect: string; offset?: string; size: "xl" | "lg" | "md" }> = {
   "oke-sopen": { col: "lg:col-span-7", aspect: "aspect-[4/3] lg:aspect-[16/11]", size: "xl" },
-  ojowo: { col: "lg:col-span-5", aspect: "aspect-[4/3] lg:aspect-[4/5]", offset: "lg:mt-28", size: "lg" },
-  atikori: { col: "lg:col-span-4", aspect: "aspect-[4/3] lg:aspect-[4/5]", size: "md" },
-  "oke-agbo": { col: "lg:col-span-4", aspect: "aspect-[4/3] lg:aspect-square", offset: "lg:mt-20", size: "md" },
-  japara: { col: "lg:col-span-4", aspect: "aspect-[4/3] lg:aspect-[4/5]", size: "md" },
+  ojowo: { col: "lg:col-span-5", aspect: "aspect-[4/3] lg:aspect-[4/5]", offset: "lg:mt-12", size: "lg" },
+  atikori: { col: "lg:col-span-4", aspect: "aspect-[4/3] lg:aspect-square", size: "md" },
+  "oke-agbo": { col: "lg:col-span-4", aspect: "aspect-[4/3] lg:aspect-square", offset: "lg:mt-8", size: "md" },
+  japara: { col: "lg:col-span-4", aspect: "aspect-[4/3] lg:aspect-square", size: "md" },
 };
 
 export function TownCard({ town, size = "md", aspect = "aspect-[4/3]", headingLevel = 3 }: {
@@ -79,7 +79,7 @@ export default function SevenTowns({ showHeader = true }: { showHeader?: boolean
           />
         )}
 
-        <div className="grid gap-x-10 gap-y-16 lg:grid-cols-12 lg:gap-y-24">
+        <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12 lg:gap-y-14">
           {founding.map((town, i) => {
             const l = LAYOUT[town.key];
             return (
@@ -91,7 +91,7 @@ export default function SevenTowns({ showHeader = true }: { showHeader?: boolean
         </div>
 
         {/* The two newest Obaships */}
-        <Reveal className="mt-20 border-t border-foreground/15 pt-10 lg:mt-28">
+        <Reveal className="mt-14 border-t border-foreground/15 pt-8 lg:mt-16">
           <p className="label-accent">Raised to Obaship</p>
           <div className="grid gap-10 md:grid-cols-2 md:gap-12">
             {newest.map((town) => (

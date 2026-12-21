@@ -39,8 +39,6 @@ export default function PeoplePage() {
   if (category && !cat) return <NotFound />;
 
   const path = cat ? `/people/${cat.key}` : "/people";
-  const heroes = PEOPLE.filter((p) => p.categories.includes("heroes"));
-  const political = PEOPLE.filter((p) => p.categories.some((c) => c === "politicians" || c === "political-leaders" || c === "public-office-holders"));
 
   return (
     <div className="min-h-screen bg-background">
@@ -69,7 +67,7 @@ export default function PeoplePage() {
           </div>
         </PageHero>
 
-        {/* Directory */}
+        {/* Directory (heroes and political figures are filters here, not repeated as sections below) */}
         <section className="section-padding bg-background" aria-labelledby="directory-title">
           <div className="container-main">
             <div className="grid gap-6 border-t border-foreground/15 pt-8 lg:grid-cols-12 lg:items-end">
@@ -151,26 +149,6 @@ export default function PeoplePage() {
 
         {!cat && (
           <>
-            <section className="section-padding bg-royal text-ivory" aria-labelledby="heroes-title">
-              <div className="container-main grid gap-10 lg:grid-cols-12">
-                <div className="lg:col-span-4">
-                  <p className="label-accent">Historical heroes &amp; legends</p>
-                  <h2 id="heroes-title" className="heading-section text-ivory">Those whose legacies shaped the kingdom</h2>
-                  <p className="mt-5 text-sm leading-relaxed text-white/65">
-                    Founders, pioneers and figures remembered in oral history and the royal records. More are added as their stories are documented.
-                  </p>
-                  <Link to="/people/heroes" className="link-gold mt-6 text-sm text-gold-light">All heroes &amp; legends</Link>
-                </div>
-                <ul className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:col-span-8">
-                  {heroes.map((p) => (
-                    <li key={p.slug}>
-                      <PersonCard person={p} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-
             <section className="section-padding bg-surface" aria-labelledby="politics-title">
               <div className="container-main grid gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-4">
@@ -182,16 +160,7 @@ export default function PeoplePage() {
                   </p>
                 </div>
                 <div className="lg:col-span-8">
-                  {political.length > 0 && (
-                    <ul className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
-                      {political.map((p) => (
-                        <li key={p.slug}>
-                          <PersonCard person={p} />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <div className="mt-8">
+                  <div>
                     <EmptyBlock
                       block={{
                         type: "empty",

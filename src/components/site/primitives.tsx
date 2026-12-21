@@ -52,7 +52,7 @@ export function SectionHeader({
   return (
     <Reveal
       className={cn(
-        "mb-10 sm:mb-14",
+        "mb-8 sm:mb-10",
         align === "split" && "grid gap-6 lg:grid-cols-12 lg:items-end",
         align === "center" && "text-center max-w-3xl mx-auto",
         dark && "on-dark",

@@ -41,7 +41,7 @@ export default function ContributePage() {
           </Link>
         </PageHero>
 
-        <ContributeSection compact />
+        <ContributeSection variant="list" />
 
         <section aria-labelledby="process" className="section-padding bg-background">
           <div className="container-main">

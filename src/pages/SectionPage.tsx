@@ -93,7 +93,7 @@ function Overview({ section }: { section: Section }) {
           </ul>
         </div>
       </section>
-      <ContributeSection compact />
+      <ContributeSection />
     </Shell>
   );
 }
@@ -123,7 +123,8 @@ export default function SectionPage({ path: forced }: { path?: string }) {
         <SectionNav section={s} current={page.path} />
       </PageHero>
       <BlockList blocks={page.blocks ?? []} />
-      <ContributeSection compact />
+      {/* A page whose own "being documented" block already asks for contributions needs no second ask. */}
+      {!(page.blocks ?? []).some((b) => b.type === "empty" && b.contribute) && <ContributeSection />}
     </Shell>
   );
 }

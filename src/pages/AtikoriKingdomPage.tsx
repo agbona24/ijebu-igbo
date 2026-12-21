@@ -376,7 +376,7 @@ export default function AtikoriKingdomPage() {
 
       <Lightbox images={galleryImages} index={index} direction={direction} onClose={close} onPrev={prev} onNext={next} />
 
-      <TownLandmarks town={town} />
+      <TownLandmarks town={town} showPlaces={false} />
       <Footer />
       <FloatingContact />
       <BackToTop />

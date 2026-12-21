@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
-import ExplorePortal from "@/components/home/ExplorePortal";
 import CultureFestivals from "@/components/home/CultureFestivals";
 import PeopleSection from "@/components/home/PeopleSection";
 import KingdomIntro from "@/components/home/KingdomIntro";
@@ -69,7 +68,6 @@ const Index = () => {
         <ArchiveTeaser />
         <LibraryTeaser />
         <ContributeSection />
-        <ExplorePortal />
         <FAQ limit={3} />
       </main>
       <Footer />

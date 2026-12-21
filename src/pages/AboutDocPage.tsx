@@ -137,7 +137,7 @@ export default function AboutDocPage({ path }: { path: "/about/mission" | "/abou
             )}
           </div>
         </section>
-        <ContributeSection compact />
+        <ContributeSection />
       </main>
       <Footer />
       <BackToTop />
