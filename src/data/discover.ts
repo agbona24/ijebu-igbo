@@ -1,12 +1,12 @@
 /**
- * The archive's chapter list: every subject the site intends to cover, in
- * reading order. A chapter with no dedicated page yet points to the closest
- * existing record and is marked `documenting`, so nothing is claimed that the
- * archive does not hold.
+ * Every side of Ijebu-Igbo the archive sets out to cover, shown on the home
+ * page as a 3D panorama. A topic with no dedicated page yet points to the
+ * closest existing record and is marked `documenting`, so nothing is claimed
+ * that the archive does not hold.
  */
-export interface Chapter {
+export interface Discover {
   title: string;
-  /** One line describing what the chapter will hold. No historical claims. */
+  /** One line on what the topic holds. No historical claims. */
   line: string;
   href: string;
   image: string;
@@ -15,7 +15,7 @@ export interface Chapter {
   documenting?: boolean;
 }
 
-export const CHAPTERS: Chapter[] = [
+export const DISCOVER: Discover[] = [
   {
     title: "Historical Origin & Progenitors of Ijebu-Igbo",
     line: "The hunting camps, the founders and how a kingdom began.",
@@ -98,24 +98,22 @@ export const CHAPTERS: Chapter[] = [
     documenting: true,
   },
   {
-    title: "Western Education: The Early Beginnings",
+    title: "Western Education: Early Beginnings",
     line: "How formal schooling first reached Ijebu-Igbo.",
     href: "/library/education-in-ijebu-igbo-schools",
-    image: "/images/oke-sopen/molusi-college.webp",
+    image: "/images/atikori/st-james-anglican-primary-school-atikori.webp",
   },
   {
     title: "Schools in Ijebu-Igbo",
     line: "From Molusi College onward: the schools of the seven towns.",
     href: "/library/molusi-college-ijebu-igbo-history",
-    image: "/images/oke-sopen/sopen-comprehensive-high-school.webp",
+    image: "/images/atikori/government-science-technical-college-ijebu-igbo.webp",
   },
   {
     title: "Hospitals in Ijebu-Igbo",
     line: "Healthcare in the town, past and present.",
     href: "/contribute",
-    image: "/images/oke-sopen/maternity-obada.webp",
+    image: "/images/atikori/general-hospital-oke-ife-atikori.webp",
     documenting: true,
   },
 ];
-
-export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];

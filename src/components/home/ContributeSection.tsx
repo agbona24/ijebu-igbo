@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpenCheck, Camera, FileText, HandHeart, Mic } from "lucide-react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Reveal } from "@/components/site/primitives";
 
 export const CONTRIBUTION_WAYS = [
@@ -35,6 +37,51 @@ export const CONTRIBUTION_WAYS = [
   },
 ] as const;
 
+/** Archival prints that fan out in 3D as the section scrolls into view. */
+const PRINTS = [
+  { src: "/images/oba-adeboye-2.webp", caption: "Royal portrait", pos: "50% 20%", r: -14, x: -150, z: -40, gray: true },
+  { src: "/images/atikori/oke-oyinbo-colonial-office.webp", caption: "Oke-Oyinbo", pos: "50% 50%", r: 10, x: 150, z: -20, gray: true },
+  { src: "/images/oke-sopen/iledi-osugbo-ibile.webp", caption: "Iledi Osugbo", pos: "50% 50%", r: -3, x: 0, z: 40, gray: false },
+] as const;
+
+function Print({ print, p }: { print: (typeof PRINTS)[number]; p: MotionValue<number> }) {
+  const x = useTransform(p, [0, 1], [0, print.x]);
+  const rotateZ = useTransform(p, [0, 1], [0, print.r]);
+  const rotateY = useTransform(p, [0, 1], [0, print.x > 0 ? -18 : print.x < 0 ? 18 : 0]);
+  return (
+    <motion.figure
+      style={{ x, rotateZ, rotateY, z: print.z }}
+      className="absolute left-1/2 top-1/2 w-[210px] -translate-x-1/2 -translate-y-1/2 bg-ivory p-2.5 pb-8 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]"
+    >
+      <img
+        src={print.src}
+        alt=""
+        loading="lazy"
+        style={{ objectPosition: print.pos }}
+        className={`aspect-[4/5] w-full object-cover ${print.gray ? "grayscale sepia-[.35]" : ""}`}
+      />
+      <figcaption className="absolute inset-x-0 bottom-2 text-center font-display text-sm italic text-royal/80">{print.caption}</figcaption>
+    </motion.figure>
+  );
+}
+
+function PrintStack() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center 45%"] });
+  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
+  const fanned = useTransform(p, (v) => (reduce ? 1 : v));
+  return (
+    <div ref={ref} aria-hidden className="relative mx-auto mt-14 hidden h-[340px] max-w-[520px] lg:block" style={{ perspective: 1200 }}>
+      <div className="absolute inset-0 [transform-style:preserve-3d]" style={{ transform: "rotateX(14deg)" }}>
+        {PRINTS.map((pr) => (
+          <Print key={pr.src} print={pr} p={fanned} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Community heritage contribution — used on the homepage and the Contribute page. */
 export default function ContributeSection({ compact = false }: { compact?: boolean }) {
   return (
@@ -64,6 +111,7 @@ export default function ContributeSection({ compact = false }: { compact?: boole
                 </Link>
               </div>
             )}
+            {!compact && <PrintStack />}
           </Reveal>
 
           <ol className="lg:col-span-7 border-t border-white/15">

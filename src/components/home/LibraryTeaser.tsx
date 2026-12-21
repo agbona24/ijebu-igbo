@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Img, Reveal, SectionHeader } from "@/components/site/primitives";
 import { BLOG_POSTS } from "@/data/blogPosts";
+import { Tilt3D } from "@/components/site/cinema";
 
 const FEATURED = "who-is-the-orimolusi-of-ijebu-igbo";
 const LIST = [
@@ -32,9 +33,11 @@ export default function LibraryTeaser() {
           {/* Lead */}
           <Reveal className="lg:col-span-7">
             <article className="group">
+              <Tilt3D max={6} className="shadow-[0_40px_70px_-40px_rgba(0,0,0,0.5)]">
               <Link to={`/library/${lead.slug}`} tabIndex={-1} aria-hidden className="block aspect-[16/10] overflow-hidden bg-surface">
                 <Img src={lead.image} alt="" position="50% 25%" className="transition-transform duration-1000 group-hover:scale-[1.03]" />
               </Link>
+              </Tilt3D>
               <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{lead.category}</p>
               <h3 className="mt-3 font-display text-[2rem] font-semibold leading-[1.08] text-foreground sm:text-[2.6rem]">
                 <Link to={`/library/${lead.slug}`} className="hover:text-gold-ink transition-colors">{lead.title}</Link>

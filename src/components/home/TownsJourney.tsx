@@ -42,20 +42,47 @@ function useIsWide() {
 function Panel({ town, i, x, pinned }: { town: Town; i: number; x?: MotionValue<number>; pinned: boolean }) {
   // The photograph drifts against the strip's motion.
   const rest = useMotionValue(0);
-  const drift = useTransform(x ?? rest, (v) => (pinned ? v * -0.06 : 0));
+  // Coverflow: each frame swings on its vertical axis by its distance from
+  // the centre of the screen, and settles flat as it arrives.
+  const li = useRef<HTMLLIElement>(null);
+  const centre = useRef(0);
+  useEffect(() => {
+    if (!pinned) return;
+    const measure = () => {
+      const el = li.current;
+      if (el) centre.current = el.offsetLeft + el.offsetWidth * 0.32;
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [pinned]);
+  const offset = (v: number) => {
+    const vw = typeof window === "undefined" ? 1440 : window.innerWidth;
+    return Math.max(-1, Math.min(1, (centre.current + v - vw / 2) / vw));
+  };
+  const rotateY = useTransform(x ?? rest, (v) => (pinned ? offset(v) * -34 : 0));
+  const scale = useTransform(x ?? rest, (v) => (pinned ? 1 - Math.abs(offset(v)) * 0.1 : 1));
+  // The photograph drifts against the strip, relative to its own frame.
+  const drift = useTransform(x ?? rest, (v) => (pinned ? offset(v) * -36 : 0));
+  const shade = useTransform(x ?? rest, (v) => (pinned ? Math.min(0.55, Math.abs(offset(v)) * 0.7) : 0));
   return (
     <li
+      ref={li}
       className={cn(
         "relative flex shrink-0 items-center gap-6 lg:gap-10",
         pinned ? "h-full" : "w-full snap-center px-5 sm:w-[60vw] sm:px-0",
         !pinned && "flex-col items-stretch",
       )}
     >
+      <motion.div
+        style={pinned ? { rotateY, scale, transformPerspective: 1300 } : undefined}
+        className={cn("relative shrink-0 shadow-[0_50px_90px_-40px_rgba(0,0,0,0.9)] will-change-transform", pinned ? FRAMES[i % FRAMES.length] : "aspect-[4/5]")}
+      >
       <Link
         to={town.slug}
         tabIndex={-1}
         aria-hidden
-        className={cn("group relative block overflow-hidden bg-charcoal", pinned ? FRAMES[i % FRAMES.length] : "aspect-[4/5]")}
+        className="group relative block h-full w-full overflow-hidden bg-charcoal"
       >
         <motion.div style={{ x: drift }} className="absolute -inset-x-[8%] inset-y-0">
           <Img
@@ -67,7 +94,10 @@ function Panel({ town, i, x, pinned }: { town: Town; i: number; x?: MotionValue<
           />
         </motion.div>
         <span className="absolute inset-0 bg-gradient-to-t from-royal/70 via-transparent to-transparent" aria-hidden />
+        {pinned && <motion.span style={{ opacity: shade }} className="absolute inset-0 bg-royal" aria-hidden />}
+        <span className="absolute inset-0 ring-1 ring-inset ring-[hsl(var(--gold)/0.25)]" aria-hidden />
       </Link>
+      </motion.div>
 
       <div className={cn("relative", pinned ? "w-[24vw] max-w-sm" : "")}>
         <span

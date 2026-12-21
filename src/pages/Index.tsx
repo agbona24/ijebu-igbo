@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
-import ChapterReel from "@/components/home/ChapterReel";
+import DiscoverRing from "@/components/home/DiscoverRing";
 import CultureFestivals from "@/components/home/CultureFestivals";
 import PeopleSection from "@/components/home/PeopleSection";
 import KingdomIntro from "@/components/home/KingdomIntro";
@@ -60,7 +60,7 @@ const Index = () => {
       <main id="main">
         <Hero />
         <KingdomIntro />
-        <ChapterReel />
+        <DiscoverRing />
         <TownsJourney />
         <OrimolusiFeature />
         <SevenObas />

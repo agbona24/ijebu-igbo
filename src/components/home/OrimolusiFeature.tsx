@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Quote } from "lucide-react";
 import { Img, ParallaxFrame, Reveal } from "@/components/site/primitives";
 import { useSanityKings } from "@/hooks/useSanityKings";
+import { Tilt3D, lift } from "@/components/site/cinema";
 
 /**
  * The Orimolusi institution — an editorial feature in royal black.
@@ -18,6 +19,7 @@ export default function OrimolusiFeature() {
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Visual: the palace, with the reigning Orimolusi */}
           <Reveal className="relative pb-10 lg:sticky lg:top-28 lg:col-span-5">
+            <Tilt3D max={8}>
             <div className="aspect-[4/3] overflow-hidden lg:aspect-[4/5]">
             <figure className="relative h-full overflow-hidden">
               <ParallaxFrame className="h-full" range={6}>
@@ -39,6 +41,7 @@ export default function OrimolusiFeature() {
               <Link
                 to={`/royal/orimolusi/${reigning.slug}`}
                 className="group absolute -bottom-10 right-4 w-[44%] max-w-[230px] border-[6px] border-ivory bg-ivory shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] sm:right-8 lg:-right-8"
+                style={lift(70)}
               >
                 <div className="aspect-[4/5] overflow-hidden">
                   <Img
@@ -51,6 +54,7 @@ export default function OrimolusiFeature() {
                 <p className="px-2 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-royal">Reigning Orimolusi</p>
               </Link>
             )}
+            </Tilt3D>
           </Reveal>
 
           {/* Editorial text */}
