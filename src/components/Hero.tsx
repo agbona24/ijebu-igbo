@@ -43,6 +43,10 @@ export default function Hero() {
             transition={{ duration: 0.8, ease }}
             className="order-2 lg:order-1 text-center lg:text-left"
           >
+            <p className="text-accent text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-3 sm:mb-4">
+              Ijebu-Igbo · Ogun State · Nigeria
+            </p>
+
             <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-bold text-primary-foreground leading-[1.1] mb-3 sm:mb-5 tracking-tight">
               Seven Towns, One
               <br className="hidden sm:block" /> Crown{" "}
