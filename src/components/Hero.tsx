@@ -43,20 +43,6 @@ export default function Hero() {
             transition={{ duration: 0.8, ease }}
             className="order-2 lg:order-1 text-center lg:text-left"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease }}
-              className="mb-3 sm:mb-5"
-            >
-              <span className="text-accent text-base sm:text-xl md:text-2xl font-display italic">
-                Ẹ̀ wẹ̀ sọ̀ọ́ Ọmọ Alárè
-              </span>
-              <p className="text-primary-foreground/70 text-xs sm:text-sm md:text-base mt-0.5 sm:mt-1">
-                Welcome, proud sons and daughters of Ijebu Igbo.
-              </p>
-            </motion.div>
-
             <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-bold text-primary-foreground leading-[1.1] mb-3 sm:mb-5 tracking-tight">
               Seven Towns, One
               <br className="hidden sm:block" /> Crown{" "}

@@ -36,15 +36,15 @@ export default function CTA() {
             histories, and corrections from those who know the towns best.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-            <Link to="/heritage" className="btn-primary text-center inline-flex items-center justify-center gap-2">
-              Explore the Archive
+            <Link to="/contact" className="btn-primary text-center inline-flex items-center justify-center gap-2">
+              Contribute a Record
               <ArrowRight size={18} />
             </Link>
             <Link
-              to="/contact"
+              to="/gallery"
               className="flex items-center justify-center gap-2 px-6 py-3 bg-primary-foreground/10 hover:bg-primary-foreground/20 active:bg-primary-foreground/25 text-primary-foreground font-semibold rounded-xl transition-colors duration-200 touch-manipulation border border-primary-foreground/20"
             >
-              Contribute a Record
+              Browse the Gallery
             </Link>
           </div>
         </motion.div>
