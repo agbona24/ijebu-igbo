@@ -1,398 +1,582 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Check, CheckCircle2, ChevronRight, Copy, Mail, MapPin, Send, ShieldCheck } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/site/PageHero";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Mail, Phone, Globe, MessageCircle, Send,
-  Clock, CheckCircle, MapPin, ArrowRight,
-} from "lucide-react";
+import { EASE, Reveal } from "@/components/site/primitives";
+import { Tilt3D, lift } from "@/components/site/cinema";
+import { CONTRIBUTION_TYPES, findType, type ContributionType, type Field } from "@/data/contributions";
+import { SITE_CONTACT, SUBMISSIONS_ENDPOINT } from "@/config/site";
+import { TOWNS } from "@/data/towns";
 import { toast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
-/* ── Contact detail cards ────────────────────────────────────── */
-const contacts = [
-  {
-    icon: Phone,
-    label: "Phone / WhatsApp",
-    value: "+234 000 000 0000",
-    sub: "Available Mon – Fri, 9 am – 6 pm (WAT)",
-    href: "tel:+2340000000000",
-    cta: { label: "Chat on WhatsApp", href: "https://wa.me/2340000000000" },
-    accent: "from-emerald-500 to-teal-600",
-    bg: "bg-emerald-50",
-    ring: "ring-emerald-200",
-  },
-  {
-    icon: Mail,
-    label: "General Enquiries",
-    value: "hello@ijebu-igbo-heritage.example",
-    sub: "We reply within 2 business days",
-    href: "mailto:hello@ijebu-igbo-heritage.example",
-    cta: null,
-    accent: "from-blue-500 to-indigo-600",
-    bg: "bg-blue-50",
-    ring: "ring-blue-200",
-  },
-  {
-    icon: Mail,
-    label: "Support",
-    value: "archive@ijebu-igbo-heritage.example",
-    sub: "Technical questions & archive corrections",
-    href: "mailto:archive@ijebu-igbo-heritage.example",
-    cta: null,
-    accent: "from-violet-500 to-purple-600",
-    bg: "bg-violet-50",
-    ring: "ring-violet-200",
-  },
-  {
-    icon: Globe,
-    label: "Website",
-    value: "ijebu-igbo-heritage.example",
-    sub: "The official Ijebu-Igbo Heritage archive",
-    href: "https://ijebu-igbo-heritage.example/",
-    cta: null,
-    accent: "from-amber-500 to-orange-500",
-    bg: "bg-amber-50",
-    ring: "ring-amber-200",
-  },
-  {
-    icon: MapPin,
-    label: "Open To",
-    value: "Anyone, Anywhere",
-    sub: "This archive is free to explore for anyone with an interest in Ijebu-Igbo",
-    href: null,
-    cta: null,
-    accent: "from-rose-500 to-pink-600",
-    bg: "bg-rose-50",
-    ring: "ring-rose-200",
-  },
-];
+/**
+ * CONTACT & CONTRIBUTE
+ *
+ * /contact                                  a message to the editors
+ * /contact?topic=contribution&type=<key>    a guided contribution for that type
+ *
+ * Built on theme tokens only, so it reads the same in light and dark mode.
+ * Delivery is honest: it posts to SUBMISSIONS_ENDPOINT when one is set,
+ * otherwise opens the visitor's email app, otherwise offers to copy the
+ * submission. It never claims to have sent something it has not.
+ */
 
-/* ── Inline message form ─────────────────────────────────────── */
-const CONTRIBUTION_PROMPTS: Record<string, string> = {
-  photographs: "I would like to submit historical photographs. What they show, where and when (as far as I know):\n\n",
-  "oral-history": "I would like to share an oral history (oriki, family account or elder's story). Who it comes from and what it concerns:\n\n",
-  documents: "I would like to contribute historical documents. What they are and their approximate dates:\n\n",
-  corrections: "I would like to correct or supplement a record. Page / record concerned, and what should change (with sources if possible):\n\n",
-  food: "I would like to share a food tradition or recipe. The dish, where it is made and who taught it:\n\n",
-  person: "I would like to suggest a notable person from Ijebu-Igbo. Their name, town, what they are known for, and sources:\n\n",
-  business: "I would like a business listed. Name, town and address, what it does, and confirmation that the owner consents to the listing:\n\n",
-  contributor: "I would like to become a contributor. My town, what I can help with (research, photographs, translation, interviews) and how to credit me:\n\n",
-  event: "I would like to submit an event. Its name, date, place, organiser and a contact:\n\n",
-  partner: "I would like to partner with the archive. Who we are and what we propose:\n\n",
-  story: "I would like to share a story about Ijebu-Igbo. What it is about, who it concerns and where it comes from:\n\n",
-  support: "I would like to support preservation work (digitising, translating, cataloguing or connecting the archive with families and palaces):\n\n",
-};
+const GENERAL_SUBJECTS = ["A question about the archive", "Partnership or sponsorship", "Media and press", "Events", "Something else"];
+const HOMES = [...TOWNS.map((t) => t.name), "Elsewhere in Nigeria", "Diaspora"];
 
-function MessageForm() {
-  const [params] = useSearchParams();
-  const topic = params.get("topic") ?? "";
-  const type = params.get("type") ?? "";
-  const record = params.get("record");
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    subject: topic === "contribution" ? "contribution" : "",
-    message: topic === "contribution"
-      ? `${record ? `Record: ${record}\n` : ""}${CONTRIBUTION_PROMPTS[type] ?? ""}`
-      : "",
-  });
-  const [submitting, setSubmitting] = useState(false);
-  const [sent, setSent] = useState(false);
+type Values = Record<string, string | boolean | string[]>;
+type Outcome = "sent" | "mail" | null;
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => setForm({ ...form, [e.target.name]: e.target.value });
+/* ── Delivery ─────────────────────────────────────────────────────────── */
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      toast({ title: "Please fill in all required fields", variant: "destructive" });
-      return;
-    }
-    setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      setSent(true);
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for reaching out. We'll be in touch soon.",
-      });
-    }, 1500);
-  };
+function compose(subject: string, values: Values, labels: Record<string, string>) {
+  const lines = Object.entries(values)
+    .filter(([, v]) => (Array.isArray(v) ? v.length : v !== "" && v !== false))
+    .map(([k, v]) => `${labels[k] ?? k}: ${Array.isArray(v) ? v.join(", ") : v === true ? "Yes" : v}`);
+  return `${subject}\n\n${lines.join("\n")}`;
+}
 
-  const inputClass =
-    "w-full px-4 py-3 bg-card border border-border rounded-xl text-foreground placeholder:text-muted-foreground " +
-    "focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200 text-sm";
+async function deliver(subject: string, values: Values, labels: Record<string, string>): Promise<Outcome | "copy"> {
+  if (SUBMISSIONS_ENDPOINT) {
+    const res = await fetch(SUBMISSIONS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ _subject: subject, ...values }),
+    });
+    if (!res.ok) throw new Error(`Submission failed (${res.status})`);
+    return "sent";
+  }
+  const body = compose(subject, values, labels);
+  if (SITE_CONTACT.email) {
+    window.location.href = `mailto:${SITE_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return "mail";
+  }
+  await navigator.clipboard.writeText(body);
+  return "copy";
+}
 
+const CAN_SEND = Boolean(SUBMISSIONS_ENDPOINT || SITE_CONTACT.email);
+
+/* ── Form controls ────────────────────────────────────────────────────── */
+
+const inputCls =
+  "w-full rounded-sm border border-border bg-background px-4 py-3 text-[15px] text-foreground placeholder:text-muted-foreground/70 " +
+  "transition-colors focus:border-[hsl(var(--gold))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.25)]";
+
+function Label({ children, required, htmlFor }: { children: ReactNode; required?: boolean; htmlFor?: string }) {
   return (
-    <AnimatePresence mode="wait">
-      {sent ? (
-        <motion.div
-          key="success"
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center justify-center h-full py-16 text-center gap-4"
-        >
-          <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center">
-            <CheckCircle size={32} className="text-emerald-600" />
-          </div>
-          <h3 className="font-display font-bold text-xl text-foreground">Message Received!</h3>
-          <p className="text-muted-foreground text-sm max-w-xs">
-            Thanks for getting in touch. A member of our team will respond within 2 business days.
-          </p>
-          <button
-            onClick={() => { setSent(false); setForm({ name: "", email: "", subject: "", message: "" }); }}
-            className="text-sm font-semibold text-primary hover:underline mt-2"
-          >
-            Send another message
-          </button>
-        </motion.div>
-      ) : (
-        <motion.form
-          key="form"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          onSubmit={handleSubmit}
-          className="space-y-4"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-foreground mb-1.5 tracking-wide uppercase">
-                Full Name <span className="text-accent">*</span>
-              </label>
-              <input
-                name="name"
-                value={form.name}
-                onChange={handleChange}
-                placeholder="Your full name"
-                className={inputClass}
-                required
-                disabled={submitting}
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-foreground mb-1.5 tracking-wide uppercase">
-                Email Address <span className="text-accent">*</span>
-              </label>
-              <input
-                name="email"
-                type="email"
-                value={form.email}
-                onChange={handleChange}
-                placeholder="your@email.com"
-                className={inputClass}
-                required
-                disabled={submitting}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-foreground mb-1.5 tracking-wide uppercase">
-              Subject
-            </label>
-            <select name="subject" value={form.subject} onChange={handleChange} className={inputClass} disabled={submitting}>
-              <option value="">Select a topic…</option>
-              <option value="contribution">Contribute a record (photographs, oral history, documents, corrections)</option>
-              <option value="membership">Membership Enquiry</option>
-              <option value="events">Events & Programmes</option>
-              <option value="partnership">Partnership & Sponsorship</option>
-              <option value="heritage">Heritage & Culture</option>
-              <option value="media">Media & Press</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-foreground mb-1.5 tracking-wide uppercase">
-              Message <span className="text-accent">*</span>
-            </label>
-            <textarea
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              placeholder="How can we help you?"
-              rows={5}
-              className={inputClass + " resize-none"}
-              required
-              disabled={submitting}
-            />
-          </div>
-
-          <motion.button
-            type="submit"
-            disabled={submitting}
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.98 }}
-            className="w-full flex items-center justify-center gap-2 bg-primary text-white font-bold py-3.5 rounded-xl hover:bg-primary/90 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            {submitting ? (
-              <>
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-                  className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
-                />
-                Sending…
-              </>
-            ) : (
-              <>
-                <Send size={16} />
-                Send Message
-              </>
-            )}
-          </motion.button>
-        </motion.form>
-      )}
-    </AnimatePresence>
+    <label htmlFor={htmlFor} className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/80">
+      {children}
+      {required && <span className="ml-1 text-gold-ink">*</span>}
+    </label>
   );
 }
 
-/* ── Page ────────────────────────────────────────────────────── */
+function FieldInput({ f, value, set }: { f: Field; value: Values[string]; set: (v: Values[string]) => void }) {
+  const id = `f-${f.name}`;
+  if (f.kind === "check") {
+    return (
+      <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-foreground/85">
+        <input
+          id={id}
+          type="checkbox"
+          checked={value === true}
+          onChange={(e) => set(e.target.checked)}
+          required={f.required}
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--gold))]"
+        />
+        <span>
+          {f.label}
+          {f.required && <span className="ml-1 text-gold-ink">*</span>}
+        </span>
+      </label>
+    );
+  }
+  if (f.kind === "chips") {
+    const list = Array.isArray(value) ? value : [];
+    return (
+      <fieldset>
+        <legend className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/80">{f.label}</legend>
+        <div className="flex flex-wrap gap-2">
+          {f.options!.map((o) => {
+            const on = list.includes(o);
+            return (
+              <button
+                key={o}
+                type="button"
+                aria-pressed={on}
+                onClick={() => set(on ? list.filter((x) => x !== o) : [...list, o])}
+                className={cn(
+                  "inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border px-3.5 text-[13px] transition-colors",
+                  on
+                    ? "border-[hsl(var(--gold))] bg-[hsl(var(--gold)/0.12)] text-foreground"
+                    : "border-border text-foreground/75 hover:border-[hsl(var(--gold)/0.6)]",
+                )}
+              >
+                {on && <Check size={13} className="text-gold-ink" aria-hidden />}
+                {o}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+    );
+  }
+  return (
+    <div>
+      <Label htmlFor={id} required={f.required}>
+        {f.label}
+      </Label>
+      {f.kind === "select" ? (
+        <select id={id} value={String(value ?? "")} onChange={(e) => set(e.target.value)} required={f.required} className={inputCls}>
+          <option value="">Choose…</option>
+          {f.options!.map((o) => (
+            <option key={o}>{o}</option>
+          ))}
+        </select>
+      ) : f.kind === "textarea" ? (
+        <textarea id={id} rows={5} value={String(value ?? "")} onChange={(e) => set(e.target.value)} required={f.required} placeholder={f.placeholder} className={cn(inputCls, "resize-y")} />
+      ) : (
+        <input id={id} value={String(value ?? "")} onChange={(e) => set(e.target.value)} required={f.required} placeholder={f.placeholder} className={inputCls} />
+      )}
+    </div>
+  );
+}
+
+function Step({ n, title, children }: { n: string; title: string; children: ReactNode }) {
+  return (
+    <fieldset className="border-t border-border pt-8 first:border-t-0 first:pt-0">
+      <legend className="sr-only">{title}</legend>
+      <div className="mb-6 flex items-baseline gap-4" aria-hidden>
+        <span className="font-display text-3xl italic text-gold-ink">{n}</span>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-foreground">{title}</span>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2">{children}</div>
+    </fieldset>
+  );
+}
+
+/* ── The 3D visual in the hero ───────────────────────────────────────── */
+
+function Waveform() {
+  const reduce = useReducedMotion();
+  const bars = [0.35, 0.7, 0.5, 0.95, 0.6, 0.8, 0.4, 0.9, 0.55, 0.75, 0.3, 0.65, 0.85, 0.45, 0.7, 0.5, 0.9, 0.35];
+  return (
+    <div className="flex h-12 items-center gap-[3px]" aria-hidden>
+      {bars.map((h, i) => (
+        <motion.span
+          key={i}
+          className="w-[3px] rounded-full bg-[hsl(var(--gold-light))]"
+          style={{ height: `${h * 100}%` }}
+          animate={reduce ? undefined : { scaleY: [1, 0.35 + ((i * 37) % 60) / 100, 1] }}
+          transition={{ duration: 1.1 + (i % 5) * 0.18, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function HeroVisual({ type }: { type?: ContributionType }) {
+  const Icon = type?.icon ?? Mail;
+  const src = type?.backdrop ?? "/images/places/ijebu-igbo-arch-sunset-1200.webp";
+  return (
+    <Tilt3D max={9} className="mx-auto w-full max-w-[420px]">
+      <div className="relative aspect-[4/5] bg-black shadow-[0_60px_100px_-40px_rgba(0,0,0,0.9)]">
+        <AnimatePresence mode="sync">
+          <motion.img
+            key={src}
+            src={src}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 0.85, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8, ease: EASE }}
+          />
+        </AnimatePresence>
+        <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10" aria-hidden />
+        <span className="absolute inset-3 border border-white/25" aria-hidden />
+      </div>
+      {/* Floating layers */}
+      <span
+        aria-hidden
+        style={lift(90)}
+        className="absolute -left-5 top-8 flex h-20 w-20 items-center justify-center rounded-full bg-royal text-[hsl(var(--gold-light))] shadow-[0_25px_45px_-15px_rgba(0,0,0,0.85),inset_0_0_0_1px_hsl(var(--gold)/0.6)]"
+      >
+        <Icon size={30} strokeWidth={1.4} />
+      </span>
+      <div aria-hidden style={lift(60)} className="absolute inset-x-6 bottom-6">
+        {type?.key === "oral-history" && <Waveform />}
+        <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-[hsl(var(--gold-light))]">
+          {type ? type.label : "The editors"}
+        </p>
+        <p className="mt-1 font-display text-2xl leading-tight text-white">
+          {type ? "Kept in the record, credited to you" : "Read by people who know the towns"}
+        </p>
+      </div>
+    </Tilt3D>
+  );
+}
+
+/* ── Page ─────────────────────────────────────────────────────────────── */
+
 export default function ContactPage() {
+  const [params, setParams] = useSearchParams();
+  const contributing = params.get("topic") === "contribution";
+  const type = contributing ? findType(params.get("type") ?? "") : undefined;
+  const record = params.get("record") ?? "";
+
+  const [values, setValues] = useState<Values>({});
+  const [busy, setBusy] = useState(false);
+  const [outcome, setOutcome] = useState<Outcome>(null);
+
+  // A new type starts a fresh form, keeping the visitor's own details.
+  useEffect(() => {
+    setValues((v) => ({ name: v.name ?? "", email: v.email ?? "", phone: v.phone ?? "", home: v.home ?? "", ...(record ? { record } : {}) }));
+    setOutcome(null);
+  }, [type?.key, contributing, record]);
+
+  const set = (k: string) => (v: Values[string]) => setValues((s) => ({ ...s, [k]: v }));
+  const pick = (key: string) => {
+    setParams({ topic: "contribution", type: key }, { replace: true });
+    document.getElementById("form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const labels = useMemo(() => {
+    const m: Record<string, string> = {
+      name: "Name", email: "Email", phone: "Phone / WhatsApp", home: "Town", subject: "Subject",
+      message: type?.messageLabel ?? "Message", credit: "Credit", reviewConsent: "Agrees to editorial review",
+    };
+    type?.fields.forEach((f) => (m[f.name] = f.label));
+    return m;
+  }, [type]);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const subject = contributing
+      ? `Contribution: ${type?.label ?? "General"}${values.name ? ` from ${values.name}` : ""}`
+      : `Message: ${values.subject || "General"}${values.name ? ` from ${values.name}` : ""}`;
+    setBusy(true);
+    try {
+      const r = await deliver(subject, { type: type?.label ?? (contributing ? "General contribution" : "Message"), ...values }, { ...labels, type: "Type" });
+      if (r === "copy") {
+        toast({ title: "Copied to your clipboard", description: "Paste it into an email or message to the archive team." });
+      } else {
+        setOutcome(r);
+        window.scrollTo({ top: (document.getElementById("form")?.offsetTop ?? 0) - 80, behavior: "smooth" });
+      }
+    } catch (err) {
+      toast({ title: "That did not go through", description: "Please try again in a moment.", variant: "destructive" });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const main = CONTRIBUTION_TYPES.filter((t) => t.main);
+  const more = CONTRIBUTION_TYPES.filter((t) => !t.main);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar overlay />
       <Seo path="/contact" />
 
       <main id="main">
-      <PageHero
-        eyebrow="Contact the Archive"
-        title={<>Get in <span className="italic text-gold-light">touch</span></>}
-        crumbs={[{ label: "Contact" }]}
-        intro="Questions, corrections, records to share or a partnership to propose — write to the archive's editors."
-      />
-
-      {/* Response time ribbon */}
-      <div className="bg-primary/5 border-y border-primary/10">
-        <div className="container-main py-3">
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs sm:text-sm text-muted-foreground font-medium">
-            <span className="flex items-center gap-1.5"><Clock size={13} className="text-primary" /> Replies within 2 business days</span>
-            <span className="hidden sm:block w-px h-4 bg-border" />
-            <span className="flex items-center gap-1.5"><CheckCircle size={13} className="text-emerald-600" /> WhatsApp support available</span>
-            <span className="hidden sm:block w-px h-4 bg-border" />
-            <span className="flex items-center gap-1.5"><MapPin size={13} className="text-accent" /> Open to anyone researching Ijebu-Igbo</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Main two-column section */}
-      <section className="section-padding">
-        <div className="container-main">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-12 items-start">
-
-            {/* Left — contact detail cards */}
-            <div className="space-y-4">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                <h2 className="label-accent">Contact Details</h2>
-                <h3 className="heading-section text-2xl sm:text-3xl mb-1">Reach Us Directly</h3>
-                <p className="text-body text-sm">Choose whichever channel works best for you.</p>
+        {/* ── Hero ── always dark, in both themes */}
+        <section className="grain relative isolate overflow-hidden bg-royal pb-20 pt-32 text-ivory sm:pt-36 lg:pb-28">
+          <div className="container-main relative z-10 grid items-center gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-white/50">
+                <Link to="/" className="hover:text-[hsl(var(--gold-light))]">Home</Link>
+                <ChevronRight size={12} aria-hidden />
+                {contributing ? (
+                  <>
+                    <Link to="/contribute" className="hover:text-[hsl(var(--gold-light))]">Contribute</Link>
+                    <ChevronRight size={12} aria-hidden />
+                    <span className="text-white/80">{type?.label ?? "Send a record"}</span>
+                  </>
+                ) : (
+                  <span className="text-white/80">Contact</span>
+                )}
+              </nav>
+              <motion.div key={type?.key ?? (contributing ? "c" : "g")} initial={{ opacity: 0, y: 18, rotateX: 14, transformPerspective: 900 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ duration: 0.8, ease: EASE }}>
+                <p className="label-accent on-dark">{contributing ? "Contribute to the archive" : "Contact the archive"}</p>
+                <h1 className="font-display text-[clamp(2.6rem,1.6rem+4vw,5rem)] font-semibold leading-[1.02] text-ivory">
+                  {contributing ? (
+                    type ? type.title : <>Send a <span className="italic text-[hsl(var(--gold-light))]">record</span></>
+                  ) : (
+                    <>Get in <span className="italic text-[hsl(var(--gold-light))]">touch</span></>
+                  )}
+                </h1>
+                <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/75">
+                  {contributing
+                    ? type?.intro ?? "Photographs, oral histories, documents and corrections from the people who know Ijebu-Igbo best."
+                    : "Questions, corrections, records to share or a partnership to propose: write to the archive's editors."}
+                </p>
               </motion.div>
+              <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[12px] uppercase tracking-[0.18em] text-white/65">
+                <li className="flex items-center gap-2"><ShieldCheck size={15} className="text-[hsl(var(--gold-light))]" aria-hidden /> Reviewed by editors</li>
+                <li className="flex items-center gap-2"><CheckCircle2 size={15} className="text-[hsl(var(--gold-light))]" aria-hidden /> Credited to you</li>
+                <li className="flex items-center gap-2"><MapPin size={15} className="text-[hsl(var(--gold-light))]" aria-hidden /> Open to all Ijebu-Igbo</li>
+              </ul>
+            </div>
+            <div className="lg:col-span-5">
+              <HeroVisual type={type} />
+            </div>
+          </div>
+        </section>
 
-              <div className="space-y-3 mt-6">
-                {contacts.map((c, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.07, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                    whileHover={{ x: 4, transition: { duration: 0.2 } }}
-                    className={`${c.bg} ring-1 ${c.ring} rounded-2xl p-4 flex items-start gap-4 group`}
-                  >
-                    {/* Icon */}
-                    <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${c.accent} flex items-center justify-center shrink-0 shadow-sm`}>
-                      <c.icon size={18} className="text-white" />
-                    </div>
-
-                    {/* Content */}
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-0.5">{c.label}</p>
-                      {c.href ? (
-                        <a
-                          href={c.href}
-                          className="text-sm sm:text-base font-bold text-foreground hover:text-primary transition-colors break-all leading-snug block"
-                        >
-                          {c.value}
-                        </a>
-                      ) : (
-                        <p className="text-sm sm:text-base font-bold text-foreground leading-snug">{c.value}</p>
-                      )}
-                      <p className="text-xs text-muted-foreground mt-1">{c.sub}</p>
-
-                      {c.cta && (
-                        <a
-                          href={c.cta.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 mt-2.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
-                        >
-                          <MessageCircle size={12} />
-                          {c.cta.label}
-                          <ArrowRight size={11} className="group-hover:translate-x-1 transition-transform" />
-                        </a>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
+        {/* ── What would you like to share? ── */}
+        <section className="border-b border-border bg-surface py-14 sm:py-16">
+          <div className="container-main">
+            <Reveal className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="label-accent">{contributing ? "Choose what you are sharing" : "Or contribute a record"}</p>
+                <h2 className="font-display text-[clamp(1.7rem,1.2rem+1.6vw,2.4rem)] font-semibold leading-tight text-foreground">
+                  What would you like to share?
+                </h2>
               </div>
+              {contributing && (
+                <Link to="/contact" className="link-gold self-start text-foreground sm:self-auto">
+                  Just send a message <ArrowRight size={13} aria-hidden />
+                </Link>
+              )}
+            </Reveal>
+            <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+              {main.map((t, i) => {
+                const on = type?.key === t.key;
+                return (
+                  <li key={t.key}>
+                    <Reveal delay={i * 0.05} className="h-full">
+                      <Tilt3D max={10} className="h-full">
+                        <button
+                          type="button"
+                          onClick={() => pick(t.key)}
+                          aria-pressed={on}
+                          className={cn(
+                            "group flex h-full w-full flex-col items-start gap-6 border p-5 text-left transition-colors [transform-style:preserve-3d] sm:p-6",
+                            on
+                              ? "border-[hsl(var(--gold))] bg-card shadow-[0_30px_60px_-35px_hsl(var(--gold)/0.7)]"
+                              : "border-border bg-card/60 hover:border-[hsl(var(--gold)/0.6)] hover:bg-card",
+                          )}
+                        >
+                          <span
+                            style={lift(40)}
+                            className={cn(
+                              "flex h-12 w-12 items-center justify-center rounded-full border transition-colors",
+                              on ? "border-[hsl(var(--gold))] bg-[hsl(var(--gold))] text-royal" : "border-[hsl(var(--gold)/0.5)] text-gold-ink",
+                            )}
+                          >
+                            <t.icon size={20} strokeWidth={1.6} aria-hidden />
+                          </span>
+                          <span style={lift(25)}>
+                            <span className="block font-display text-xl font-semibold leading-tight text-foreground">{t.label}</span>
+                            <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                              {on ? "Selected" : "Choose"}
+                            </span>
+                          </span>
+                        </button>
+                      </Tilt3D>
+                    </Reveal>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="mr-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">More ways</span>
+              {more.map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => pick(t.key)}
+                  aria-pressed={type?.key === t.key}
+                  className={cn(
+                    "inline-flex min-h-[38px] items-center gap-2 rounded-sm border px-3 text-[13px] transition-colors",
+                    type?.key === t.key ? "border-[hsl(var(--gold))] text-foreground" : "border-border text-foreground/75 hover:border-[hsl(var(--gold)/0.6)]",
+                  )}
+                >
+                  <t.icon size={14} className="text-gold-ink" aria-hidden /> {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── The form ── */}
+        <section id="form" className="scroll-mt-20 bg-background py-16 sm:py-20">
+          <div className="container-main grid gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-8">
+              <AnimatePresence mode="wait">
+                {outcome ? (
+                  <motion.div
+                    key="done"
+                    initial={{ opacity: 0, rotateX: -20, transformPerspective: 900 }}
+                    animate={{ opacity: 1, rotateX: 0 }}
+                    className="border border-border bg-card p-8 text-center sm:p-14"
+                  >
+                    <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[hsl(var(--gold))] text-gold-ink">
+                      {outcome === "sent" ? <CheckCircle2 size={28} aria-hidden /> : <Mail size={26} aria-hidden />}
+                    </span>
+                    <h2 className="mt-6 font-display text-3xl font-semibold text-foreground">
+                      {outcome === "sent" ? "Received, thank you" : "Your email is ready to send"}
+                    </h2>
+                    <p className="mx-auto mt-3 max-w-md text-muted-foreground">
+                      {outcome === "sent"
+                        ? "The editors will review it and reply to you by email, usually within a few days."
+                        : "Your email app has opened with everything filled in. Press send there to complete your submission."}
+                    </p>
+                    <button type="button" onClick={() => setOutcome(null)} className="btn-outline mt-8">
+                      Send another
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key={`form-${type?.key ?? (contributing ? "c" : "g")}`}
+                    onSubmit={submit}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                    className="space-y-10 border border-border bg-card p-6 shadow-[0_40px_80px_-60px_rgba(0,0,0,0.5)] sm:p-10"
+                  >
+                    {!CAN_SEND && (
+                      <p className="border-l-2 border-[hsl(var(--gold))] bg-[hsl(var(--gold)/0.08)] px-4 py-3 text-sm text-foreground/85">
+                        Online delivery is being set up. Fill in the form and use “Copy my submission” to paste it into a message to the archive team.
+                      </p>
+                    )}
+
+                    <Step n="01" title="About you">
+                      <FieldInput f={{ name: "name", label: "Full name", kind: "text", required: true, placeholder: "Your name" }} value={values.name} set={set("name")} />
+                      <div>
+                        <Label htmlFor="f-email" required>Email</Label>
+                        <input id="f-email" type="email" required value={String(values.email ?? "")} onChange={(e) => set("email")(e.target.value)} placeholder="you@example.com" className={inputCls} />
+                      </div>
+                      <FieldInput f={{ name: "phone", label: "Phone / WhatsApp", kind: "text", placeholder: "Optional" }} value={values.phone} set={set("phone")} />
+                      <FieldInput f={{ name: "home", label: "Your town", kind: "select", options: HOMES }} value={values.home} set={set("home")} />
+                    </Step>
+
+                    <Step n="02" title={contributing ? (type ? `The ${type.label.toLowerCase()}` : "The record") : "Your message"}>
+                      {!contributing && (
+                        <div className="sm:col-span-2">
+                          <FieldInput f={{ name: "subject", label: "Subject", kind: "select", options: GENERAL_SUBJECTS, required: true }} value={values.subject} set={set("subject")} />
+                        </div>
+                      )}
+                      {type?.fields.map((f) => (
+                        <div key={f.name} className={cn(f.wide && "sm:col-span-2")}>
+                          <FieldInput f={f} value={values[f.name]} set={set(f.name)} />
+                        </div>
+                      ))}
+                      <div className="sm:col-span-2">
+                        <Label htmlFor="f-message" required>{contributing ? type?.messageLabel ?? "About the record" : "Message"}</Label>
+                        <textarea
+                          id="f-message"
+                          rows={7}
+                          required
+                          value={String(values.message ?? "")}
+                          onChange={(e) => set("message")(e.target.value)}
+                          placeholder={contributing ? type?.prompt ?? "What you are sharing, where it comes from and what you know about it." : "How can the editors help?"}
+                          className={cn(inputCls, "resize-y")}
+                        />
+                      </div>
+                    </Step>
+
+                    {contributing && (
+                      <Step n="03" title="Credit & consent">
+                        <div className="sm:col-span-2">
+                          <FieldInput f={{ name: "credit", label: "How should we credit you?", kind: "chips", options: ["By my name", "Keep me anonymous"] }} value={values.credit} set={(v) => set("credit")(Array.isArray(v) ? v.slice(-1) : v)} />
+                        </div>
+                        <div className="sm:col-span-2">
+                          <FieldInput
+                            f={{ name: "reviewConsent", label: "I understand the editors may verify this with families, palaces or documents, and edit it for publication.", kind: "check", required: true }}
+                            value={values.reviewConsent}
+                            set={set("reviewConsent")}
+                          />
+                        </div>
+                      </Step>
+                    )}
+
+                    <div className="flex flex-col-reverse gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="text-xs text-muted-foreground">Fields marked <span className="text-gold-ink">*</span> are required.</p>
+                      <button type="submit" disabled={busy} className="btn-primary disabled:cursor-not-allowed disabled:opacity-60">
+                        {busy ? (
+                          <>
+                            <motion.span animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }} className="h-4 w-4 rounded-full border-2 border-royal/30 border-t-royal" />
+                            Sending…
+                          </>
+                        ) : CAN_SEND ? (
+                          <>
+                            <Send size={15} aria-hidden /> {contributing ? "Send to the archive" : "Send message"}
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={15} aria-hidden /> Copy my submission
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </motion.form>
+                )}
+              </AnimatePresence>
             </div>
 
-            {/* Right — message form */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-card rounded-3xl border border-border shadow-elevated p-6 sm:p-8"
-            >
-              <div className="mb-6">
-                <h3 className="font-display font-black text-xl sm:text-2xl text-primary mb-1">Send Us a Message</h3>
-                <p className="text-sm text-muted-foreground">Fill in the form and we'll get back to you as soon as possible.</p>
+            {/* ── Aside ── */}
+            <aside className="lg:col-span-4">
+              <div className="space-y-10 lg:sticky lg:top-28">
+                <Reveal>
+                  <p className="label-accent">What happens next</p>
+                  <ol className="relative mt-2 space-y-7 border-l border-border pl-7">
+                    {[
+                      ["Reviewed", "An editor reads every submission and replies by email."],
+                      ["Verified", "Where possible, it is checked with the families, palaces or documents concerned."],
+                      ["Published", "It joins the public archive, credited as you choose."],
+                    ].map(([t, d], i) => (
+                      <li key={t} className="relative">
+                        <span className="absolute -left-[37px] top-0 flex h-5 w-5 items-center justify-center rounded-full border border-[hsl(var(--gold))] bg-background text-[10px] font-semibold text-gold-ink">
+                          {i + 1}
+                        </span>
+                        <p className="font-display text-lg font-semibold text-foreground">{t}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{d}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </Reveal>
+
+                {type && (
+                  <Reveal delay={0.05} className="border border-border bg-surface p-6">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-ink">Tips for {type.label.toLowerCase()}</p>
+                    <ul className="mt-4 space-y-3">
+                      {type.tips.map((tip) => (
+                        <li key={tip} className="flex gap-3 text-sm leading-relaxed text-foreground/85">
+                          <Check size={15} className="mt-0.5 shrink-0 text-gold-ink" aria-hidden /> {tip}
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                )}
+
+                <Reveal delay={0.1}>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">The archive</p>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/85">{SITE_CONTACT.address}</p>
+                  {SITE_CONTACT.email && (
+                    <a href={`mailto:${SITE_CONTACT.email}`} className="link-gold mt-3 text-foreground">
+                      {SITE_CONTACT.email}
+                    </a>
+                  )}
+                  {SITE_CONTACT.whatsapp && (
+                    <a href={`https://wa.me/${SITE_CONTACT.whatsapp.replace(/\D/g, "")}`} className="link-gold mt-3 block text-foreground">
+                      WhatsApp
+                    </a>
+                  )}
+                  <Link to="/contribute" className="link-gold mt-6 text-foreground">
+                    Ways to contribute <ArrowRight size={13} aria-hidden />
+                  </Link>
+                </Reveal>
               </div>
-              <MessageForm />
-            </motion.div>
+            </aside>
           </div>
-        </div>
-      </section>
-
-      {/* Contribute CTA */}
-      <section className="section-padding bg-primary">
-        <div className="container-main">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-2xl mx-auto text-center"
-          >
-            <span className="label-accent text-accent/80">Help Build the Archive</span>
-            <h2 className="font-display font-black text-white text-3xl sm:text-4xl mb-4 mt-2">
-              Have a Photo, Correction or Story to Share?
-            </h2>
-            <p className="text-white/70 text-sm sm:text-base mb-7 max-w-lg mx-auto">
-              This archive grows through the people who know Ijebu-Igbo best. Old photographs,
-              family histories and corrections are always welcome.
-            </p>
-            <Link
-              to="/royal/institutions"
-              className="inline-flex items-center gap-2 bg-accent text-primary font-bold px-7 py-3.5 rounded-xl hover:brightness-110 transition-all shadow-lg text-sm sm:text-base"
-            >
-              Explore the Archive
-              <ArrowRight size={15} />
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
+        </section>
       </main>
       <Footer />
     </div>
