@@ -42,7 +42,7 @@ export default function KingProfile() {
     return BLOG_POSTS.filter((p) => `${p.title} ${p.excerpt}`.toLowerCase().includes(surname) || p.category === "Kingship & History").slice(0, 4);
   }, [king]);
 
-  const lightbox = useLightbox(photos);
+  const lightbox = useLightbox();
 
   if (!king) {
     return (
@@ -147,6 +147,7 @@ export default function KingProfile() {
                 <div className="relative">
                 <span aria-hidden className="absolute -right-3 -top-3 bottom-3 left-3 hidden border sm:block border-[hsl(var(--gold)/0.5)] sm:-right-5 sm:-top-5" />
                 <button
+                  data-page-photo
                   type="button"
                   onClick={() => lightbox.open(active)}
                   className="relative block aspect-square w-full overflow-hidden bg-white/5 sm:aspect-[4/5]"
@@ -319,7 +320,7 @@ export default function KingProfile() {
         </section>
       </main>
 
-      <Lightbox images={photos} index={lightbox.index} direction={lightbox.direction} onClose={lightbox.close} onPrev={lightbox.prev} onNext={lightbox.next} />
+      <Lightbox images={photos} index={lightbox.index} onClose={lightbox.close} />
       <Footer />
       <BackToTop />
     </div>

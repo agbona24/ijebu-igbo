@@ -38,7 +38,7 @@ export default function ObaProfilePage() {
     }).slice(0, 4);
   }, [oba]);
 
-  const lightbox = useLightbox(photos);
+  const lightbox = useLightbox();
 
   if (!oba) return <NotFound />;
 
@@ -284,7 +284,7 @@ export default function ObaProfilePage() {
         </section>
       </main>
 
-      <Lightbox images={photos} index={lightbox.index} direction={lightbox.direction} onClose={lightbox.close} onPrev={lightbox.prev} onNext={lightbox.next} />
+      <Lightbox images={photos} index={lightbox.index} onClose={lightbox.close} />
       <Footer />
       <BackToTop />
     </div>

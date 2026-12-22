@@ -227,7 +227,7 @@ function PersonCard({ photo, name, title, onPhotoClick }: { photo?: string; name
 export default function JaparaKingdomPage() {
   const [ituneOpen, setItuneOpen] = useState(false);
   const [baalesOpen, setBaalesOpen] = useState(false);
-  const { index, direction, open, close, prev, next } = useLightbox(galleryImages);
+  const { index, open, close } = useLightbox();
 
   return (
     <div className="min-h-screen bg-background">
@@ -620,7 +620,7 @@ export default function JaparaKingdomPage() {
         </div>
       </section>
 
-      <Lightbox images={galleryImages} index={index} direction={direction} onClose={close} onPrev={prev} onNext={next} />
+      <Lightbox images={galleryImages} index={index} onClose={close} />
 
       <TownLandmarks town={town} />
       <Footer />

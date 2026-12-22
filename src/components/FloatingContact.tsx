@@ -20,7 +20,7 @@ export default function FloatingContact() {
   if (!contactOptions.length) return null;
 
   return (
-    <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50 flex flex-col items-end gap-3 safe-area-bottom">
+    <div className="fixed bottom-32 right-4 sm:bottom-24 sm:right-6 z-50 flex flex-col items-end gap-3 safe-area-bottom">
       {/* Contact options */}
       <AnimatePresence>
         {isOpen && (

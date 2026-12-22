@@ -87,7 +87,7 @@ export default function PageHero({ eyebrow, title, intro, crumbs, image, backdro
               transition={{ duration: 1.3, delay: 0.15, ease: EASE }}
             >
               <span aria-hidden className="absolute -right-3 -top-3 bottom-3 left-3 hidden border sm:block border-[hsl(var(--gold)/0.5)] sm:-right-4 sm:-top-4" />
-              <div className="relative aspect-[16/11] overflow-hidden bg-white/5 sm:aspect-[4/3] lg:aspect-[4/5]">
+              <div data-page-photo className="relative aspect-[16/11] overflow-hidden bg-white/5 sm:aspect-[4/3] lg:aspect-[4/5]">
                 <Img src={image.src} alt={image.alt} position={image.position} crop={image.crop} eager />
               </div>
               {image.caption && (

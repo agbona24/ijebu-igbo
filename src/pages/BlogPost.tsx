@@ -106,7 +106,7 @@ export default function BlogPost() {
           </header>
 
           <figure className="container-main mt-5 sm:mt-16">
-            <div className="mx-auto aspect-[16/9] max-w-6xl overflow-hidden bg-surface">
+            <div data-page-photo className="mx-auto aspect-[16/9] max-w-6xl overflow-hidden bg-surface">
               <Img src={post.image} alt={post.title} position="50% 25%" eager />
             </div>
           </figure>
