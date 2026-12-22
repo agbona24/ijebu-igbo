@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/site/primitives";
+import { CountUp } from "@/components/site/cinema";
 import { TOTAL_BAALES, TOWNS } from "@/data/towns";
 import { BLOG_POSTS } from "@/data/blogPosts";
 
@@ -11,10 +13,71 @@ const FIGURES = [
   { value: `${BLOG_POSTS.length}`, label: "Library articles", note: "and growing" },
 ];
 
+/**
+ * The kingdom as an orrery: the seven towns circle the Orimolusi's crown on a
+ * tilted 3D ring. Decorative (the towns are listed in full elsewhere).
+ */
+function KingdomOrbit() {
+  const reduce = useReducedMotion();
+  const step = 360 / TOWNS.length;
+  return (
+    <div
+      aria-hidden
+      className="relative mx-auto aspect-square w-full max-w-[420px] [--r:140px] sm:[--r:178px]"
+      style={{ perspective: 900 }}
+    >
+      <div className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle,hsl(var(--gold)/0.28)_0%,transparent_68%)] blur-2xl" />
+      {/* Gilded rings */}
+      <div className="absolute inset-0 [transform-style:preserve-3d]" style={{ transform: "rotateX(74deg)" }}>
+        <motion.div
+          className="absolute inset-[4%] rounded-full border border-[hsl(var(--gold)/0.45)]"
+          animate={reduce ? undefined : { rotate: 360 }}
+          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+        >
+          <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[hsl(var(--gold))] shadow-[0_0_12px_hsl(var(--gold))]" />
+        </motion.div>
+        <div className="absolute inset-[22%] rounded-full border border-dashed border-[hsl(var(--gold)/0.3)]" />
+      </div>
+      {/* The crown */}
+      <motion.div
+        className="absolute inset-0 flex items-center justify-center"
+        animate={reduce ? undefined : { y: [0, -8, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <div className="flex h-24 w-24 items-center justify-center rounded-full bg-royal shadow-[0_25px_50px_-18px_rgba(0,0,0,0.6),inset_0_0_0_1px_hsl(var(--gold)/0.5)] sm:h-28 sm:w-28">
+          <svg viewBox="0 0 24 24" className="h-11 w-11 text-[hsl(var(--gold))] drop-shadow-[0_0_10px_hsl(var(--gold)/0.6)] sm:h-12 sm:w-12" fill="currentColor">
+            <path d="M3 18.5h18l-1.6-9.2-4.4 3.6L12 5.5 9 12.9 4.6 9.3 3 18.5Z" />
+            <circle cx="12" cy="4.2" r="1.3" /><circle cx="3.6" cy="8" r="1.1" /><circle cx="20.4" cy="8" r="1.1" />
+            <rect x="3" y="19.5" width="18" height="1.6" rx=".5" />
+          </svg>
+        </div>
+      </motion.div>
+      {/* The seven towns, orbiting */}
+      <div className="absolute left-1/2 top-1/2 h-0 w-0 [transform-style:preserve-3d]" style={{ transform: "rotateX(-14deg)" }}>
+        <motion.div
+          className="absolute left-0 top-0 h-0 w-0 [transform-style:preserve-3d]"
+          animate={reduce ? undefined : { rotateY: 360 }}
+          transition={{ duration: 42, repeat: Infinity, ease: "linear" }}
+        >
+          {TOWNS.map((t, i) => (
+            <span
+              key={t.key}
+              className="absolute left-0 top-0 flex origin-top-left items-center gap-2 whitespace-nowrap border border-[hsl(var(--gold)/0.45)] bg-royal/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory shadow-lg [backface-visibility:hidden] sm:text-[11px]"
+              style={{ transform: `rotateY(${i * step}deg) translateZ(var(--r)) translate(-50%, -50%)` }}
+            >
+              <span className="text-gold-light">{t.numeral}</span> {t.name}
+            </span>
+          ))}
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
 /** Opening statement after the hero: what Ijebu-Igbo is, in one breath. */
 export default function KingdomIntro() {
   return (
-    <section aria-labelledby="intro-title" className="section-padding bg-background">
+    <section aria-labelledby="intro-title" className="section-padding overflow-x-clip bg-background">
       <div className="container-main">
         <div className="grid gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-4">
@@ -22,6 +85,9 @@ export default function KingdomIntro() {
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
               A Yoruba kingdom in Ijebu-North Local Government Area of Ogun State, South-West Nigeria.
             </p>
+            <div className="-mb-14 -mt-12 sm:mb-0 sm:mt-10 lg:mt-14">
+              <KingdomOrbit />
+            </div>
           </Reveal>
 
           <div className="lg:col-span-8">
@@ -60,8 +126,8 @@ export default function KingdomIntro() {
               >
                 <dt className="sr-only">{f.label}</dt>
                 <dd>
-                  <span className="block font-display text-[clamp(2.25rem,1.6rem+2.5vw,4.25rem)] font-medium leading-none text-foreground tabular-nums">
-                    {f.value}
+                  <span className="block font-num text-[clamp(2.25rem,1.6rem+2.5vw,4.25rem)] font-medium leading-none text-foreground tabular-nums">
+                    <CountUp value={Number(f.value)} />
                   </span>
                   <span className="mt-2 block text-[11px] sm:mt-3 font-semibold uppercase tracking-[0.22em] text-foreground">{f.label}</span>
                   <span className="mt-1 block text-sm text-muted-foreground">{f.note}</span>

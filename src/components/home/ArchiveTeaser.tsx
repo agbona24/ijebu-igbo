@@ -3,6 +3,7 @@ import { ArrowRight, Play } from "lucide-react";
 import { Img, Reveal, SectionHeader } from "@/components/site/primitives";
 import { ARCHIVE, GALLERY_CATEGORIES } from "@/data/gallery";
 import { cn } from "@/lib/utils";
+import { ScrollTilt, Tilt3D } from "@/components/site/cinema";
 
 const PICKS = [
   "/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp",
@@ -36,9 +37,11 @@ export default function ArchiveTeaser() {
           action={{ to: "/gallery", label: "Enter the archive" }}
         />
 
+        <ScrollTilt from={32}>
         <div className="grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[200px] sm:gap-4 lg:auto-rows-[220px] lg:grid-cols-4">
           {items.map((item, i) => (
             <Reveal key={item.src} delay={i * 0.06} className={cn(SLOTS[i])}>
+              <Tilt3D max={i === 0 ? 5 : 9} className="h-full shadow-[0_40px_70px_-40px_rgba(0,0,0,0.9)]">
               <Link
                 to={`/gallery?category=${encodeURIComponent(item.category)}`}
                 className="group relative block h-full overflow-hidden bg-white/5"
@@ -63,9 +66,11 @@ export default function ArchiveTeaser() {
                   </span>
                 </span>
               </Link>
+              </Tilt3D>
             </Reveal>
           ))}
         </div>
+        </ScrollTilt>
 
         <Reveal className="scrollbar-hide -mx-5 mt-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:mt-10 sm:flex-wrap sm:px-0">
           {counts.map(({ c, n }) => (

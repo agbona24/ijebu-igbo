@@ -1,10 +1,10 @@
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
+import DiscoverRing from "@/components/home/DiscoverRing";
 import CultureFestivals from "@/components/home/CultureFestivals";
 import PeopleSection from "@/components/home/PeopleSection";
 import KingdomIntro from "@/components/home/KingdomIntro";
-import TownsJourney from "@/components/home/TownsJourney";
 import OrimolusiFeature from "@/components/home/OrimolusiFeature";
 import SevenObas from "@/components/home/SevenObas";
 import HistoryJourney from "@/components/home/HistoryJourney";
@@ -59,7 +59,7 @@ const Index = () => {
       <main id="main">
         <Hero />
         <KingdomIntro />
-        <TownsJourney />
+        <DiscoverRing />
         <OrimolusiFeature />
         <SevenObas />
         <CultureFestivals />
@@ -67,7 +67,7 @@ const Index = () => {
         <PeopleSection />
         <ArchiveTeaser />
         <LibraryTeaser />
-        <ContributeSection />
+        <ContributeSection variant="feature" />
         <FAQ limit={3} />
       </main>
       <Footer />

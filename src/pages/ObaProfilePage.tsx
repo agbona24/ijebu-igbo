@@ -151,7 +151,7 @@ export default function ObaProfilePage() {
                 {oba.milestones.map((m, i) => (
                   <Reveal key={i} delay={(i % 3) * 0.06}>
                     <li className="grid h-full grid-cols-[6.5rem_1fr] items-baseline gap-3 border-b border-foreground/15 py-3.5 sm:block sm:py-7 sm:pr-6">
-                      <p className="font-display text-lg italic text-gold-ink sm:text-3xl tabular-nums">{m.year}</p>
+                      <p className="font-num text-lg text-gold-ink sm:text-3xl tabular-nums">{m.year}</p>
                       <p className="text-[15px] leading-snug sm:mt-2 sm:leading-relaxed text-foreground/80">{m.event}</p>
                     </li>
                   </Reveal>
@@ -197,7 +197,7 @@ export default function ObaProfilePage() {
                   <tbody>
                     {oba.pastRulers.map((r) => (
                       <tr key={r.no} className={`border-b border-white/10 align-top ${r.current ? "text-gold-light" : "text-white/80"}`}>
-                        <td className="py-4 pr-4 font-display text-lg tabular-nums">{r.no}</td>
+                        <td className="py-4 pr-4 font-num text-lg tabular-nums">{r.no}</td>
                         <td className="py-4 pr-4">{r.title}</td>
                         <td className="py-4 pr-4 font-display text-lg text-ivory">{r.name}</td>
                         <td className="py-4 pr-4 text-white/60">{r.house ?? r.note ?? "—"}</td>

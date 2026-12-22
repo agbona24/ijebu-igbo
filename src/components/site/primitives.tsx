@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useScroll, useTransform, type HTMLMotionProps } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useTransform, type HTMLMotionProps } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -18,8 +18,8 @@ export function Reveal({
   const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduce ? false : { opacity: 0, y, rotateX: 10, transformPerspective: 1000 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, transformPerspective: 1000 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.8, delay, ease: EASE }}
       className={className}
@@ -160,24 +160,28 @@ export function ImageReveal({
 }) {
   const reduce = useReducedMotion();
   const hidden = from === "left" ? "inset(0 100% 0 0)" : "inset(100% 0 0 0)";
+  // Observe an unclipped wrapper: a fully clipped element can fail to report
+  // as in view, which left the image hidden for good.
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
   return (
+    <div ref={ref} className={className}>
     <motion.div
-      className={cn("overflow-hidden", className)}
+      className="h-full w-full overflow-hidden"
       initial={reduce ? false : { clipPath: hidden }}
-      whileInView={{ clipPath: "inset(0 0% 0% 0)" }}
-      viewport={{ once: true, margin: "-80px" }}
+      animate={inView ? { clipPath: "inset(0 0% 0% 0)" } : undefined}
       transition={{ duration: 1.3, delay, ease: EASE }}
     >
       <motion.div
         className="h-full w-full"
         initial={reduce ? false : { scale: 1.18 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, margin: "-80px" }}
+        animate={inView ? { scale: 1 } : undefined}
         transition={{ duration: 1.8, delay, ease: EASE }}
       >
         {children}
       </motion.div>
     </motion.div>
+    </div>
   );
 }
 

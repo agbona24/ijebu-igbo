@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Img, Reveal, SectionHeader } from "@/components/site/primitives";
 import { BLOG_POSTS } from "@/data/blogPosts";
+import { Tilt3D } from "@/components/site/cinema";
 
 const FEATURED = "who-is-the-orimolusi-of-ijebu-igbo";
 const LIST = [
@@ -32,9 +33,11 @@ export default function LibraryTeaser() {
           {/* Lead */}
           <Reveal className="lg:col-span-7">
             <article className="group">
+              <Tilt3D max={6} className="shadow-[0_40px_70px_-40px_rgba(0,0,0,0.5)]">
               <Link to={`/library/${lead.slug}`} tabIndex={-1} aria-hidden className="block aspect-[16/10] overflow-hidden bg-surface">
                 <Img src={lead.image} alt="" position="50% 25%" className="transition-transform duration-1000 group-hover:scale-[1.03]" />
               </Link>
+              </Tilt3D>
               <p className="mt-4 text-[11px] sm:mt-6 font-semibold uppercase tracking-[0.22em] text-gold-ink">{lead.category}</p>
               <h3 className="mt-2 font-display text-[1.6rem] sm:mt-3 font-semibold leading-[1.08] text-foreground sm:text-[2.6rem]">
                 <Link to={`/library/${lead.slug}`} className="hover:text-gold-ink transition-colors">{lead.title}</Link>
@@ -50,7 +53,7 @@ export default function LibraryTeaser() {
                 <Reveal key={p.slug} delay={i * 0.06}>
                   <li className="border-b border-foreground/15">
                     <Link to={`/library/${p.slug}`} className="group grid grid-cols-[2.25rem_1fr] gap-3 py-4 sm:py-6">
-                      <span className="font-display text-xl italic text-gold-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-num text-xl text-gold-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                       <span>
                         <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">{p.category}</span>
                         <span className="mt-1.5 block font-display text-[1.15rem] sm:text-[1.35rem] font-semibold leading-snug text-foreground group-hover:text-gold-ink">

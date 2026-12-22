@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpenCheck, Camera, FileText, HandHeart, Mic } from "lucide-react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Reveal } from "@/components/site/primitives";
 import { keepNames } from "@/lib/keepNames";
+import { cn } from "@/lib/utils";
 
 export const CONTRIBUTION_WAYS = [
   {
@@ -36,6 +39,51 @@ export const CONTRIBUTION_WAYS = [
   },
 ] as const;
 
+/** Archival prints that fan out in 3D as the section scrolls into view. */
+const PRINTS = [
+  { src: "/images/oba-adeboye-2.webp", caption: "Royal portrait", pos: "50% 20%", r: -14, x: -150, z: -40, gray: true },
+  { src: "/images/atikori/oke-oyinbo-colonial-office.webp", caption: "Oke-Oyinbo", pos: "50% 50%", r: 10, x: 150, z: -20, gray: true },
+  { src: "/images/oke-sopen/iledi-osugbo-ibile.webp", caption: "Iledi Osugbo", pos: "50% 50%", r: -3, x: 0, z: 40, gray: false },
+] as const;
+
+function Print({ print, p }: { print: (typeof PRINTS)[number]; p: MotionValue<number> }) {
+  const x = useTransform(p, [0, 1], [0, print.x * 0.75]);
+  const rotateZ = useTransform(p, [0, 1], [0, print.r]);
+  const rotateY = useTransform(p, [0, 1], [0, print.x > 0 ? -18 : print.x < 0 ? 18 : 0]);
+  return (
+    <motion.figure
+      style={{ x, rotateZ, rotateY, z: print.z }}
+      className="absolute left-1/2 top-1/2 -ml-[105px] -mt-[150px] w-[210px] bg-ivory p-2.5 pb-8 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]"
+    >
+      <img
+        src={print.src}
+        alt=""
+        loading="lazy"
+        style={{ objectPosition: print.pos }}
+        className={`aspect-[4/5] w-full object-cover ${print.gray ? "grayscale sepia-[.35]" : ""}`}
+      />
+      <figcaption className="absolute inset-x-0 bottom-2 text-center font-display text-sm italic text-royal/80">{print.caption}</figcaption>
+    </motion.figure>
+  );
+}
+
+function PrintStack() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center 45%"] });
+  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
+  const fanned = useTransform(p, (v) => (reduce ? 1 : v));
+  return (
+    <div ref={ref} aria-hidden className="relative mx-auto mt-14 hidden h-[340px] max-w-[520px] lg:block" style={{ perspective: 1200 }}>
+      <div className="absolute inset-0 [transform-style:preserve-3d]" style={{ transform: "rotateX(14deg)" }}>
+        {PRINTS.map((pr) => (
+          <Print key={pr.src} print={pr} p={fanned} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Community heritage contribution.
  *
@@ -43,8 +91,10 @@ export const CONTRIBUTION_WAYS = [
  *   it, so it stays short; the full list of ways to help lives on /contribute.
  * - `list`: the five ways to contribute, each with its own link (the
  *   Contribute page only).
+ * - `feature`: the homepage version, with the fanned archive prints. Phones
+ *   show just the message and buttons.
  */
-export default function ContributeSection({ variant = "band" }: { variant?: "band" | "list" }) {
+export default function ContributeSection({ variant = "band" }: { variant?: "band" | "list" | "feature" }) {
   if (variant === "band") {
     return (
       <section aria-labelledby="contribute-title" className="grain relative bg-brown text-ivory">
@@ -71,6 +121,7 @@ export default function ContributeSection({ variant = "band" }: { variant?: "ban
     );
   }
 
+  const feature = variant === "feature";
   return (
     <section aria-labelledby="contribute-title" className="grain relative bg-brown text-ivory">
       <div className="container-main relative z-10 section-padding">
@@ -78,14 +129,27 @@ export default function ContributeSection({ variant = "band" }: { variant?: "ban
           <Reveal className="on-dark lg:col-span-5">
             <p className="label-accent">Preserve the Record</p>
             <h2 id="contribute-title" className="heading-section text-ivory">
-              Five ways to help
+              {feature ? keepNames("Help write the history of Ijebu-Igbo") : "Five ways to help"}
             </h2>
             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/70">
-              Choose what you hold. Each link opens the contact form with the right topic already set.
+              {feature
+                ? "Photographs, oral histories, documents and corrections from the community. Every submission is reviewed before it joins the archive."
+                : "Choose what you hold. Each link opens the contact form with the right topic already set."}
             </p>
+            {feature && (
+              <div className="mt-6 flex flex-col gap-4 sm:mt-10 sm:flex-row sm:items-center sm:gap-8">
+                <Link to="/contribute" className="btn-primary">
+                  How to contribute <ArrowRight size={15} aria-hidden />
+                </Link>
+                <Link to="/contact?topic=contribution" className="link-gold self-start py-2 text-ivory hover:text-gold-light sm:self-auto">
+                  Send a record
+                </Link>
+              </div>
+            )}
+            {feature && <PrintStack />}
           </Reveal>
 
-          <ol className="lg:col-span-7 border-t border-white/15">
+          <ol className={cn("border-t border-white/15 lg:col-span-7", feature && "hidden sm:block")}>
             {CONTRIBUTION_WAYS.map((w, i) => (
               <Reveal key={w.key} delay={i * 0.06}>
                 <li className="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-white/15 py-5 sm:grid-cols-[3.5rem_1fr]">

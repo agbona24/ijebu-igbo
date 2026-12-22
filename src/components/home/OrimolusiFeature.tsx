@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Quote } from "lucide-react";
-import { Img, ImageReveal, ParallaxFrame, Reveal } from "@/components/site/primitives";
+import { Img, ParallaxFrame, Reveal } from "@/components/site/primitives";
 import { keepNames } from "@/lib/keepNames";
 import { useSanityKings } from "@/hooks/useSanityKings";
+import { Tilt3D, lift } from "@/components/site/cinema";
 
 /**
  * The Orimolusi institution — an editorial feature in royal black.
@@ -15,11 +16,12 @@ export default function OrimolusiFeature() {
 
   return (
     <section aria-labelledby="orimolusi-title" className="grain relative overflow-hidden bg-royal text-ivory">
-      <div className="container-main relative z-10 section-padding max-sm:pt-4">
-        <div className="grid gap-10 sm:gap-14 lg:grid-cols-12 lg:gap-12">
+      <div className="container-main relative z-10 section-padding">
+        <div className="grid items-start gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Visual: the palace, with the reigning Orimolusi */}
-          <Reveal className="relative lg:col-span-6">
-            <ImageReveal className="aspect-[4/3] lg:aspect-[5/6]">
+          <Reveal className="relative pb-10 lg:sticky lg:top-28 lg:col-span-5">
+            <Tilt3D max={8}>
+            <div className="aspect-[4/3] overflow-hidden lg:aspect-[4/5]">
             <figure className="relative h-full overflow-hidden">
               <ParallaxFrame className="h-full" range={6}>
               <Img
@@ -35,11 +37,12 @@ export default function OrimolusiFeature() {
                 Aafin Orimolusi — the palace
               </figcaption>
             </figure>
-            </ImageReveal>
+            </div>
             {reigning && (
               <Link
                 to={`/royal/orimolusi/${reigning.slug}`}
                 className="group absolute -bottom-10 right-4 w-[44%] max-w-[230px] border-[6px] border-ivory bg-ivory shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] sm:right-8 lg:-right-8"
+                style={lift(70)}
               >
                 <div className="aspect-[4/5] overflow-hidden">
                   <Img
@@ -52,21 +55,22 @@ export default function OrimolusiFeature() {
                 <p className="px-2 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-royal">Reigning Orimolusi</p>
               </Link>
             )}
+            </Tilt3D>
           </Reveal>
 
           {/* Editorial text */}
-          <div className="on-dark lg:col-span-6 lg:pl-8 pt-6 lg:pt-0">
+          <div className="on-dark lg:col-span-7 lg:pl-4">
             <Reveal>
               <p className="label-accent">The Royal Institution</p>
               <h2 id="orimolusi-title" className="heading-section text-ivory">
                 {keepNames("The Orimolusi of Ijebu-Igbo")}
               </h2>
-              <p className="mt-3 font-display text-lg sm:mt-6 italic leading-snug text-gold-light sm:text-2xl">
+              <p className="mt-3 font-display text-lg sm:mt-4 italic leading-snug text-gold-light sm:text-2xl">
                 “Ori Lomo Olusi” — only God knows who will prosper.
               </p>
             </Reveal>
 
-            <Reveal delay={0.1} className="mt-5 space-y-4 sm:mt-8 sm:space-y-5 text-[15px] leading-relaxed text-white/70 sm:text-base">
+            <Reveal delay={0.1} className="mt-5 space-y-4 sm:mt-6 text-[15px] leading-relaxed text-white/70 sm:text-base">
               <p>
                 The Orimolusi is the first-class, paramount ruler of Ijebu-Igbo, presiding over seven Town Obas. The
                 title traces back to Onayelu, a prince of Ijebu-Ode, installed at Oke-Tako by Ogunelegi, Princess
@@ -80,7 +84,7 @@ export default function OrimolusiFeature() {
 
             {reigning?.quote && (
               <Reveal delay={0.15}>
-                <blockquote className="mt-7 border-l sm:mt-10 border-accent pl-5 sm:pl-6">
+                <blockquote className="mt-7 border-l border-accent pl-5 sm:pl-6">
                   <Quote size={18} className="mb-3 text-gold" aria-hidden />
                   <p className="font-display text-xl leading-snug text-ivory sm:text-2xl">“{reigning.quote}”</p>
                   <footer className="mt-3 text-xs uppercase tracking-[0.2em] text-white/50">— {reigning.name}</footer>
@@ -91,12 +95,12 @@ export default function OrimolusiFeature() {
             {/* Lineage */}
             <Reveal delay={0.2} className="mt-8">
               <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-white/50">The documented lineage</h3>
-              <ol className="mt-4 border-t border-white/10">
+              <ol className="mt-3 border-t border-white/10">
                 {lineage.map((k) => (
                   <li key={k.slug} className="border-b border-white/10">
                     <Link
                       to={`/royal/orimolusi/${k.slug}`}
-                      className="group flex items-center justify-between gap-4 py-3 sm:py-4"
+                      className="group flex items-center justify-between gap-4 py-3"
                     >
                       <span>
                         <span className="block font-display text-lg text-ivory sm:text-xl transition-colors group-hover:text-gold-light">
@@ -108,13 +112,13 @@ export default function OrimolusiFeature() {
                     </Link>
                   </li>
                 ))}
-                <li className="border-b border-white/10 py-4 text-sm text-white/45">
+                <li className="border-b border-white/10 py-3 text-sm text-white/45">
                   1994 – 2022 · The throne stood vacant for twenty-eight years.
                 </li>
               </ol>
             </Reveal>
 
-            <Reveal delay={0.25} className="mt-7 flex flex-col sm:mt-10 gap-4 sm:flex-row sm:items-center sm:gap-8">
+            <Reveal delay={0.25} className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
               {reigning && (
                 <Link to={`/royal/orimolusi/${reigning.slug}`} className="btn-primary">
                   The Orimolusi's profile <ArrowRight size={15} aria-hidden />

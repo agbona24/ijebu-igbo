@@ -2,11 +2,13 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Img, Reveal, SectionHeader } from "@/components/site/primitives";
 import { TOWN_OBAS } from "@/data/towns";
+import { Tilt3D, lift } from "@/components/site/cinema";
 
 /** Royal profile cards with one consistent portrait treatment. */
 export function ObaCard({ oba }: { oba: (typeof TOWN_OBAS)[number] }) {
   return (
     <article className="group flex h-full flex-col">
+      <Tilt3D max={9} className="shadow-[0_30px_60px_-35px_rgba(0,0,0,0.55)]">
       <Link to={`/royal/obas/${oba.slug}`} tabIndex={-1} aria-hidden className="relative block aspect-[3/4] overflow-hidden bg-surface">
         <Img
           src={oba.portrait}
@@ -16,11 +18,16 @@ export function ObaCard({ oba }: { oba: (typeof TOWN_OBAS)[number] }) {
           className="transition-transform duration-[1.2s] ease-weighted group-hover:scale-[1.05]"
         />
         <div className="absolute inset-0 ring-1 ring-inset ring-black/5" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
-        <span className="absolute bottom-3 left-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/90">
-          {oba.town.name}
-        </span>
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" />
       </Link>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute bottom-3 left-3 sm:left-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/95 [text-shadow:0_2px_10px_rgba(0,0,0,0.6)]"
+        style={lift(40)}
+      >
+        {oba.town.name}
+      </span>
+      </Tilt3D>
       <div className="flex flex-1 flex-col pt-3 sm:pt-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-ink">The {oba.title}</p>
         <h3 className="mt-1 font-display text-[1.1rem] sm:mt-2 sm:text-[1.45rem] font-semibold leading-[1.1] text-foreground">

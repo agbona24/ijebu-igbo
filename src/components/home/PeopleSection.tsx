@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Plus } from "lucide-react";
 import { PEOPLE_SHELVES, posts } from "@/data/topics";
 import { Img, Reveal, SectionHeader } from "@/components/site/primitives";
+import { Tilt3D } from "@/components/site/cinema";
 
 /** Home: the people of the seven towns, with a standing invitation to add notable figures. */
 export default function PeopleSection() {
@@ -23,11 +24,13 @@ export default function PeopleSection() {
               <li key={s.id}>
                 <Reveal delay={0.05 * i} className="h-full">
                   <Link to={`/people#${s.id}`} className="group flex h-full flex-col">
+                    <Tilt3D max={9} className="shadow-[0_30px_60px_-35px_rgba(0,0,0,0.5)]">
                     <div className="aspect-[4/3] overflow-hidden bg-surface">
                       {lead && (
                         <Img src={lead.image} alt="" className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.05]" />
                       )}
                     </div>
+                    </Tilt3D>
                     <p className="mt-3 text-[10px] sm:mt-4 font-semibold uppercase tracking-[0.26em] text-gold-ink">{s.eyebrow}</p>
                     <h3 className="mt-1.5 font-display text-lg font-semibold sm:text-[1.35rem] leading-tight text-foreground group-hover:text-gold-ink">{s.title}</h3>
                     <p className="mt-2 hidden text-sm leading-relaxed text-muted-foreground sm:block">{s.intro}</p>

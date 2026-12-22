@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { CULTURE_SHELVES, posts } from "@/data/topics";
 import { Img, Reveal } from "@/components/site/primitives";
+import { Tilt3D, lift } from "@/components/site/cinema";
 
 /** Home: the living culture, led by Ojude Oba, with a door into each shelf of /culture. */
 export default function CultureFestivals() {
@@ -23,8 +24,9 @@ export default function CultureFestivals() {
         <div className="mt-6 grid gap-5 sm:mt-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Feature: Ojude Oba */}
           <Reveal className="lg:col-span-5">
-            <Link to="/heritage/culture#festivals" className="group relative block overflow-hidden bg-charcoal">
-              <div className="aspect-square sm:aspect-[16/11] lg:aspect-[4/5]">
+            <Tilt3D max={8} className="shadow-[0_50px_90px_-40px_rgba(0,0,0,0.85)]">
+            <Link to="/heritage/culture#festivals" className="group relative block bg-charcoal [transform-style:preserve-3d]">
+              <div className="aspect-square overflow-hidden sm:aspect-[16/11] lg:aspect-[4/5]">
                 <Img
                   src="/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp"
                   alt="A horse presented to Kabiyesi during Ojude Oba 2026"
@@ -33,10 +35,10 @@ export default function CultureFestivals() {
                 />
               </div>
               <span className="absolute inset-0 bg-gradient-to-t from-royal via-royal/30 to-transparent" aria-hidden />
-              <span className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-black/30 backdrop-blur-sm">
+              <span style={lift(80)} className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-black/30 shadow-[0_15px_30px_-10px_rgba(0,0,0,0.7)]">
                 <Play size={17} className="ml-0.5 fill-white text-white" aria-hidden />
               </span>
-              <span className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+              <span style={lift(55)} className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-light">Festival · 2026</span>
                 <span className="mt-2 block font-display text-[2rem] font-semibold leading-tight text-ivory sm:text-[2.4rem]">Ojude Oba</span>
                 <span className="mt-2 block max-w-sm text-sm leading-relaxed text-white/70">
@@ -47,6 +49,7 @@ export default function CultureFestivals() {
                 </span>
               </span>
             </Link>
+            </Tilt3D>
           </Reveal>
 
           {/* Shelves */}
@@ -55,7 +58,7 @@ export default function CultureFestivals() {
               const count = posts(s.slugs).length;
               return (
                 <li key={s.id}>
-                  <Link to={`/heritage/culture#${s.id}`} className="group grid grid-cols-[1.75rem_1fr_auto] items-start gap-3 py-4 sm:grid-cols-[2.5rem_1fr_auto] sm:gap-4 sm:py-7">
+                  <Link to={`/heritage/culture#${s.id}`} className="group grid grid-cols-[1.75rem_1fr_auto] items-start gap-3 py-4 transition-transform duration-500 ease-weighted hover:translate-x-2 sm:grid-cols-[2.5rem_1fr_auto] sm:gap-4 sm:py-7">
                     <span className="pt-1 text-[11px] font-semibold tracking-[0.2em] text-gold-light">{String(i + 1).padStart(2, "0")}</span>
                     <span>
                       <span className="block text-[10px] font-semibold uppercase tracking-[0.26em] text-white/45">
