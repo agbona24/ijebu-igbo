@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, CheckCircle2, ChevronRight, Copy, Mail, MapPin, Send, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronRight, Copy, Mail, MessageCircle, MapPin, Send, ShieldCheck } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import { EASE, Reveal } from "@/components/site/primitives";
 import { Tilt3D, lift } from "@/components/site/cinema";
 import { CONTRIBUTION_TYPES, findType, type ContributionType, type Field } from "@/data/contributions";
-import { SITE_CONTACT, SUBMISSIONS_ENDPOINT } from "@/config/site";
+import { SITE_CONTACT, SUBMISSIONS_ENDPOINT, whatsappLink } from "@/config/site";
 import { TOWNS } from "@/data/towns";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
  *
  * Built on theme tokens only, so it reads the same in light and dark mode.
  * Delivery is honest: it posts to SUBMISSIONS_ENDPOINT when one is set,
- * otherwise opens the visitor's email app, otherwise offers to copy the
+ * otherwise opens WhatsApp or the visitor's email app, otherwise offers to copy the
  * submission. It never claims to have sent something it has not.
  */
 
@@ -29,7 +29,7 @@ const GENERAL_SUBJECTS = ["A question about the archive", "Partnership or sponso
 const HOMES = [...TOWNS.map((t) => t.name), "Elsewhere in Nigeria", "Diaspora"];
 
 type Values = Record<string, string | boolean | string[]>;
-type Outcome = "sent" | "mail" | null;
+type Outcome = "sent" | "mail" | "whatsapp" | null;
 
 /* ── Delivery ─────────────────────────────────────────────────────────── */
 
@@ -40,7 +40,9 @@ function compose(subject: string, values: Values, labels: Record<string, string>
   return `${subject}\n\n${lines.join("\n")}`;
 }
 
-async function deliver(subject: string, values: Values, labels: Record<string, string>): Promise<Outcome | "copy"> {
+const BY_WHATSAPP = !SUBMISSIONS_ENDPOINT && Boolean(SITE_CONTACT.whatsapp);
+
+async function deliver(subject: string, values: Values, labels: Record<string, string>, byEmail = false): Promise<Outcome | "copy"> {
   if (SUBMISSIONS_ENDPOINT) {
     const res = await fetch(SUBMISSIONS_ENDPOINT, {
       method: "POST",
@@ -51,6 +53,12 @@ async function deliver(subject: string, values: Values, labels: Record<string, s
     return "sent";
   }
   const body = compose(subject, values, labels);
+  if (BY_WHATSAPP && !byEmail) {
+    const url = whatsappLink(body);
+    // Where new tabs are blocked, go to WhatsApp in this one.
+    if (!window.open(url, "_blank")) window.location.href = url;
+    return "whatsapp";
+  }
   if (SITE_CONTACT.email) {
     window.location.href = `mailto:${SITE_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     return "mail";
@@ -59,7 +67,7 @@ async function deliver(subject: string, values: Values, labels: Record<string, s
   return "copy";
 }
 
-const CAN_SEND = Boolean(SUBMISSIONS_ENDPOINT || SITE_CONTACT.email);
+const CAN_SEND = Boolean(SUBMISSIONS_ENDPOINT || BY_WHATSAPP || SITE_CONTACT.email);
 
 /* ── Form controls ────────────────────────────────────────────────────── */
 
@@ -257,12 +265,13 @@ export default function ContactPage() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    const byEmail = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value === "email";
     const subject = contributing
       ? `Contribution: ${type?.label ?? "General"}${values.name ? ` from ${values.name}` : ""}`
       : `Message: ${values.subject || "General"}${values.name ? ` from ${values.name}` : ""}`;
     setBusy(true);
     try {
-      const r = await deliver(subject, { type: type?.label ?? (contributing ? "General contribution" : "Message"), ...values }, { ...labels, type: "Type" });
+      const r = await deliver(subject, { type: type?.label ?? (contributing ? "General contribution" : "Message"), ...values }, { ...labels, type: "Type" }, byEmail);
       if (r === "copy") {
         toast({ title: "Copied to your clipboard", description: "Paste it into an email or message to the archive team." });
       } else {
@@ -418,14 +427,16 @@ export default function ContactPage() {
                     className="border border-border bg-card p-8 text-center sm:p-14"
                   >
                     <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[hsl(var(--gold))] text-gold-ink">
-                      {outcome === "sent" ? <CheckCircle2 size={28} aria-hidden /> : <Mail size={26} aria-hidden />}
+                      {outcome === "sent" ? <CheckCircle2 size={28} aria-hidden /> : outcome === "whatsapp" ? <MessageCircle size={26} aria-hidden /> : <Mail size={26} aria-hidden />}
                     </span>
                     <h2 className="mt-6 font-display text-3xl font-semibold text-foreground">
-                      {outcome === "sent" ? "Received, thank you" : "Your email is ready to send"}
+                      {outcome === "sent" ? "Received, thank you" : outcome === "whatsapp" ? "Your message is ready to send" : "Your email is ready to send"}
                     </h2>
                     <p className="mx-auto mt-3 max-w-md text-muted-foreground">
                       {outcome === "sent"
                         ? "The editors will review it and reply to you by email, usually within a few days."
+                        : outcome === "whatsapp"
+                        ? "WhatsApp has opened with your message filled in. Press send there to complete it, and attach any photos or documents in the same chat."
                         : "Your email app has opened with everything filled in. Press send there to complete your submission."}
                     </p>
                     <button type="button" onClick={() => setOutcome(null)} className="btn-outline mt-8">
@@ -450,8 +461,8 @@ export default function ContactPage() {
                     <Step n="01" title="About you">
                       <FieldInput f={{ name: "name", label: "Full name", kind: "text", required: true, placeholder: "Your name" }} value={values.name} set={set("name")} />
                       <div>
-                        <Label htmlFor="f-email" required>Email</Label>
-                        <input id="f-email" type="email" required value={String(values.email ?? "")} onChange={(e) => set("email")(e.target.value)} placeholder="you@example.com" className={inputCls} />
+                        <Label htmlFor="f-email" required={!BY_WHATSAPP}>Email</Label>
+                        <input id="f-email" type="email" required={!BY_WHATSAPP} value={String(values.email ?? "")} onChange={(e) => set("email")(e.target.value)} placeholder={BY_WHATSAPP ? "Optional" : "you@example.com"} className={inputCls} />
                       </div>
                       <FieldInput f={{ name: "phone", label: "Phone / WhatsApp", kind: "text", placeholder: "Optional" }} value={values.phone} set={set("phone")} />
                       <FieldInput f={{ name: "home", label: "Your town", kind: "select", options: HOMES }} value={values.home} set={set("home")} />
@@ -499,6 +510,7 @@ export default function ContactPage() {
 
                     <div className="flex flex-col-reverse gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
                       <p className="text-xs text-muted-foreground">Fields marked <span className="text-gold-ink">*</span> are required.</p>
+                      <div className="flex flex-col gap-3 sm:flex-row-reverse sm:items-center sm:gap-6">
                       <button type="submit" disabled={busy} className="btn-primary disabled:cursor-not-allowed disabled:opacity-60">
                         {busy ? (
                           <>
@@ -507,7 +519,7 @@ export default function ContactPage() {
                           </>
                         ) : CAN_SEND ? (
                           <>
-                            <Send size={15} aria-hidden /> {contributing ? "Send to the archive" : "Send message"}
+                            <Send size={15} aria-hidden /> {BY_WHATSAPP ? "Send on WhatsApp" : contributing ? "Send to the archive" : "Send message"}
                           </>
                         ) : (
                           <>
@@ -515,6 +527,12 @@ export default function ContactPage() {
                           </>
                         )}
                       </button>
+                      {BY_WHATSAPP && SITE_CONTACT.email && (
+                        <button type="submit" value="email" disabled={busy} className="min-h-[44px] text-sm text-foreground underline underline-offset-4 hover:text-gold-ink">
+                          Send by email instead
+                        </button>
+                      )}
+                      </div>
                     </div>
                   </motion.form>
                 )}
@@ -528,7 +546,7 @@ export default function ContactPage() {
                   <p className="label-accent">What happens next</p>
                   <ol className="relative mt-2 space-y-7 border-l border-border pl-7">
                     {[
-                      ["Reviewed", "An editor reads every submission and replies by email."],
+                      ["Reviewed", `An editor reads every submission and replies ${BY_WHATSAPP ? "on WhatsApp or by email" : "by email"}.`],
                       ["Verified", "Where possible, it is checked with the families, palaces or documents concerned."],
                       ["Published", "It joins the public archive, credited as you choose."],
                     ].map(([t, d], i) => (
@@ -565,8 +583,8 @@ export default function ContactPage() {
                     </a>
                   )}
                   {SITE_CONTACT.whatsapp && (
-                    <a href={`https://wa.me/${SITE_CONTACT.whatsapp.replace(/\D/g, "")}`} className="link-gold mt-3 block text-foreground">
-                      WhatsApp
+                    <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-gold mt-3 text-foreground">
+                      WhatsApp {SITE_CONTACT.whatsapp}
                     </a>
                   )}
                   <Link to="/contribute" className="link-gold mt-6 text-foreground">

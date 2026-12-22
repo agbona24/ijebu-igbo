@@ -149,11 +149,9 @@ export default function ObaProfilePage() {
               </Reveal>
               <ol className="grid border-t border-foreground/15 sm:grid-cols-2 lg:grid-cols-3">
                 {oba.milestones.map((m, i) => (
-                  <Reveal key={i} delay={(i % 3) * 0.06}>
-                    <li className="grid h-full grid-cols-[6.5rem_1fr] items-baseline gap-3 border-b border-foreground/15 py-3.5 sm:block sm:py-7 sm:pr-6">
-                      <p className="font-num text-lg text-gold-ink sm:text-3xl tabular-nums">{m.year}</p>
-                      <p className="text-[15px] leading-snug sm:mt-2 sm:leading-relaxed text-foreground/80">{m.event}</p>
-                    </li>
+                  <Reveal as="li" key={i} delay={(i % 3) * 0.06} className="grid h-full grid-cols-[6.5rem_1fr] items-baseline gap-3 border-b border-foreground/15 py-3.5 sm:block sm:py-7 sm:pr-6">
+                    <p className="font-num text-lg text-gold-ink sm:text-3xl tabular-nums">{m.year}</p>
+                    <p className="text-[15px] leading-snug sm:mt-2 sm:leading-relaxed text-foreground/80">{m.event}</p>
                   </Reveal>
                 ))}
               </ol>

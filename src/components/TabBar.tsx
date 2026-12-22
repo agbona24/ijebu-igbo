@@ -21,15 +21,36 @@ export default function TabBar() {
   const { pathname } = useLocation();
   const [typing, setTyping] = useState(false);
 
-  // Step aside for the on-screen keyboard.
+  // Step aside for the on-screen keyboard. Coming back waits until the finger is
+  // lifted: tapping a button under the form ends typing first, and a bar that
+  // reappeared at once would sit under the finger and swallow the tap.
   useEffect(() => {
-    const onIn = (e: FocusEvent) => setTyping(isField(e.target));
-    const onOut = () => setTyping(false);
+    let timer = 0;
+    let pressed = false;
+    const later = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (!pressed && !isField(document.activeElement)) setTyping(false);
+      }, 300);
+    };
+    const onIn = (e: FocusEvent) => isField(e.target) && setTyping(true);
+    const onDown = () => (pressed = true);
+    const onUp = () => {
+      pressed = false;
+      later();
+    };
     document.addEventListener("focusin", onIn);
-    document.addEventListener("focusout", onOut);
+    document.addEventListener("focusout", later);
+    window.addEventListener("pointerdown", onDown, true);
+    window.addEventListener("pointerup", onUp, true);
+    window.addEventListener("pointercancel", onUp, true);
     return () => {
+      window.clearTimeout(timer);
       document.removeEventListener("focusin", onIn);
-      document.removeEventListener("focusout", onOut);
+      document.removeEventListener("focusout", later);
+      window.removeEventListener("pointerdown", onDown, true);
+      window.removeEventListener("pointerup", onUp, true);
+      window.removeEventListener("pointercancel", onUp, true);
     };
   }, []);
 

@@ -1,10 +1,10 @@
 import InstallApp from "@/components/InstallApp";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown, Mail, MapPin } from "lucide-react";
+import { ChevronDown, Mail, MessageCircle, MapPin } from "lucide-react";
 import { TOWNS } from "@/data/towns";
 import { findSection, navPages } from "@/lib/sitemap";
-import { NEWSLETTER_ENABLED, SITE_CONTACT, SOCIAL_LINKS } from "@/config/site";
+import { NEWSLETTER_ENABLED, SITE_CONTACT, SOCIAL_LINKS, whatsappLink } from "@/config/site";
 import { useLang } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 
@@ -123,6 +123,12 @@ export default function Footer() {
                   <Link to="/contact" className="hover:text-gold-light">Write to us</Link>
                 )}
               </li>
+              {SITE_CONTACT.whatsapp && (
+                <li className="flex gap-2">
+                  <MessageCircle size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden />
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-gold-light">WhatsApp {SITE_CONTACT.whatsapp}</a>
+                </li>
+              )}
             </ul>
             <InstallApp className="mt-5 inline-flex min-h-[44px] items-center gap-2 border border-white/20 px-4 text-sm text-ivory hover:border-accent hover:text-gold-light" />
             <div className="mt-5 sm:mt-6">

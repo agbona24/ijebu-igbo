@@ -151,22 +151,20 @@ export default function ContributeSection({ variant = "band" }: { variant?: "ban
 
           <ol className={cn("border-t border-white/15 lg:col-span-7", feature && "hidden sm:block")}>
             {CONTRIBUTION_WAYS.map((w, i) => (
-              <Reveal key={w.key} delay={i * 0.06}>
-                <li className="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-white/15 py-5 sm:grid-cols-[3.5rem_1fr]">
-                  <span className="flex h-11 w-11 items-center justify-center border border-[hsl(var(--gold)/0.5)] text-gold-light">
-                    <w.icon size={18} strokeWidth={1.5} aria-hidden />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-[1.35rem] font-semibold leading-tight text-ivory">{w.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-white/65">{w.text}</p>
-                    <Link
-                      to={`/contact?topic=contribution&type=${w.key}`}
-                      className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light hover:text-ivory"
-                    >
-                      Start this contribution <ArrowRight size={12} aria-hidden />
-                    </Link>
-                  </div>
-                </li>
+              <Reveal as="li" key={w.key} delay={i * 0.06} className="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-white/15 py-5 sm:grid-cols-[3.5rem_1fr]">
+                <span className="flex h-11 w-11 items-center justify-center border border-[hsl(var(--gold)/0.5)] text-gold-light">
+                  <w.icon size={18} strokeWidth={1.5} aria-hidden />
+                </span>
+                <div>
+                  <h3 className="font-display text-[1.35rem] font-semibold leading-tight text-ivory">{w.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/65">{w.text}</p>
+                  <Link
+                    to={`/contact?topic=contribution&type=${w.key}`}
+                    className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light hover:text-ivory"
+                  >
+                    Start this contribution <ArrowRight size={12} aria-hidden />
+                  </Link>
+                </div>
               </Reveal>
             ))}
           </ol>
