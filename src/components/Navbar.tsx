@@ -8,6 +8,8 @@ import { useLang } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import { TOWNS } from "@/data/towns";
 import { PAGES, SECTIONS } from "@/lib/sitemap";
+import InstallApp from "@/components/InstallApp";
+import { OPEN_SEARCH } from "@/lib/events";
 
 type SubLink = { label: string; href: string; note?: string };
 type NavItem = {
@@ -183,6 +185,13 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // The phone tab bar opens the same search.
+  useEffect(() => {
+    const onSearch = () => setSearchOpen(true);
+    window.addEventListener(OPEN_SEARCH, onSearch);
+    return () => window.removeEventListener(OPEN_SEARCH, onSearch);
+  }, []);
+
   // Lock scroll, move focus into the menu, close on Escape, restore focus on close.
   useEffect(() => {
     if (!open) return;
@@ -212,7 +221,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
 
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[70] safe-area-top transition-[background-color,border-color,backdrop-filter] duration-500 ease-weighted",
+          "site-header fixed inset-x-0 top-0 z-[70] safe-area-top transition-[background-color,border-color,backdrop-filter] duration-500 ease-weighted",
           solid
             ? "bg-royal/95 backdrop-blur-md border-b border-[hsl(var(--gold)/0.22)]"
             : "bg-gradient-to-b from-black/50 to-transparent border-b border-transparent",
@@ -297,7 +306,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="tap-target text-white/75 hover:text-white transition-colors"
+              className="tap-target hidden text-white/75 transition-colors hover:text-white md:flex"
               aria-label="Search the archive"
             >
               <Search size={19} strokeWidth={1.6} />
@@ -460,6 +469,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                 <Link to="/contribute" className="btn-primary w-full">
                   Contribute to Heritage <ArrowUpRight size={14} aria-hidden />
                 </Link>
+                <InstallApp className="btn-outline-light w-full" />
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"

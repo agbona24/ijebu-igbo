@@ -323,7 +323,7 @@ function AccordionList({
 
 export default function OkeSopenKingdomPage() {
   const [bioOpen, setBioOpen] = useState(false);
-  const { index, direction, open, close, prev, next } = useLightbox(galleryImages);
+  const { index, open, close } = useLightbox();
 
   return (
     <div className="min-h-screen bg-background">
@@ -666,7 +666,7 @@ export default function OkeSopenKingdomPage() {
         </div>
       </section>
 
-      <Lightbox images={galleryImages} index={index} direction={direction} onClose={close} onPrev={prev} onNext={next} />
+      <Lightbox images={galleryImages} index={index} onClose={close} />
 
       <TownLandmarks town={town} showPlaces={false} />
       <Footer />

@@ -1,3 +1,4 @@
+import InstallApp from "@/components/InstallApp";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, Mail, MapPin } from "lucide-react";
@@ -64,7 +65,7 @@ export default function Footer() {
   /** Phones: the link columns are collapsed, one open at a time. */
   const [openCol, setOpenCol] = useState<string | null>(null);
   return (
-    <footer id="footer" className="grain relative bg-charcoal text-ivory safe-area-bottom">
+    <footer id="footer" className="grain relative bg-charcoal text-ivory tab-bar-space md:pb-[env(safe-area-inset-bottom)]">
       <div className="container-main relative z-10">
         {/* Signature */}
         <div className="grid gap-8 border-b border-white/10 py-10 sm:gap-10 sm:py-16 lg:grid-cols-12 lg:items-end lg:py-20">
@@ -123,6 +124,7 @@ export default function Footer() {
                 )}
               </li>
             </ul>
+            <InstallApp className="mt-5 inline-flex min-h-[44px] items-center gap-2 border border-white/20 px-4 text-sm text-ivory hover:border-accent hover:text-gold-light" />
             <div className="mt-5 sm:mt-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-white/45">Follow</p>
               {SOCIAL_LINKS.length ? (
