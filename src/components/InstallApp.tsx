@@ -16,7 +16,7 @@ export default function InstallApp({ className }: { className?: string }) {
       <Drawer open={open} onOpenChange={setOpen} shouldScaleBackground={false}>
         <DrawerContent className="border-white/10 bg-royal text-ivory">
           <div className="px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-5">
-            <DrawerTitle className="font-display text-2xl font-normal text-ivory">Add to your home screen</DrawerTitle>
+            <DrawerTitle className="font-display text-2xl text-ivory">Add to your home screen</DrawerTitle>
             <DrawerDescription className="mt-2 text-[15px] text-white/70">
               Open Ijebu-Igbo Heritage like an app, even with a poor connection.
             </DrawerDescription>

@@ -250,13 +250,13 @@ export default function Hero() {
                 </h1>
 
                 <p
-                  className="mt-4 max-w-[31rem] font-display text-[1.05rem] leading-snug text-white/90 sm:text-xl lg:mt-7 lg:text-[1.4rem]"
+                  className="mt-4 max-w-[31rem] lg:max-w-[23rem] xl:max-w-[31rem] font-display text-[1.05rem] leading-snug text-white/90 sm:text-xl lg:mt-7 lg:text-[1.4rem]"
                 >
                   A digital repository preserving the history, culture and identity of Ijebu-Igbo: its royal
                   institution, its seven towns and the people who carry them forward.
                 </p>
 
-                <motion.div {...enter(1.05)} className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 sm:gap-y-4 lg:mt-9">
+                <motion.div {...enter(1.05)} className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 sm:gap-y-4 lg:mt-9 lg:flex-col lg:items-start">
                   <Link
                     to="/explore/towns"
                     className="group inline-flex w-full items-center justify-center gap-3 rounded-full border border-[#E9B949] bg-[#E9B949] px-7 py-3.5 text-xs font-semibold uppercase sm:w-auto sm:gap-4 tracking-[0.26em] text-[#0b0f1c] transition-colors hover:bg-transparent hover:text-[#E9B949] sm:text-sm"

@@ -50,7 +50,7 @@ export default defineConfig(({ mode }) => ({
         ].map((s) => ({ ...s, icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] })),
       },
       workbox: {
-        globPatterns: ["index.html", "assets/*.{js,css}", "logo-tp.webp"],
+        globPatterns: ["index.html", "assets/*.{js,css}", "assets/source-*-{latin,latin-ext,vietnamese}-wght-normal-*.woff2", "assets/source-serif-4-latin-wght-italic-*.woff2", "logo-tp.webp"],
         // Never answer "/" from the saved copy while the network works.
         directoryIndex: null,
         navigateFallback: null,
@@ -78,20 +78,6 @@ export default defineConfig(({ mode }) => ({
             options: {
               cacheName: "photos",
               expiration: { maxEntries: 200, maxAgeSeconds: 60 * 24 * 60 * 60, purgeOnQuotaError: true },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\//,
-            handler: "StaleWhileRevalidate",
-            options: { cacheName: "font-styles" },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\//,
-            handler: "CacheFirst",
-            options: {
-              cacheName: "font-files",
-              cacheableResponse: { statuses: [0, 200] },
-              expiration: { maxEntries: 20, maxAgeSeconds: 365 * 24 * 60 * 60 },
             },
           },
         ],

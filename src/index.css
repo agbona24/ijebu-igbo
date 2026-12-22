@@ -151,8 +151,13 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
-    font-feature-settings: "lnum" 1, "kern" 1;
     text-wrap: balance;
+  }
+
+  /* Headings and lead lines; a weight class on the element still wins. */
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   :focus-visible {
@@ -175,9 +180,7 @@
 }
 
 @layer utilities {
-  /* DM Serif Display ships one weight (regular + italic); never fake a bold. */
-  .font-display { font-synthesis-weight: none; }
-  .font-num { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.02em; }
+  .font-num { font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: -0.02em; }
 }
 
 @layer components {
