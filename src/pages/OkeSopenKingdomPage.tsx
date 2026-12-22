@@ -7,6 +7,7 @@ import PageHero from "@/components/site/PageHero";
 import TownHeroLinks from "@/components/site/TownHeroLinks";
 import { TOWNS } from "@/data/towns";
 import Footer from "@/components/Footer";
+import ReadMore from "@/components/site/ReadMore";
 import TownLandmarks from "@/components/site/TownLandmarks";
 import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
@@ -298,7 +299,7 @@ function AccordionList({
   return (
     <div className="rounded-2xl border border-border overflow-hidden">
       <button onClick={() => setOpenState((v) => !v)}
-        className="w-full flex items-center justify-between px-5 py-4 bg-primary hover:brightness-110 transition-all text-left">
+        className="w-full flex items-center justify-between px-5 py-4 bg-royal hover:brightness-110 transition-all text-left">
         <div>
           <h4 className="font-display font-black text-accent text-base sm:text-lg">{title}</h4>
           <p className="text-white/60 text-xs mt-0.5">{subtitle}</p>
@@ -340,17 +341,19 @@ export default function OkeSopenKingdomPage() {
       </PageHero>
 
       {/* Royal Portrait */}
-      <section className="bg-surface py-10 sm:py-14">
+      <section className="bg-surface py-8 sm:py-10">
         <div className="container-main">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.6, ease }} className="text-center max-w-[280px] mx-auto">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[3/4] mb-4">
+            transition={{ duration: 0.6, ease }} className="mx-auto flex max-w-xl items-center gap-5 text-left sm:gap-8">
+            <div className="relative w-28 shrink-0 rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[3/4] sm:w-36">
               <ZoomableImage src={galleryImages[0].src} alt={galleryImages[0].alt} onClick={() => open(0)} />
             </div>
-            <h3 className="font-display font-black text-foreground text-lg leading-tight">
-              His Royal Highness Oba (Dr.) Mufutau Adesesan Yusuf
-            </h3>
-            <p className="text-accent font-semibold text-sm mt-1">Erinkitola I — The Sopenlukale of Oke-Sopen, Ijebu Igbo</p>
+            <div>
+              <h3 className="font-display font-black text-foreground text-lg leading-tight">
+                His Royal Highness Oba (Dr.) Mufutau Adesesan Yusuf
+              </h3>
+              <p className="text-gold-ink font-semibold text-sm mt-1">Erinkitola I — The Sopenlukale of Oke-Sopen, Ijebu Igbo</p>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -363,7 +366,7 @@ export default function OkeSopenKingdomPage() {
             <h3 className="heading-section mb-6">About Oke-Sopen</h3>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 sm:gap-4 sm:mb-8">
             {[
               { icon: MapPin, label: "Neighbours", value: "Ojowo, Atikori, Japara" },
               { icon: Crown, label: "Ruler", value: "Sopenlukale" },
@@ -372,7 +375,7 @@ export default function OkeSopenKingdomPage() {
             ].map(({ icon: Icon, label, value }, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease }}
-                className="bg-primary/5 border border-primary/15 rounded-2xl p-4 text-center">
+                className="bg-primary/5 border border-primary/15 rounded-2xl p-3 text-center sm:p-4">
                 <Icon size={20} className="text-accent mx-auto mb-2" />
                 <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">{label}</p>
                 <p className="font-bold text-foreground text-sm">{value}</p>
@@ -380,6 +383,7 @@ export default function OkeSopenKingdomPage() {
             ))}
           </div>
 
+          <ReadMore label="Read the full history">
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             {history.map((para, i) => (
               <motion.p key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
@@ -388,6 +392,7 @@ export default function OkeSopenKingdomPage() {
               </motion.p>
             ))}
           </div>
+          </ReadMore>
 
           {/* Sharing formula callout */}
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
@@ -417,7 +422,7 @@ export default function OkeSopenKingdomPage() {
       <section className="section-padding bg-muted/30">
         <div className="container-main max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Leadership</h2>
             <h3 className="heading-section">Profile of the Sopenlukale</h3>
           </motion.div>
@@ -427,10 +432,10 @@ export default function OkeSopenKingdomPage() {
               <h4 className="font-display font-bold text-foreground text-base sm:text-lg leading-tight">
                 Kabiyesi Alayeluwa Oba (Dr.) Mufutau Adesesan Yusuf, FAAC, FPMA, FCIML
               </h4>
-              <p className="text-accent font-semibold text-sm mt-1">The Sopenlukale of Oke-Sopen, Ijebu-Igbo — enthroned 19 May 2003</p>
+              <p className="text-gold-ink font-semibold text-sm mt-1">The Sopenlukale of Oke-Sopen, Ijebu-Igbo — enthroned 19 May 2003</p>
               <button
                 onClick={() => setBioOpen((v) => !v)}
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-accent transition-colors"
+                className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold sm:mt-3 sm:min-h-0 text-primary hover:text-accent transition-colors"
               >
                 {bioOpen ? "Hide full biography" : "Read full biography"}
                 <ChevronDown size={14} className={`transition-transform duration-300 ${bioOpen ? "rotate-180" : ""}`} />
@@ -453,21 +458,21 @@ export default function OkeSopenKingdomPage() {
       </section>
 
       {/* Oriki of the Oba */}
-      <section className="section-padding bg-primary relative overflow-hidden">
+      <section className="section-padding bg-royal relative overflow-hidden">
         <AnimatedHeroBg />
         <div className="container-main relative z-10 max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
             className="text-center mb-8">
             <div className="flex items-center justify-center gap-3 mb-3">
-              <BookOpen size={22} className="text-accent" />
+              <BookOpen size={22} className="hidden shrink-0 text-accent sm:block" />
               <h3 className="font-display font-black text-accent text-2xl sm:text-3xl">Oriki Oba (Dr.) M. A. Yusuf</h3>
-              <BookOpen size={22} className="text-accent" />
+              <BookOpen size={22} className="hidden shrink-0 text-accent sm:block" />
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
             transition={{ duration: 0.6, ease }}
-            className="bg-primary-foreground/5 border border-primary-foreground/15 rounded-2xl p-6 sm:p-10 backdrop-blur-sm space-y-6">
-            <p className="font-display text-base sm:text-lg text-primary-foreground/90 leading-loose text-center italic">
+            className="bg-ivory/5 border border-ivory/15 rounded-2xl p-5 sm:p-10 backdrop-blur-sm space-y-6">
+            <p className="font-display text-base sm:text-lg text-ivory/90 leading-relaxed sm:leading-loose text-center italic">
               {obaOriki[0]}
             </p>
             <div className="flex items-center justify-center gap-3">
@@ -475,7 +480,7 @@ export default function OkeSopenKingdomPage() {
               <span className="text-accent text-xs font-bold tracking-[0.2em] uppercase">Oriki Idile Iya</span>
               <span className="h-px w-12 bg-accent/50" />
             </div>
-            <p className="font-display text-base sm:text-lg text-primary-foreground/90 leading-loose text-center italic">
+            <p className="font-display text-base sm:text-lg text-ivory/90 leading-relaxed sm:leading-loose text-center italic">
               {obaOriki[1]}
             </p>
           </motion.div>
@@ -486,7 +491,7 @@ export default function OkeSopenKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">History</h2>
             <h3 className="heading-section">Past &amp; Present Rulers of Oke-Sopen</h3>
           </motion.div>
@@ -494,12 +499,12 @@ export default function OkeSopenKingdomPage() {
             {pastRulers.map((r, i) => (
               <motion.div key={i} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.05, ease }}
-                className={`flex items-start gap-4 p-4 rounded-xl border transition-all ${r.current ? "bg-accent/10 border-accent/40 shadow-md" : "bg-card border-border"}`}>
+                className={`flex items-start gap-3 px-3 py-2.5 sm:gap-4 sm:p-4 rounded-xl border transition-all ${r.current ? "bg-accent/10 border-accent/40 shadow-md" : "bg-card border-border"}`}>
                 <span className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${r.current ? "bg-accent text-white" : "bg-primary/10 text-primary"}`}>
                   {r.no}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <p className={`font-bold text-sm leading-tight ${r.current ? "text-accent" : "text-foreground"}`}>
+                  <p className={`font-bold text-sm leading-tight ${r.current ? "text-gold-ink" : "text-foreground"}`}>
                     {r.title} {r.name}
                     {r.current && <span className="ml-2 text-xs bg-accent text-white px-2 py-0.5 rounded-full font-semibold">Current</span>}
                   </p>
@@ -515,7 +520,7 @@ export default function OkeSopenKingdomPage() {
       <section className="section-padding bg-muted/30">
         <div className="container-main max-w-4xl space-y-5">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-6">
+            className="mb-6 text-left sm:mb-6 sm:text-center">
             <h2 className="label-accent mb-2">Governance</h2>
             <h3 className="heading-section">Quarters &amp; Odos of Oke-Sopen</h3>
             <p className="text-body mt-2">Oke-Sopen started with 20 quarters (Ejidogbon ra da Oke), grew to 28, and has since expanded to 46 — the most of any town in Ijebu-Igbo, alongside 14 Odo, more than any other town.</p>
@@ -547,17 +552,17 @@ export default function OkeSopenKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Leadership</h2>
             <h3 className="heading-section">Oke-Sopen Traditional Chiefs</h3>
           </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
             {traditionalChiefs.map((c, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.03, ease }}
-                className={`p-3.5 rounded-xl border ${c.name === "Vacant" ? "bg-muted/40 border-border/60" : "bg-card border-border"}`}>
+                className={`p-3 sm:p-3.5 rounded-xl border ${c.name === "Vacant" ? "bg-muted/40 border-border/60" : "bg-card border-border"}`}>
                 <p className={`text-sm font-semibold leading-tight ${c.name === "Vacant" ? "text-muted-foreground italic" : "text-foreground"}`}>{c.name}</p>
-                <p className="text-xs text-accent font-medium mt-0.5">{c.title}</p>
+                <p className="text-xs text-gold-ink font-medium mt-0.5">{c.title}</p>
               </motion.div>
             ))}
           </div>
@@ -568,7 +573,7 @@ export default function OkeSopenKingdomPage() {
       <section className="section-padding bg-muted/30">
         <div className="container-main max-w-4xl space-y-5">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-6">
+            className="mb-6 text-left sm:mb-6 sm:text-center">
             <h2 className="label-accent mb-2">Governance</h2>
             <h3 className="heading-section">Councils of Oke-Sopen</h3>
           </motion.div>
@@ -582,7 +587,7 @@ export default function OkeSopenKingdomPage() {
                     <p className={`text-sm font-semibold leading-tight ${c.name === "Vacant" ? "text-muted-foreground italic" : "text-foreground"}`}>
                       {c.name}{c.note && <span className="text-accent font-normal"> ({c.note})</span>}
                     </p>
-                    <p className="text-xs text-accent font-medium mt-0.5">{c.quarter}</p>
+                    <p className="text-xs text-gold-ink font-medium mt-0.5">{c.quarter}</p>
                   </div>
                 </div>
               ))}
@@ -598,7 +603,7 @@ export default function OkeSopenKingdomPage() {
                     <p className="text-sm font-semibold text-foreground leading-tight">
                       {b.name}{b.note && <span className="text-accent font-normal"> ({b.note})</span>}
                     </p>
-                    <p className="text-xs text-accent font-medium mt-0.5">{b.village}</p>
+                    <p className="text-xs text-gold-ink font-medium mt-0.5">{b.village}</p>
                   </div>
                 </div>
               ))}
@@ -608,22 +613,22 @@ export default function OkeSopenKingdomPage() {
       </section>
 
       {/* Oriki Oke-Sopen */}
-      <section className="section-padding bg-primary relative overflow-hidden">
+      <section className="section-padding bg-royal relative overflow-hidden">
         <AnimatedHeroBg />
         <div className="container-main relative z-10 max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
             className="text-center mb-8">
             <div className="flex items-center justify-center gap-3 mb-3">
-              <ScrollText size={22} className="text-accent" />
+              <ScrollText size={22} className="hidden shrink-0 text-accent sm:block" />
               <h3 className="font-display font-black text-accent text-2xl sm:text-3xl">Oriki Oke-Sopen</h3>
-              <ScrollText size={22} className="text-accent" />
+              <ScrollText size={22} className="hidden shrink-0 text-accent sm:block" />
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
             transition={{ duration: 0.6, ease }}
-            className="bg-primary-foreground/5 border border-primary-foreground/15 rounded-2xl p-6 sm:p-10 backdrop-blur-sm space-y-6">
+            className="bg-ivory/5 border border-ivory/15 rounded-2xl p-5 sm:p-10 backdrop-blur-sm space-y-6">
             {okeSopenOriki.map((verse, i) => (
-              <p key={i} className="font-display text-base sm:text-lg text-primary-foreground/90 leading-loose text-center italic">
+              <p key={i} className="font-display text-base sm:text-lg text-ivory/90 leading-relaxed sm:leading-loose text-center italic">
                 {verse}
               </p>
             ))}
@@ -635,14 +640,15 @@ export default function OkeSopenKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-6xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Heritage</h2>
-            <h3 className="heading-section flex items-center justify-center gap-2">
-              <Landmark size={26} className="text-accent" /> Around Oke-Sopen
+            <h3 className="heading-section flex items-center gap-2 sm:justify-center">
+              <Landmark size={26} className="hidden text-accent sm:block" /> Around Oke-Sopen
             </h3>
             <p className="text-body mt-2">Landmarks, palaces, schools, worship centres and businesses of the town.</p>
           </motion.div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <ReadMore label={`Show all ${places.length} places`} className="max-h-[36rem]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {places.map((p, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: (i % 8) * 0.05, ease }}
@@ -656,12 +662,13 @@ export default function OkeSopenKingdomPage() {
               </motion.div>
             ))}
           </div>
+          </ReadMore>
         </div>
       </section>
 
       <Lightbox images={galleryImages} index={index} direction={direction} onClose={close} onPrev={prev} onNext={next} />
 
-      <TownLandmarks town={town} />
+      <TownLandmarks town={town} showPlaces={false} />
       <Footer />
       <FloatingContact />
       <BackToTop />

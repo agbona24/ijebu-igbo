@@ -203,7 +203,7 @@ export default function AtikoriKingdomPage() {
                   <ZoomableImage src={person.photo} alt={person.name} onClick={() => open(i)} />
                 </div>
                 <h3 className="font-display font-black text-foreground text-base leading-tight">{person.name}</h3>
-                <p className="text-accent font-semibold text-sm mt-1">{person.title}</p>
+                <p className="text-gold-ink font-semibold text-sm mt-1">{person.title}</p>
               </motion.div>
             ))}
           </div>
@@ -218,7 +218,7 @@ export default function AtikoriKingdomPage() {
             <h3 className="heading-section mb-6">About Atikori</h3>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 sm:gap-4 sm:mb-8">
             {[
               { icon: MapPin, label: "Neighbours", value: "Ojowo, Japara, Oke-Sopen" },
               { icon: Crown, label: "Ruler", value: "Keegbo" },
@@ -227,7 +227,7 @@ export default function AtikoriKingdomPage() {
             ].map(({ icon: Icon, label, value }, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease }}
-                className="bg-primary/5 border border-primary/15 rounded-2xl p-4 text-center">
+                className="bg-primary/5 border border-primary/15 rounded-2xl p-3 text-center sm:p-4">
                 <Icon size={20} className="text-accent mx-auto mb-2" />
                 <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">{label}</p>
                 <p className="font-bold text-foreground text-sm">{value}</p>
@@ -261,7 +261,7 @@ export default function AtikoriKingdomPage() {
       <section className="section-padding bg-muted/30">
         <div className="container-main max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Leadership</h2>
             <h3 className="heading-section">Oloritun Agba of Atikori</h3>
             <p className="text-body mt-2">Heads of the Itun agba, each presiding over their quarter's affairs.</p>
@@ -274,7 +274,7 @@ export default function AtikoriKingdomPage() {
                   <ZoomableImage src={c.photo} alt={c.name} onClick={() => open(royalCouple.length + i)} />
                 </div>
                 <h4 className="font-display font-bold text-foreground text-xs sm:text-sm leading-tight">{c.name}</h4>
-                <p className="text-accent font-semibold text-xs mt-1">{c.title}</p>
+                <p className="text-gold-ink font-semibold text-xs mt-1">{c.title}</p>
               </motion.div>
             ))}
           </div>
@@ -285,19 +285,19 @@ export default function AtikoriKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Heritage</h2>
             <h3 className="heading-section">Places of Atikori</h3>
           </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {places.map((p, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease }}
-                className="bg-card rounded-2xl overflow-hidden border border-border shadow-sm">
-                <div className="aspect-[4/3] overflow-hidden">
+                className="flex overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:block">
+                <div className="w-[36%] shrink-0 overflow-hidden sm:aspect-[4/3] sm:w-auto">
                   <ZoomableImage src={p.image} alt={p.name} onClick={() => open(royalCouple.length + oloriwuns.length + i)} />
                 </div>
-                <div className="p-4">
+                <div className="min-w-0 self-center p-3.5 sm:p-4">
                   <h4 className="font-display font-bold text-foreground text-sm">{p.name}</h4>
                   <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{p.description}</p>
                 </div>
@@ -311,23 +311,23 @@ export default function AtikoriKingdomPage() {
       <section className="section-padding bg-muted/30">
         <div className="container-main max-w-6xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Heritage</h2>
-            <h3 className="heading-section flex items-center justify-center gap-2">
-              <Landmark size={26} className="text-accent" /> Around Atikori
+            <h3 className="heading-section flex items-center gap-2 sm:justify-center">
+              <Landmark size={26} className="hidden text-accent sm:block" /> Around Atikori
             </h3>
             <p className="text-body mt-2">Institutions, landmarks and businesses that shape everyday life in the quarter.</p>
           </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {landmarks.map((p, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: (i % 6) * 0.06, ease }}
-                className="bg-card rounded-2xl overflow-hidden border border-border shadow-sm">
-                <div className="aspect-[4/3] overflow-hidden">
+                className="flex overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:block">
+                <div className="w-[36%] shrink-0 overflow-hidden sm:aspect-[4/3] sm:w-auto">
                   <ZoomableImage src={p.image} alt={p.name}
                     onClick={() => open(royalCouple.length + oloriwuns.length + places.length + i)} />
                 </div>
-                <div className="p-4">
+                <div className="min-w-0 self-center p-3.5 sm:p-4">
                   <h4 className="font-display font-bold text-foreground text-sm">{p.name}</h4>
                   <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{p.description}</p>
                 </div>
@@ -338,21 +338,21 @@ export default function AtikoriKingdomPage() {
       </section>
 
       {/* Atikori Anthem */}
-      <section className="section-padding bg-primary relative overflow-hidden">
+      <section className="section-padding bg-royal relative overflow-hidden">
         <AnimatedHeroBg />
         <div className="container-main relative z-10 max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
             className="text-center mb-8">
             <div className="flex items-center justify-center gap-3 mb-3">
-              <Music size={22} className="text-accent" />
+              <Music size={22} className="hidden shrink-0 text-accent sm:block" />
               <h3 className="font-display font-black text-accent text-2xl sm:text-3xl">Atikori Anthem</h3>
-              <Music size={22} className="text-accent" />
+              <Music size={22} className="hidden shrink-0 text-accent sm:block" />
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
             transition={{ duration: 0.6, ease }}
-            className="bg-primary-foreground/5 border border-primary-foreground/15 rounded-2xl p-6 sm:p-10 backdrop-blur-sm">
-            <p className="font-display text-base sm:text-lg text-primary-foreground/90 leading-loose text-center whitespace-pre-line italic">
+            className="bg-ivory/5 border border-ivory/15 rounded-2xl p-5 sm:p-10 backdrop-blur-sm">
+            <p className="font-display text-base sm:text-lg text-ivory/90 leading-relaxed sm:leading-loose text-center whitespace-pre-line italic">
               {anthemVerse1}
             </p>
             <div className="my-7 flex items-center justify-center gap-3">
@@ -362,12 +362,12 @@ export default function AtikoriKingdomPage() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
               {ituns.map((q) => (
-                <div key={q} className="bg-primary-foreground/10 border border-primary-foreground/10 rounded-xl py-2.5 px-2 text-center">
-                  <span className="font-display font-bold text-primary-foreground text-sm uppercase tracking-wide">{q}</span>
+                <div key={q} className="bg-ivory/10 border border-ivory/10 rounded-xl py-2.5 px-2 text-center">
+                  <span className="font-display font-bold text-ivory text-sm uppercase tracking-wide">{q}</span>
                 </div>
               ))}
             </div>
-            <p className="font-display text-base sm:text-lg text-primary-foreground/90 leading-loose text-center whitespace-pre-line italic">
+            <p className="font-display text-base sm:text-lg text-ivory/90 leading-relaxed sm:leading-loose text-center whitespace-pre-line italic">
               {anthemVerse2}
             </p>
           </motion.div>
@@ -376,7 +376,7 @@ export default function AtikoriKingdomPage() {
 
       <Lightbox images={galleryImages} index={index} direction={direction} onClose={close} onPrev={prev} onNext={next} />
 
-      <TownLandmarks town={town} />
+      <TownLandmarks town={town} showPlaces={false} />
       <Footer />
       <FloatingContact />
       <BackToTop />

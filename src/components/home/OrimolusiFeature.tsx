@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Quote } from "lucide-react";
 import { Img, ParallaxFrame, Reveal } from "@/components/site/primitives";
+import { keepNames } from "@/lib/keepNames";
 import { useSanityKings } from "@/hooks/useSanityKings";
 import { Tilt3D, lift } from "@/components/site/cinema";
 
@@ -16,7 +17,7 @@ export default function OrimolusiFeature() {
   return (
     <section aria-labelledby="orimolusi-title" className="grain relative overflow-hidden bg-royal text-ivory">
       <div className="container-main relative z-10 section-padding">
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-start gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Visual: the palace, with the reigning Orimolusi */}
           <Reveal className="relative pb-10 lg:sticky lg:top-28 lg:col-span-5">
             <Tilt3D max={8}>
@@ -32,7 +33,7 @@ export default function OrimolusiFeature() {
               />
               </ParallaxFrame>
               <div className="absolute inset-0 bg-gradient-to-t from-royal/80 via-transparent to-transparent" aria-hidden />
-              <figcaption className="absolute bottom-5 left-5 right-5 text-[11px] uppercase tracking-[0.24em] text-white/70 lg:right-[45%]">
+              <figcaption className="absolute bottom-4 left-4 right-[52%] sm:bottom-5 sm:left-5 sm:right-5 text-[11px] uppercase tracking-[0.24em] text-white/70 lg:right-[45%]">
                 Aafin Orimolusi — the palace
               </figcaption>
             </figure>
@@ -62,14 +63,14 @@ export default function OrimolusiFeature() {
             <Reveal>
               <p className="label-accent">The Royal Institution</p>
               <h2 id="orimolusi-title" className="heading-section text-ivory">
-                The Orimolusi of Ijebu-Igbo
+                {keepNames("The Orimolusi of Ijebu-Igbo")}
               </h2>
-              <p className="mt-4 font-display text-xl italic leading-snug text-gold-light sm:text-2xl">
+              <p className="mt-3 font-display text-lg sm:mt-4 italic leading-snug text-gold-light sm:text-2xl">
                 “Ori Lomo Olusi” — only God knows who will prosper.
               </p>
             </Reveal>
 
-            <Reveal delay={0.1} className="mt-6 space-y-4 text-[15px] leading-relaxed text-white/70 sm:text-base">
+            <Reveal delay={0.1} className="mt-5 space-y-4 sm:mt-6 text-[15px] leading-relaxed text-white/70 sm:text-base">
               <p>
                 The Orimolusi is the first-class, paramount ruler of Ijebu-Igbo, presiding over seven Town Obas. The
                 title traces back to Onayelu, a prince of Ijebu-Ode, installed at Oke-Tako by Ogunelegi, Princess
@@ -83,7 +84,7 @@ export default function OrimolusiFeature() {
 
             {reigning?.quote && (
               <Reveal delay={0.15}>
-                <blockquote className="mt-7 border-l border-accent pl-6">
+                <blockquote className="mt-7 border-l border-accent pl-5 sm:pl-6">
                   <Quote size={18} className="mb-3 text-gold" aria-hidden />
                   <p className="font-display text-xl leading-snug text-ivory sm:text-2xl">“{reigning.quote}”</p>
                   <footer className="mt-3 text-xs uppercase tracking-[0.2em] text-white/50">— {reigning.name}</footer>
@@ -102,7 +103,7 @@ export default function OrimolusiFeature() {
                       className="group flex items-center justify-between gap-4 py-3"
                     >
                       <span>
-                        <span className="block font-display text-xl text-ivory transition-colors group-hover:text-gold-light">
+                        <span className="block font-display text-lg text-ivory sm:text-xl transition-colors group-hover:text-gold-light">
                           {k.name}
                         </span>
                         <span className="text-xs text-white/50">{k.reign}</span>

@@ -7,6 +7,7 @@ import PageHero from "@/components/site/PageHero";
 import TownHeroLinks from "@/components/site/TownHeroLinks";
 import { TOWNS } from "@/data/towns";
 import Footer from "@/components/Footer";
+import ReadMore from "@/components/site/ReadMore";
 import TownLandmarks from "@/components/site/TownLandmarks";
 import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
@@ -157,7 +158,7 @@ function Section({ title, label, children, className = "" }: { title: string; la
     <section className={`section-padding ${className}`}>
       <div className="container-main max-w-4xl">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-          className="text-center mb-10">
+          className="mb-6 text-left sm:mb-10 sm:text-center">
           <h2 className="label-accent mb-2">{label}</h2>
           <h3 className="heading-section">{title}</h3>
         </motion.div>
@@ -171,16 +172,16 @@ function BioCard({ photo, name, title, bio, onPhotoClick }: { photo: string; nam
   const [open, setOpen] = useState(false);
   return (
     <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
-      <div className="p-5 flex flex-col sm:flex-row gap-5">
-        <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden border-2 border-white shadow-md shrink-0 mx-auto sm:mx-0">
+      <div className="p-4 flex gap-4 sm:p-5 sm:gap-5">
+        <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-xl overflow-hidden border-2 border-white shadow-md shrink-0">
           <ZoomableImage src={photo} alt={name} onClick={onPhotoClick} />
         </div>
         <div className="flex-1 min-w-0">
           <h4 className="font-display font-bold text-foreground text-base sm:text-lg leading-tight">{name}</h4>
-          <p className="text-accent font-semibold text-sm mt-1">{title}</p>
+          <p className="text-gold-ink font-semibold text-sm mt-1">{title}</p>
           <button
             onClick={() => setOpen(v => !v)}
-            className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-accent transition-colors"
+            className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold sm:mt-3 sm:min-h-0 text-primary hover:text-accent transition-colors"
           >
             {open ? "Hide full biography" : "Read full biography"}
             <ChevronDown size={14} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
@@ -216,7 +217,7 @@ function PersonCard({ photo, name, title, onPhotoClick }: { photo?: string; name
         </div>
       )}
       <h4 className="font-display font-bold text-foreground text-sm leading-tight">{name}</h4>
-      <p className="text-accent font-semibold text-xs mt-1">{title}</p>
+      <p className="text-gold-ink font-semibold text-xs mt-1">{title}</p>
     </div>
   );
 }
@@ -244,17 +245,19 @@ export default function JaparaKingdomPage() {
       </PageHero>
 
       {/* Royal Portrait */}
-      <section className="bg-surface py-10 sm:py-14">
+      <section className="bg-surface py-8 sm:py-10">
         <div className="container-main">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.6, ease }} className="text-center max-w-[280px] mx-auto">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[3/4] mb-4">
+            transition={{ duration: 0.6, ease }} className="mx-auto flex max-w-xl items-center gap-5 text-left sm:gap-8">
+            <div className="relative w-28 shrink-0 rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[3/4] sm:w-36">
               <ZoomableImage src={galleryImages[0].src} alt={galleryImages[0].alt} onClick={() => open(0)} />
             </div>
-            <h3 className="font-display font-black text-foreground text-lg leading-tight">
-              His Royal Highness Oba Aderemi Adewale Ogunye (JP)
-            </h3>
-            <p className="text-accent font-semibold text-sm mt-1">Ilufemiloye (Kotolori-Ojuule I) — The Abijaparako of Japara, Ijebu Igbo</p>
+            <div>
+              <h3 className="font-display font-black text-foreground text-lg leading-tight">
+                His Royal Highness Oba Aderemi Adewale Ogunye (JP)
+              </h3>
+              <p className="text-gold-ink font-semibold text-sm mt-1">Ilufemiloye (Kotolori-Ojuule I) — The Abijaparako of Japara, Ijebu Igbo</p>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -268,7 +271,7 @@ export default function JaparaKingdomPage() {
           </motion.div>
 
           {/* Quick facts */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 sm:gap-4 sm:mb-8">
             {[
               { icon: MapPin, label: "Borders", value: "Oru, Ibadan, Oke-Sopen, Ojowo" },
               { icon: Crown, label: "Ruler", value: "Abijaparako" },
@@ -277,7 +280,7 @@ export default function JaparaKingdomPage() {
             ].map(({ icon: Icon, label, value }, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease }}
-                className="bg-primary/5 border border-primary/15 rounded-2xl p-4 text-center">
+                className="bg-primary/5 border border-primary/15 rounded-2xl p-3 text-center sm:p-4">
                 <Icon size={20} className="text-accent mx-auto mb-2" />
                 <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">{label}</p>
                 <p className="font-bold text-foreground text-sm">{value}</p>
@@ -285,6 +288,7 @@ export default function JaparaKingdomPage() {
             ))}
           </div>
 
+          <ReadMore label="Read the full history">
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             {history.map((para, i) => (
               <motion.p key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
@@ -293,6 +297,7 @@ export default function JaparaKingdomPage() {
               </motion.p>
             ))}
           </div>
+          </ReadMore>
         </div>
       </section>
 
@@ -300,7 +305,7 @@ export default function JaparaKingdomPage() {
       <section className="section-padding bg-muted/30">
         <div className="container-main max-w-2xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Leadership</h2>
             <h3 className="heading-section">Palace Chiefs</h3>
           </motion.div>
@@ -319,7 +324,7 @@ export default function JaparaKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Leadership</h2>
             <h3 className="heading-section">Notable Profiles</h3>
           </motion.div>
@@ -338,7 +343,7 @@ export default function JaparaKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Governance</h2>
             <h3 className="heading-section">Traditional Ruling Structure</h3>
           </motion.div>
@@ -354,7 +359,7 @@ export default function JaparaKingdomPage() {
           {/* Ituns */}
           <div className="rounded-2xl border border-border overflow-hidden">
             <button onClick={() => setItuneOpen(v => !v)}
-              className="w-full flex items-center justify-between px-5 py-4 bg-primary hover:brightness-110 transition-all text-left">
+              className="w-full flex items-center justify-between px-5 py-4 bg-royal hover:brightness-110 transition-all text-left">
               <div>
                 <h4 className="font-display font-black text-accent text-base sm:text-lg">The 20 Ituns of Japara</h4>
                 <p className="text-white/60 text-xs mt-0.5">{ituns.length} Itun, each headed by an Oloritun</p>
@@ -383,7 +388,7 @@ export default function JaparaKingdomPage() {
       <section className="section-padding bg-muted/30">
         <div className="container-main max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Community Life</h2>
             <h3 className="heading-section">Schools, Occupation &amp; Religion</h3>
           </motion.div>
@@ -423,7 +428,7 @@ export default function JaparaKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">History</h2>
             <h3 className="heading-section">Immediate Past Rulers</h3>
           </motion.div>
@@ -431,12 +436,12 @@ export default function JaparaKingdomPage() {
             {pastRulers.map((r, i) => (
               <motion.div key={i} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.05, ease }}
-                className={`flex items-start gap-4 p-4 rounded-xl border transition-all ${r.current ? "bg-accent/10 border-accent/40 shadow-md" : "bg-card border-border"}`}>
+                className={`flex items-start gap-3 px-3 py-2.5 sm:gap-4 sm:p-4 rounded-xl border transition-all ${r.current ? "bg-accent/10 border-accent/40 shadow-md" : "bg-card border-border"}`}>
                 <span className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${r.current ? "bg-accent text-white" : "bg-primary/10 text-primary"}`}>
                   {r.no}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <p className={`font-bold text-sm leading-tight ${r.current ? "text-accent" : "text-foreground"}`}>
+                  <p className={`font-bold text-sm leading-tight ${r.current ? "text-gold-ink" : "text-foreground"}`}>
                     {r.title} {r.name}
                     {r.current && <span className="ml-2 text-xs bg-accent text-white px-2 py-0.5 rounded-full font-semibold">Current</span>}
                   </p>
@@ -455,7 +460,7 @@ export default function JaparaKingdomPage() {
           {/* Full list of Past Baales */}
           <div className="rounded-2xl border border-border overflow-hidden">
             <button onClick={() => setBaalesOpen(v => !v)}
-              className="w-full flex items-center justify-between px-5 py-4 bg-primary hover:brightness-110 transition-all text-left">
+              className="w-full flex items-center justify-between px-5 py-4 bg-royal hover:brightness-110 transition-all text-left">
               <div>
                 <h4 className="font-display font-black text-accent text-base sm:text-lg">Full List of Past Baales</h4>
                 <p className="text-white/60 text-xs mt-0.5">{pastBaales.length} recorded Baales of Japara</p>
@@ -472,7 +477,7 @@ export default function JaparaKingdomPage() {
                         <span className="text-xs font-black text-accent/60 w-5 shrink-0 mt-0.5">{i + 1}.</span>
                         <div>
                           <p className="text-sm font-semibold text-foreground leading-tight">{b.name}</p>
-                          <p className="text-xs text-accent font-medium mt-0.5">{b.title}</p>
+                          <p className="text-xs text-gold-ink font-medium mt-0.5">{b.title}</p>
                         </div>
                       </div>
                     ))}
@@ -488,7 +493,7 @@ export default function JaparaKingdomPage() {
       <section className="section-padding bg-muted/30">
         <div className="container-main max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Leadership</h2>
             <h3 className="heading-section">Current Chiefs of Japara</h3>
           </motion.div>
@@ -500,7 +505,7 @@ export default function JaparaKingdomPage() {
                 <span className="text-xs font-black text-accent/60 w-5 shrink-0 mt-0.5">{i + 1}.</span>
                 <div>
                   <p className="text-sm font-semibold text-foreground leading-tight">{m.name}</p>
-                  <p className="text-xs text-accent font-medium mt-0.5">{m.title}</p>
+                  <p className="text-xs text-gold-ink font-medium mt-0.5">{m.title}</p>
                 </div>
               </motion.div>
             ))}
@@ -516,7 +521,7 @@ export default function JaparaKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Family Heads</h2>
             <h3 className="heading-section">Olori Ebi of Japara</h3>
           </motion.div>
@@ -526,7 +531,7 @@ export default function JaparaKingdomPage() {
                 transition={{ duration: 0.4, delay: i * 0.06, ease }}
                 className="bg-card rounded-xl border border-border p-3 text-center">
                 <p className="text-sm font-semibold text-foreground leading-tight">{m.name}</p>
-                <p className="text-xs text-accent font-medium mt-1">{m.title}</p>
+                <p className="text-xs text-gold-ink font-medium mt-1">{m.title}</p>
               </motion.div>
             ))}
           </div>
@@ -541,7 +546,7 @@ export default function JaparaKingdomPage() {
       <section className="section-padding bg-muted/30">
         <div className="container-main max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Grass-root Administration</h2>
             <h3 className="heading-section">Pampa, Osugbo &amp; Baales</h3>
           </motion.div>
@@ -562,7 +567,7 @@ export default function JaparaKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Development</h2>
             <h3 className="heading-section">Community Projects — Last 10 Years</h3>
           </motion.div>
@@ -591,7 +596,7 @@ export default function JaparaKingdomPage() {
       </section>
 
       {/* Oriki Abijaparako */}
-      <section className="section-padding bg-primary">
+      <section className="section-padding bg-royal">
         <div className="container-main max-w-xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
             className="text-center mb-8">
@@ -604,12 +609,12 @@ export default function JaparaKingdomPage() {
           <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
             transition={{ duration: 0.6, ease }} className="bg-white/10 border border-white/20 rounded-2xl p-8 text-center">
             {oriki.map((line, i) => (
-              <p key={i} className="text-primary-foreground font-display font-semibold text-lg sm:text-xl leading-relaxed">
+              <p key={i} className="text-ivory font-display font-semibold text-lg sm:text-xl leading-relaxed">
                 {line}
               </p>
             ))}
           </motion.div>
-          <p className="text-primary-foreground/50 text-xs text-center mt-6 max-w-md mx-auto leading-relaxed">
+          <p className="text-ivory/50 text-xs text-center mt-6 max-w-md mx-auto leading-relaxed">
             Source: Iwe Itan Ilu Japara (1960) by Chief Albert Adeyemi Onateluwo, Isaac Ayodele Asebowale, Isaiah Orekoya Onabaki &amp; Adeeko Agun; Coronation Brochure of HRH Alayeluwa Oba Aderemi Adewale Ogunye (2006); Minutes of Abijaparako In-Council Meeting, 30/03/2024.
           </p>
         </div>

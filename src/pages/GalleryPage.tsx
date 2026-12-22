@@ -132,7 +132,7 @@ export default function GalleryPage() {
           intro="Photographs and films of Ijebu-Igbo's towns, palaces, landmarks, people and festivals."
         />
 
-        <section aria-labelledby="gallery-title" className="pt-16 sm:pt-20">
+        <section aria-labelledby="gallery-title" className="hidden sm:block sm:pt-20">
           <div className="container-main text-center">
             <Reveal>
               <p className="label-accent justify-center">Gallery</p>
@@ -145,8 +145,8 @@ export default function GalleryPage() {
         </section>
 
         {/* Controls */}
-        <section aria-label="Filter the gallery" className="sticky top-16 z-30 mt-10 overflow-x-clip border-y border-foreground/10 bg-background/95 backdrop-blur-md">
-          <div className="container-main flex flex-col gap-3 py-3 xl:flex-row xl:items-center xl:justify-between">
+        <section aria-label="Filter the gallery" className="sticky top-16 z-30 sm:mt-10 overflow-x-clip border-y border-foreground/10 bg-background/95 backdrop-blur-md">
+          <div className="container-main flex flex-col gap-2 py-3 sm:gap-3 xl:flex-row xl:items-center xl:justify-between">
             <div className="scrollbar-hide -mx-5 flex min-w-0 gap-2 overflow-x-auto px-5 xl:mx-0 xl:px-0" role="group" aria-label="Category">
               {[null, ...groups].map((g) => {
                 const Icon = g?.icon ?? LayoutGrid;
@@ -159,7 +159,7 @@ export default function GalleryPage() {
                     onClick={() => setParam("category", g?.key ?? null)}
                     aria-pressed={on}
                     className={cn(
-                      "inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[13px] font-medium transition-colors",
+                      "inline-flex h-11 sm:h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[13px] font-medium transition-colors",
                       on ? "border-royal bg-royal text-ivory" : "border-foreground/15 bg-card text-foreground hover:border-[hsl(var(--gold)/0.7)]",
                     )}
                   >
@@ -176,7 +176,7 @@ export default function GalleryPage() {
                 id="archive-town"
                 value={town}
                 onChange={(e) => setParam("town", e.target.value)}
-                className="h-10 rounded-full border border-foreground/15 bg-card px-4 text-[13px] text-foreground focus:border-accent focus:outline-none"
+                className="h-11 max-w-[8.5rem] sm:h-10 sm:max-w-none rounded-full border border-foreground/15 bg-card px-3 sm:px-4 text-[13px] text-foreground focus:border-accent focus:outline-none"
               >
                 <option value="all">All towns</option>
                 {TOWNS.map((t) => (
@@ -191,8 +191,8 @@ export default function GalleryPage() {
                   type="search"
                   value={query}
                   onChange={(e) => { setQuery(e.target.value); setShown(PAGE); }}
-                  placeholder="Search captions"
-                  className="h-10 w-full rounded-full border border-foreground/15 bg-card pl-9 pr-9 text-[13px] focus:border-accent focus:outline-none"
+                  placeholder="Search"
+                  className="h-11 sm:h-10 w-full rounded-full border border-foreground/15 bg-card pl-9 pr-9 text-[13px] focus:border-accent focus:outline-none"
                 />
                 {query && (
                   <button type="button" onClick={() => setQuery("")} className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-muted-foreground" aria-label="Clear search">
@@ -204,12 +204,12 @@ export default function GalleryPage() {
           </div>
         </section>
 
-        <section className="py-10 sm:py-12" aria-live="polite">
+        <section className="py-5 sm:py-12" aria-live="polite">
           <div className="container-main">
             {filtered.length === 0 ? (
               <p className="py-20 text-center font-display text-2xl text-foreground/60">No photographs match. Try another category or search.</p>
             ) : (
-              <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12">
+              <ul className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-12">
                 {visible.map((item, i) => {
                   const Icon = item.video ? Film : groupOf(item)?.icon ?? ImageIcon;
                   return (
@@ -227,18 +227,18 @@ export default function GalleryPage() {
                           decoding="async"
                           className="h-full w-full object-cover transition-transform duration-[1.2s] ease-weighted group-hover:scale-[1.05]"
                         />
-                        <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" aria-hidden />
+                        <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 sm:from-black/75 sm:via-black/5 to-transparent" aria-hidden />
                         {item.video && (
-                          <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/35 backdrop-blur-sm" aria-hidden>
-                            <Play size={18} className="ml-0.5 fill-white text-white" />
+                          <span className="absolute left-3 top-3 flex h-9 w-9 sm:left-1/2 sm:top-1/2 sm:h-14 sm:w-14 sm:-translate-x-1/2 sm:-translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/35 backdrop-blur-sm" aria-hidden>
+                            <Play size={16} className="ml-0.5 fill-white text-white" />
                           </span>
                         )}
                         <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 sm:p-4">
                           <span className="flex min-w-0 items-center gap-2 text-white">
-                            <Icon size={15} className="shrink-0 opacity-85" aria-hidden />
+                            <Icon size={15} className="hidden shrink-0 opacity-85 sm:block" aria-hidden />
                             <span className="line-clamp-2 text-[13px] font-semibold leading-snug sm:text-sm">{item.caption ?? item.alt}</span>
                           </span>
-                          <Expand size={15} className="shrink-0 text-white/80 transition-transform group-hover:scale-110" aria-hidden />
+                          <Expand size={15} className="hidden shrink-0 sm:block text-white/80 transition-transform group-hover:scale-110" aria-hidden />
                         </span>
                       </button>
                     </li>
@@ -247,7 +247,7 @@ export default function GalleryPage() {
               </ul>
             )}
 
-            <div className="mt-10 flex flex-col items-center gap-4">
+            <div className="mt-7 flex flex-col items-center gap-3 sm:mt-10 sm:gap-4">
               <p className="text-sm text-muted-foreground">
                 Showing <span className="font-semibold text-foreground">{visible.length}</span> of{" "}
                 <span className="font-semibold text-foreground">{filtered.length}</span>{" "}
@@ -264,13 +264,13 @@ export default function GalleryPage() {
         </section>
 
         {/* Stats */}
-        <section aria-label="The archive in numbers" className="container-main pb-20">
-          <div className="grain relative grid grid-cols-2 gap-y-8 overflow-hidden rounded-lg bg-royal px-6 py-9 text-ivory sm:px-10 lg:grid-cols-4">
+        <section aria-label="The archive in numbers" className="container-main pb-10 sm:pb-20">
+          <div className="grain relative grid grid-cols-2 gap-x-3 gap-y-6 overflow-hidden rounded-lg bg-royal px-5 py-7 sm:gap-y-8 sm:py-9 text-ivory sm:px-10 lg:grid-cols-4">
             {STATS.map((s, i) => (
-              <div key={s.label} className={cn("flex items-start gap-4 lg:px-6", i > 0 && "lg:border-l lg:border-white/10")}>
-                <s.icon size={30} strokeWidth={1.4} className="mt-1 shrink-0 text-gold-light" aria-hidden />
+              <div key={s.label} className={cn("flex items-start gap-3 sm:gap-4 lg:px-6", i > 0 && "lg:border-l lg:border-white/10")}>
+                <s.icon size={24} strokeWidth={1.4} className="mt-1 sm:h-[30px] sm:w-[30px] shrink-0 text-gold-light" aria-hidden />
                 <div>
-                  <p className="font-display text-[2.4rem] font-semibold leading-none">{s.value}</p>
+                  <p className="font-display text-[1.9rem] sm:text-[2.4rem] font-semibold leading-none">{s.value}</p>
                   <p className="mt-1 text-sm font-medium">{s.label}</p>
                   {s.note && <p className="mt-0.5 text-xs text-white/50">{s.note}</p>}
                 </div>
@@ -279,7 +279,7 @@ export default function GalleryPage() {
           </div>
         </section>
 
-        <ContributeSection compact />
+        <ContributeSection />
       </main>
 
       <ArchiveLightbox items={visible} index={active} onClose={() => setActive(null)} onIndex={setActive} />

@@ -185,7 +185,7 @@ function HeroVisual({ type }: { type?: ContributionType }) {
   const src = type?.backdrop ?? "/images/places/ijebu-igbo-arch-sunset-1200.webp";
   return (
     <Tilt3D max={9} className="mx-auto w-full max-w-[420px]">
-      <div className="relative aspect-[4/5] bg-black shadow-[0_60px_100px_-40px_rgba(0,0,0,0.9)]">
+      <div className="relative aspect-[16/10] bg-black sm:aspect-[4/5] shadow-[0_60px_100px_-40px_rgba(0,0,0,0.9)]">
         <AnimatePresence mode="sync">
           <motion.img
             key={src}
@@ -205,9 +205,9 @@ function HeroVisual({ type }: { type?: ContributionType }) {
       <span
         aria-hidden
         style={lift(90)}
-        className="absolute -left-5 top-8 flex h-20 w-20 items-center justify-center rounded-full bg-royal text-[hsl(var(--gold-light))] shadow-[0_25px_45px_-15px_rgba(0,0,0,0.85),inset_0_0_0_1px_hsl(var(--gold)/0.6)]"
+        className="absolute left-6 top-6 flex h-12 w-12 sm:-left-5 sm:top-8 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-royal text-[hsl(var(--gold-light))] shadow-[0_25px_45px_-15px_rgba(0,0,0,0.85),inset_0_0_0_1px_hsl(var(--gold)/0.6)]"
       >
-        <Icon size={30} strokeWidth={1.4} />
+        <Icon strokeWidth={1.4} className="h-5 w-5 sm:h-[30px] sm:w-[30px]" />
       </span>
       <div aria-hidden style={lift(60)} className="absolute inset-x-6 bottom-6">
         {type?.key === "oral-history" && <Waveform />}
@@ -286,10 +286,10 @@ export default function ContactPage() {
 
       <main id="main">
         {/* ── Hero ── always dark, in both themes */}
-        <section className="grain relative isolate overflow-hidden bg-royal pb-20 pt-32 text-ivory sm:pt-36 lg:pb-28">
-          <div className="container-main relative z-10 grid items-center gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-white/50">
+        <section className="grain relative isolate overflow-hidden bg-royal pb-10 pt-24 text-ivory sm:pb-20 sm:pt-36 lg:pb-28">
+          <div className="container-main relative z-10 grid items-center gap-8 sm:gap-14 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-7">
+              <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-[11px] sm:mb-8 uppercase tracking-[0.22em] text-white/50">
                 <Link to="/" className="hover:text-[hsl(var(--gold-light))]">Home</Link>
                 <ChevronRight size={12} aria-hidden />
                 {contributing ? (
@@ -304,20 +304,20 @@ export default function ContactPage() {
               </nav>
               <motion.div key={type?.key ?? (contributing ? "c" : "g")} initial={{ opacity: 0, y: 18, rotateX: 14, transformPerspective: 900 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ duration: 0.8, ease: EASE }}>
                 <p className="label-accent on-dark">{contributing ? "Contribute to the archive" : "Contact the archive"}</p>
-                <h1 className="font-display text-[clamp(2.6rem,1.6rem+4vw,5rem)] font-semibold leading-[1.02] text-ivory">
+                <h1 className="font-display text-[clamp(2.3rem,1.3rem+4vw,5rem)] font-semibold leading-[1.02] text-ivory">
                   {contributing ? (
                     type ? type.title : <>Send a <span className="italic text-[hsl(var(--gold-light))]">record</span></>
                   ) : (
                     <>Get in <span className="italic text-[hsl(var(--gold-light))]">touch</span></>
                   )}
                 </h1>
-                <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/75">
+                <p className="mt-4 max-w-xl text-base sm:mt-6 sm:text-[17px] leading-relaxed text-white/75">
                   {contributing
                     ? type?.intro ?? "Photographs, oral histories, documents and corrections from the people who know Ijebu-Igbo best."
                     : "Questions, corrections, records to share or a partnership to propose: write to the archive's editors."}
                 </p>
               </motion.div>
-              <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[12px] uppercase tracking-[0.18em] text-white/65">
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[12px] sm:mt-9 sm:gap-x-7 sm:gap-y-3 uppercase tracking-[0.18em] text-white/65">
                 <li className="flex items-center gap-2"><ShieldCheck size={15} className="text-[hsl(var(--gold-light))]" aria-hidden /> Reviewed by editors</li>
                 <li className="flex items-center gap-2"><CheckCircle2 size={15} className="text-[hsl(var(--gold-light))]" aria-hidden /> Credited to you</li>
                 <li className="flex items-center gap-2"><MapPin size={15} className="text-[hsl(var(--gold-light))]" aria-hidden /> Open to all Ijebu-Igbo</li>
@@ -330,9 +330,9 @@ export default function ContactPage() {
         </section>
 
         {/* ── What would you like to share? ── */}
-        <section className="border-b border-border bg-surface py-14 sm:py-16">
+        <section className="border-b border-border bg-surface py-10 sm:py-16">
           <div className="container-main">
-            <Reveal className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <Reveal className="mb-5 flex flex-col gap-2 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="label-accent">{contributing ? "Choose what you are sharing" : "Or contribute a record"}</p>
                 <h2 className="font-display text-[clamp(1.7rem,1.2rem+1.6vw,2.4rem)] font-semibold leading-tight text-foreground">
@@ -357,7 +357,7 @@ export default function ContactPage() {
                           onClick={() => pick(t.key)}
                           aria-pressed={on}
                           className={cn(
-                            "group flex h-full w-full flex-col items-start gap-6 border p-5 text-left transition-colors [transform-style:preserve-3d] sm:p-6",
+                            "group flex h-full w-full flex-col items-start gap-3 border p-4 sm:gap-6 text-left transition-colors [transform-style:preserve-3d] sm:p-6",
                             on
                               ? "border-[hsl(var(--gold))] bg-card shadow-[0_30px_60px_-35px_hsl(var(--gold)/0.7)]"
                               : "border-border bg-card/60 hover:border-[hsl(var(--gold)/0.6)] hover:bg-card",
@@ -366,14 +366,14 @@ export default function ContactPage() {
                           <span
                             style={lift(40)}
                             className={cn(
-                              "flex h-12 w-12 items-center justify-center rounded-full border transition-colors",
+                              "flex h-10 w-10 items-center justify-center rounded-full border transition-colors",
                               on ? "border-[hsl(var(--gold))] bg-[hsl(var(--gold))] text-royal" : "border-[hsl(var(--gold)/0.5)] text-gold-ink",
                             )}
                           >
                             <t.icon size={20} strokeWidth={1.6} aria-hidden />
                           </span>
                           <span style={lift(25)}>
-                            <span className="block font-display text-xl font-semibold leading-tight text-foreground">{t.label}</span>
+                            <span className="block font-display text-lg font-semibold leading-tight text-foreground sm:text-xl">{t.label}</span>
                             <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                               {on ? "Selected" : "Choose"}
                             </span>
@@ -394,7 +394,7 @@ export default function ContactPage() {
                   onClick={() => pick(t.key)}
                   aria-pressed={type?.key === t.key}
                   className={cn(
-                    "inline-flex min-h-[38px] items-center gap-2 rounded-sm border px-3 text-[13px] transition-colors",
+                    "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-2 rounded-sm border px-3 text-[13px] transition-colors",
                     type?.key === t.key ? "border-[hsl(var(--gold))] text-foreground" : "border-border text-foreground/75 hover:border-[hsl(var(--gold)/0.6)]",
                   )}
                 >
@@ -406,8 +406,8 @@ export default function ContactPage() {
         </section>
 
         {/* ── The form ── */}
-        <section id="form" className="scroll-mt-20 bg-background py-16 sm:py-20">
-          <div className="container-main grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <section id="form" className="scroll-mt-20 bg-background py-10 sm:py-20">
+          <div className="container-main grid gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-8">
               <AnimatePresence mode="wait">
                 {outcome ? (
@@ -439,7 +439,7 @@ export default function ContactPage() {
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, ease: EASE }}
-                    className="space-y-10 border border-border bg-card p-6 shadow-[0_40px_80px_-60px_rgba(0,0,0,0.5)] sm:p-10"
+                    className="space-y-8 border border-border bg-card p-5 sm:space-y-10 shadow-[0_40px_80px_-60px_rgba(0,0,0,0.5)] sm:p-10"
                   >
                     {!CAN_SEND && (
                       <p className="border-l-2 border-[hsl(var(--gold))] bg-[hsl(var(--gold)/0.08)] px-4 py-3 text-sm text-foreground/85">

@@ -220,12 +220,12 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
       >
         <div
           className={cn(
-            "container-main flex items-center justify-between gap-6 transition-[height] duration-500 ease-weighted",
+            "container-main flex items-center justify-between gap-6 max-[359px]:gap-1 transition-[height] duration-500 ease-weighted",
             solid && scrolled ? "h-16" : "h-16 md:h-20",
           )}
         >
           {/* Brand */}
-          <Link to="/" className="group flex items-center gap-3 shrink-0" aria-label="Ijebu-Igbo Heritage — home">
+          <Link to="/" className="group flex items-center gap-3 shrink-0 max-[359px]:gap-2" aria-label="Ijebu-Igbo Heritage — home">
             <img src="/logo-tp.webp" alt="" width={44} height={44} className="h-10 w-10 md:h-11 md:w-11" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-[1.2rem] font-semibold text-[hsl(var(--ivory))] tracking-wide">Ijebu-Igbo</span>
@@ -274,7 +274,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center gap-1 max-[359px]:gap-0 sm:gap-2">
             <button
               type="button"
               onClick={() => setLang(lang === "en" ? "yo" : "en")}
@@ -344,7 +344,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
             transition={{ duration: 0.3 }}
             className="fixed inset-0 z-[65] bg-royal grain xl:hidden overflow-y-auto"
           >
-            <div className="container-main relative z-10 flex min-h-full flex-col pt-24 pb-10 safe-area-bottom">
+            <div className="container-main relative z-10 flex min-h-full flex-col pb-8 pt-20 safe-area-bottom">
               <nav aria-label="Mobile primary">
                 <ol className="border-t border-white/10">
                   {NAV_LINKS.map((l, i) => {
@@ -355,21 +355,21 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.05 + i * 0.04, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                        className="border-b border-white/10 py-1"
+                        className="border-b border-white/10"
                       >
                         <div className="flex items-center">
                           <Link
                             ref={i === 0 ? firstLinkRef : undefined}
                             to={l.href}
                             aria-current={active ? "page" : undefined}
-                            className="flex min-h-[52px] flex-1 items-baseline gap-4 py-3"
+                            className="flex min-h-[48px] flex-1 items-baseline gap-3 py-2.5"
                           >
                             <span className="w-6 text-[11px] font-semibold tabular-nums tracking-[0.2em] text-gold-light">
                               {String(i + 1).padStart(2, "0")}
                             </span>
                             <span
                               className={cn(
-                                "font-display text-[1.75rem] leading-none",
+                                "font-display text-[1.5rem] leading-none",
                                 active ? "italic text-gold-light" : "text-[hsl(var(--ivory))]",
                               )}
                             >
@@ -398,7 +398,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                                 animate={{ height: "auto", opacity: 1 }}
                                 exit={{ height: 0, opacity: 0 }}
                                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                                className="overflow-hidden pl-10"
+                                className="overflow-hidden pl-9"
                               >
                                 {l.children.map((c) => (
                                   <li key={c.href + c.label}>
@@ -448,15 +448,15 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                 </ol>
               </nav>
 
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+              <div className="mt-4 flex flex-wrap gap-x-6">
                 {SECONDARY_LINKS.map((l) => (
-                  <Link key={l.href} to={l.href} className="text-sm text-white/60 hover:text-white py-2">
+                  <Link key={l.href} to={l.href} className="text-sm inline-flex min-h-[44px] items-center text-white/70 hover:text-white">
                     {l.label}
                   </Link>
                 ))}
               </div>
 
-              <div className="mt-auto pt-10 grid gap-3">
+              <div className="mt-auto pt-6 grid gap-3">
                 <Link to="/contribute" className="btn-primary w-full">
                   Contribute to Heritage <ArrowUpRight size={14} aria-hidden />
                 </Link>

@@ -67,7 +67,7 @@ const Index = () => {
         <PeopleSection />
         <ArchiveTeaser />
         <LibraryTeaser />
-        <ContributeSection />
+        <ContributeSection variant="feature" />
         <FAQ limit={3} />
       </main>
       <Footer />

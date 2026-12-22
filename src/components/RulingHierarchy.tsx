@@ -19,9 +19,9 @@ const gradeTwo = [
     area: "Oke-Sopen",
     name: "His Royal Highness, Alayeluwa Oba Mufutau Adesesan Yusuf",
     photo: "/images/oke-sopen/oba-sopenlukale-mufutau-adesesan-yusuf.webp",
-    color: "from-amber-700 to-amber-500",
-    accent: "border-amber-500/40 bg-amber-50",
-    badge: "bg-amber-100 text-amber-800",
+    color: "from-royal to-brown",
+    accent: "border-[hsl(var(--gold)/0.35)] bg-card",
+    badge: "bg-accent text-royal",
     Baales: [
       "Tirojaiye","Atake","Papanla","Oshunbudepo","Togunberu","Gbokutaru",
       "Lakadi","Aiyetoro","Tolorunmodi","Aiyesan","Ajebandele Nugba",
@@ -36,9 +36,9 @@ const gradeTwo = [
     area: "Okeagbo",
     name: "His Royal Highness Oba Stephen Adekoya, The Bejeroku of Oke-Agbo",
     photo: "/images/oke-agbo/oba-bejeroku-stephen-adekoya.webp",
-    color: "from-emerald-700 to-emerald-500",
-    accent: "border-emerald-500/40 bg-emerald-50",
-    badge: "bg-emerald-100 text-emerald-800",
+    color: "from-royal to-brown",
+    accent: "border-[hsl(var(--gold)/0.35)] bg-card",
+    badge: "bg-accent text-royal",
     Baales: [
       "Imoogbo","Torimoguje","Etemi","Oshoko","Etemi Jarad","Dandola",
       "Fowoseje","Iyaniwura","Talaga Akinbambo","Erilope","Idagolu",
@@ -53,9 +53,9 @@ const gradeTwo = [
   {
     title: "Olokine",
     area: "Ojowo",
-    color: "from-blue-700 to-blue-500",
-    accent: "border-blue-500/40 bg-blue-50",
-    badge: "bg-blue-100 text-blue-800",
+    color: "from-royal to-brown",
+    accent: "border-[hsl(var(--gold)/0.35)] bg-card",
+    badge: "bg-accent text-royal",
     name: "His Royal Highness Oba Abdulrasheed Abayomi Banjo, PhD — Akereburu, Orilonise I",
     photo: "/images/ojowo/oba-olokine-abdulrasheed-banjo.webp",
     queenName: "Her Royal Highness Olori Oluyinka Banjo, FISLT — The Olori Olokine of Ojowo",
@@ -85,9 +85,9 @@ const gradeTwo = [
     photo: "/images/atikori/oba-keegbo-ibitoye-solaja.webp",
     queenName: "Her Royal Highness Olori Yemisi Solaja — The Olori Keegbo of Atikori",
     queenPhoto: "/images/atikori/olori-yemisi-solaja.webp",
-    color: "from-purple-700 to-purple-500",
-    accent: "border-purple-500/40 bg-purple-50",
-    badge: "bg-purple-100 text-purple-800",
+    color: "from-royal to-brown",
+    accent: "border-[hsl(var(--gold)/0.35)] bg-card",
+    badge: "bg-accent text-royal",
     Baales: [
       "Ogbirigbiri","Omitu","Legbata","Ilero","Lokuta","Lagada","Lajao",
       "Amula","Tolore","Papa Ologboni","Ipakodo","Oduja","Dagbolu",
@@ -100,9 +100,9 @@ const gradeTwo = [
     area: "Japara",
     name: "His Royal Highness, Alayeluwa Oba Aderemi Adewale Ogunye (JP), Ilufemiloye — The Abijaparako of Japara (Kotolori-Ojuule I)",
     photo: "/images/japara/oba-abijaparako-aderemi-adewale-ogunye.webp",
-    color: "from-rose-700 to-rose-500",
-    accent: "border-rose-500/40 bg-rose-50",
-    badge: "bg-rose-100 text-rose-800",
+    color: "from-royal to-brown",
+    accent: "border-[hsl(var(--gold)/0.35)] bg-card",
+    badge: "bg-accent text-royal",
     Baales: [
       "Loni","Okoliwo","Okoneki","Agbalashan","Araromi Badewa","Idagolu",
       "Okoliyan","Aba Meshu","Aba Lago","Idiegun","Abarika Agbena",
@@ -117,9 +117,9 @@ const gradeTwo = [
     area: "Imope-Ijebu",
     name: "His Royal Highness, Alaiyeluwa Oba Tajudeen Kolawole Ibirogbo Adesujibomi Omotayo — The Onimope of Imope-Ijebu",
     photo: "/images/imope-ijebu/oba-onimope-tajudeen-omotayo.webp",
-    color: "from-cyan-700 to-cyan-500",
-    accent: "border-cyan-500/40 bg-cyan-50",
-    badge: "bg-cyan-100 text-cyan-800",
+    color: "from-royal to-brown",
+    accent: "border-[hsl(var(--gold)/0.35)] bg-card",
+    badge: "bg-accent text-royal",
     Baales: [],
   },
   {
@@ -127,9 +127,9 @@ const gradeTwo = [
     area: "Aparaki",
     name: "His Royal Highness Oba Prof. Julius Adeniyi Benedict-Ogunfowora, Rudewoluakannisuru I — The Alaparaki of Aparaki",
     photo: "/images/aparaki/oba-alaparaki-julius-benedict-ogunfowora.webp",
-    color: "from-orange-700 to-orange-500",
-    accent: "border-orange-500/40 bg-orange-50",
-    badge: "bg-orange-100 text-orange-800",
+    color: "from-royal to-brown",
+    accent: "border-[hsl(var(--gold)/0.35)] bg-card",
+    badge: "bg-accent text-royal",
     Baales: [],
   },
 ];
@@ -156,15 +156,15 @@ function ObaCard({ oba, index }: { oba: typeof gradeTwo[0]; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.08, ease }}
-      className={`rounded-2xl border-2 ${oba.accent} overflow-hidden`}
+      className={`rounded-2xl border ${oba.accent} overflow-hidden`}
     >
       {/* Header */}
       <button
         onClick={() => setOpen((v) => !v)}
         className="w-full text-left"
       >
-        <div className={`bg-gradient-to-r ${oba.color} px-5 py-4 flex items-center justify-between gap-4`}>
-          <div className="flex items-center gap-4 min-w-0">
+        <div className={`bg-gradient-to-r ${oba.color} px-4 py-3 sm:px-5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4`}>
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             {/* Oba photo (+ Olori if present) */}
             <div className="flex items-center shrink-0">
               <ImageWithSkeleton
@@ -279,12 +279,12 @@ function ObaCard({ oba, index }: { oba: typeof gradeTwo[0]; index: number }) {
                         className="bg-background rounded-xl border border-border p-3.5 space-y-1"
                       >
                         <div className="flex items-start gap-2">
-                          <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center shrink-0 mt-0.5">
-                            <User size={14} className="text-blue-600" />
+                          <div className="w-8 h-8 rounded-full bg-surface flex items-center justify-center shrink-0 mt-0.5">
+                            <User size={14} className="text-gold-ink" />
                           </div>
                           <div>
                             <h5 className="font-bold text-foreground text-sm leading-tight">{chief.name}</h5>
-                            <p className="text-accent text-xs font-semibold mt-0.5">{chief.title}</p>
+                            <p className="text-gold-ink text-xs font-semibold mt-0.5">{chief.title}</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-1.5 text-muted-foreground text-xs pl-10">
@@ -379,7 +379,7 @@ export default function RulingHierarchy() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease }}
-          className="text-center max-w-2xl mx-auto mb-10 sm:mb-14"
+          className="max-w-2xl mx-auto mb-8 sm:mb-14 sm:text-center"
         >
           <h2 className="label-accent">Royal Structure</h2>
           <h3 className="heading-section">The Ijebu-Igbo Ruling Hierarchy</h3>
@@ -395,9 +395,9 @@ export default function RulingHierarchy() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease }}
-          className="mb-12"
+          className="mb-8 sm:mb-12"
         >
-          <h3 className="font-display font-bold text-foreground text-xl sm:text-2xl mb-4 text-center">
+          <h3 className="font-display font-bold text-foreground text-xl sm:text-2xl mb-4 sm:text-center">
             Ijebu-Igbo Traditional Council — Organisational Chart
           </h3>
           <div className="rounded-2xl overflow-hidden border border-border shadow-sm">
@@ -416,7 +416,7 @@ export default function RulingHierarchy() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease }}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12"
+          className="grid grid-cols-2 gap-3 sm:gap-6 mb-8 sm:mb-12"
         >
           {[
             { label: "Previous Orimolusi", src: "/images/oba-adeboye.webp", name: "Late Oba Joel Adeboye", slug: "adeboye" },
@@ -441,8 +441,8 @@ export default function RulingHierarchy() {
                   </span>
                 </div>
               </div>
-              <div className="p-4 text-center border-t border-border">
-                <p className="text-xs font-bold text-accent uppercase tracking-widest mb-1">{king.label}</p>
+              <div className="p-3 sm:p-4 text-center border-t border-border">
+                <p className="text-xs font-bold text-gold-ink uppercase tracking-widest mb-1">{king.label}</p>
                 <h4 className="font-display font-bold text-foreground text-sm sm:text-base leading-snug group-hover:text-primary transition-colors">
                   {king.name}
                 </h4>
@@ -460,7 +460,7 @@ export default function RulingHierarchy() {
           transition={{ duration: 0.6, ease }}
           className="relative mb-10"
         >
-          <div className="bg-gradient-to-r from-primary to-primary/80 rounded-2xl p-6 sm:p-10 text-center shadow-elevated relative overflow-hidden">
+          <div className="bg-gradient-to-r from-royal to-royal/80 rounded-2xl p-6 sm:p-10 text-center shadow-elevated relative overflow-hidden">
             <div className="absolute inset-0 opacity-10"
               style={{ backgroundImage: "radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 50%, white 1px, transparent 1px)", backgroundSize: "60px 60px" }}
             />
@@ -504,8 +504,8 @@ export default function RulingHierarchy() {
           className="flex items-center gap-4 mb-6"
         >
           <div className="flex-1 h-px bg-border" />
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest whitespace-nowrap">
-            Town Obas — Click to expand Baales
+          <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest text-center sm:whitespace-nowrap">
+            Town Obas — Tap to see their Baales
           </span>
           <div className="flex-1 h-px bg-border" />
         </motion.div>
@@ -552,7 +552,7 @@ export default function RulingHierarchy() {
           transition={{ duration: 0.6, ease }}
           className="bg-card rounded-2xl border border-border overflow-hidden shadow-sm"
         >
-          <div className="bg-primary px-6 py-4">
+          <div className="bg-royal px-6 py-4">
             <h4 className="font-display font-bold text-white text-lg">Summary</h4>
           </div>
           <div className="divide-y divide-border">

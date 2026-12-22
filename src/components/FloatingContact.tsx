@@ -1,39 +1,23 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Mail, MessageCircle, X } from "lucide-react";
+import { SITE_CONTACT } from "@/config/site";
 
-const contactInfo = {
-  phone: "+234 000 000 0000",
-  email: "hello@ijebu-igbo-heritage.example",
-  whatsapp: "2340000000000",
-};
+const STYLE = "bg-royal hover:bg-royal/90 active:bg-royal/95 border border-accent/30";
+
+/** Only the channels filled in in src/config/site.ts; with none set the button is not shown. */
+const contactOptions = [
+  SITE_CONTACT.phone && { icon: Phone, label: "Call Us", href: `tel:${SITE_CONTACT.phone.replace(/[^+\d]/g, "")}` },
+  SITE_CONTACT.email && { icon: Mail, label: "Email", href: `mailto:${SITE_CONTACT.email}` },
+  SITE_CONTACT.whatsapp && { icon: MessageCircle, label: "WhatsApp", href: `https://wa.me/${SITE_CONTACT.whatsapp.replace(/\D/g, "")}` },
+]
+  .filter((o) => !!o)
+  .map((o, i) => ({ ...o, color: STYLE, delay: 0.1 + i * 0.05 }));
 
 export default function FloatingContact() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const contactOptions = [
-    {
-      icon: Phone,
-      label: "Call Us",
-      href: `tel:+2340000000000`,
-      color: "bg-primary hover:bg-primary/90 active:bg-primary/95 border border-accent/30",
-      delay: 0.1,
-    },
-    {
-      icon: Mail,
-      label: "Email",
-      href: `mailto:${contactInfo.email}`,
-      color: "bg-primary hover:bg-primary/90 active:bg-primary/95 border border-accent/30",
-      delay: 0.15,
-    },
-    {
-      icon: MessageCircle,
-      label: "WhatsApp",
-      href: `https://wa.me/${contactInfo.whatsapp.replace(/\s/g, "")}`,
-      color: "bg-primary hover:bg-primary/90 active:bg-primary/95 border border-accent/30",
-      delay: 0.2,
-    },
-  ];
+  if (!contactOptions.length) return null;
 
   return (
     <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50 flex flex-col items-end gap-3 safe-area-bottom">
@@ -72,7 +56,7 @@ export default function FloatingContact() {
       {/* Main toggle button */}
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-xl flex items-center justify-center transition-all duration-300 touch-manipulation ${
+        className={`w-12 h-12 sm:w-16 sm:h-16 rounded-full shadow-xl flex items-center justify-center transition-all duration-300 touch-manipulation ${
           isOpen
             ? "bg-charcoal text-white rotate-0"
             : "bg-accent text-charcoal hover:bg-accent/90"

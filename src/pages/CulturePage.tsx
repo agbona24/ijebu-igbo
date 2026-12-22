@@ -11,7 +11,7 @@ const FILMS = ARCHIVE.filter((a) => a.video).slice(0, 4);
 function FestivalFilms() {
   if (!FILMS.length) return null;
   return (
-    <section aria-labelledby="films-title" className="bg-royal py-16 text-ivory sm:py-20">
+    <section aria-labelledby="films-title" className="bg-royal py-10 text-ivory sm:py-20">
       <div className="container-main">
         <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -22,7 +22,7 @@ function FestivalFilms() {
             All festival media
           </Link>
         </Reveal>
-        <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <ul className="mt-6 grid sm:mt-10 grid-cols-2 gap-4 lg:grid-cols-4">
           {FILMS.map((f) => (
             <li key={f.src}>
               <Link to={`/gallery?category=${encodeURIComponent(f.category)}`} className="group block">

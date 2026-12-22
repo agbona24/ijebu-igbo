@@ -39,8 +39,6 @@ export default function PeoplePage() {
   if (category && !cat) return <NotFound />;
 
   const path = cat ? `/people/${cat.key}` : "/people";
-  const heroes = PEOPLE.filter((p) => p.categories.includes("heroes"));
-  const political = PEOPLE.filter((p) => p.categories.some((c) => c === "politicians" || c === "political-leaders" || c === "public-office-holders"));
 
   return (
     <div className="min-h-screen bg-background">
@@ -59,7 +57,7 @@ export default function PeoplePage() {
           crumbs={cat ? [{ label: "People", to: "/people" }, { label: cat.label }] : [{ label: "People" }]}
           backdrop={section.image}
         >
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 sm:mt-10">
             <Link to="/contact?topic=contribution&type=person" className="btn-primary">
               <Plus size={15} aria-hidden /> Suggest a person
             </Link>
@@ -69,10 +67,10 @@ export default function PeoplePage() {
           </div>
         </PageHero>
 
-        {/* Directory */}
+        {/* Directory (heroes and political figures are filters here, not repeated as sections below) */}
         <section className="section-padding bg-background" aria-labelledby="directory-title">
           <div className="container-main">
-            <div className="grid gap-6 border-t border-foreground/15 pt-8 lg:grid-cols-12 lg:items-end">
+            <div className="grid gap-4 lg:gap-6 sm:border-t sm:border-foreground/15 sm:pt-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-6">
                 <p className="label-accent">The directory</p>
                 <h2 id="directory-title" className="heading-section">
@@ -92,13 +90,13 @@ export default function PeoplePage() {
               </label>
             </div>
 
-            <nav aria-label="People categories" className="mt-8">
-              <ul className="flex flex-wrap gap-2">
+            <nav aria-label="People categories" className="mt-4 sm:mt-8">
+              <ul className="scrollbar-hide -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
                 <li>
                   <Link
                     to="/people"
                     aria-current={!cat ? "page" : undefined}
-                    className={cn("inline-flex items-center gap-2 border px-3.5 py-2 text-sm", !cat ? "border-foreground bg-foreground text-background" : "border-border text-foreground hover:border-[hsl(var(--gold)/0.7)]")}
+                    className={cn("inline-flex whitespace-nowrap items-center gap-2 border px-3.5 min-h-[44px] sm:min-h-0 py-2 text-sm", !cat ? "border-foreground bg-foreground text-background" : "border-border text-foreground hover:border-[hsl(var(--gold)/0.7)]")}
                   >
                     Everyone <span className="text-xs opacity-60">{PEOPLE.length}</span>
                   </Link>
@@ -112,7 +110,7 @@ export default function PeoplePage() {
                         to={`/people/${c.key}`}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "inline-flex items-center gap-2 border px-3.5 py-2 text-sm",
+                          "inline-flex whitespace-nowrap items-center gap-2 border px-3.5 min-h-[44px] sm:min-h-0 py-2 text-sm",
                           active ? "border-foreground bg-foreground text-background" : "border-border hover:border-[hsl(var(--gold)/0.7)]",
                           !active && (n ? "text-foreground" : "text-muted-foreground"),
                         )}
@@ -126,7 +124,7 @@ export default function PeoplePage() {
             </nav>
 
             {results.length > 0 ? (
-              <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+              <ul className="mt-6 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
                 {results.map((p) => (
                   <li key={p.slug}>
                     <PersonCard person={p} />
@@ -151,47 +149,18 @@ export default function PeoplePage() {
 
         {!cat && (
           <>
-            <section className="section-padding bg-royal text-ivory" aria-labelledby="heroes-title">
-              <div className="container-main grid gap-10 lg:grid-cols-12">
-                <div className="lg:col-span-4">
-                  <p className="label-accent">Historical heroes &amp; legends</p>
-                  <h2 id="heroes-title" className="heading-section text-ivory">Those whose legacies shaped the kingdom</h2>
-                  <p className="mt-5 text-sm leading-relaxed text-white/65">
-                    Founders, pioneers and figures remembered in oral history and the royal records. More are added as their stories are documented.
-                  </p>
-                  <Link to="/people/heroes" className="link-gold mt-6 text-sm text-gold-light">All heroes &amp; legends</Link>
-                </div>
-                <ul className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:col-span-8">
-                  {heroes.map((p) => (
-                    <li key={p.slug}>
-                      <PersonCard person={p} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-
             <section className="section-padding bg-surface" aria-labelledby="politics-title">
-              <div className="container-main grid gap-10 lg:grid-cols-12">
+              <div className="container-main grid gap-6 sm:gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-4">
                   <p className="label-accent">Political history</p>
                   <h2 id="politics-title" className="heading-section">Public service, on the record</h2>
-                  <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-3 text-sm sm:mt-5 leading-relaxed text-muted-foreground">
                     Offices held, years of service and public contributions, documented factually and without party preference: legislators,
                     commissioners, local government chairmen, councillors, appointees and party leaders.
                   </p>
                 </div>
                 <div className="lg:col-span-8">
-                  {political.length > 0 && (
-                    <ul className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
-                      {political.map((p) => (
-                        <li key={p.slug}>
-                          <PersonCard person={p} />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <div className="mt-8">
+                  <div>
                     <EmptyBlock
                       block={{
                         type: "empty",

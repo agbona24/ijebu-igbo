@@ -91,7 +91,7 @@ export default function ObaProfilePage() {
 
         {/* At a glance + introduction */}
         <section id="record" className="section-padding bg-background">
-          <div className="container-main grid gap-14 lg:grid-cols-12">
+          <div className="container-main grid gap-9 sm:gap-14 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
               <dl className="border-t border-foreground/15 text-sm">
                 {[
@@ -102,7 +102,7 @@ export default function ObaProfilePage() {
                   ...(oba.town.baales ? [["Baales recorded", String(oba.town.baales)]] : []),
                   ...(oba.olori ? [["Olori", oba.olori.name.split(" — ")[0]]] : []),
                 ].map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-[8.5rem_1fr] gap-3 border-b border-foreground/15 py-4">
+                  <div key={k} className="grid grid-cols-[8.5rem_1fr] gap-3 border-b border-foreground/15 py-3 sm:py-4">
                     <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{k}</dt>
                     <dd className="text-foreground">{v}</dd>
                   </div>
@@ -113,11 +113,11 @@ export default function ObaProfilePage() {
             <div className="lg:col-span-8">
               <Reveal>
                 <p className="label-accent">Biography</p>
-                <p className="font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.3rem)] leading-[1.2] text-foreground">{oba.intro}</p>
+                <p className="font-display text-[clamp(1.3rem,0.95rem+1.4vw,2.3rem)] leading-[1.3] sm:leading-[1.2] text-foreground">{oba.intro}</p>
               </Reveal>
 
               {oba.biography ? (
-                <Reveal delay={0.1} className="mt-10 max-w-[68ch] space-y-6 text-[17px] leading-[1.8] text-foreground/80">
+                <Reveal delay={0.1} className="mt-6 max-w-[68ch] space-y-5 text-[16px] leading-[1.7] sm:mt-10 sm:space-y-6 sm:text-[17px] sm:leading-[1.8] text-foreground/80">
                   {oba.biography.map((p, i) => (
                     <p key={i} className={i === 0 ? "drop-cap" : undefined}>{p}</p>
                   ))}
@@ -145,14 +145,14 @@ export default function ObaProfilePage() {
             <div className="container-main">
               <Reveal>
                 <p className="label-accent">Royal history</p>
-                <h2 id="milestones" className="heading-section mb-12">Milestones of the reign</h2>
+                <h2 id="milestones" className="heading-section mb-6 sm:mb-12">Milestones of the reign</h2>
               </Reveal>
               <ol className="grid border-t border-foreground/15 sm:grid-cols-2 lg:grid-cols-3">
                 {oba.milestones.map((m, i) => (
                   <Reveal key={i} delay={(i % 3) * 0.06}>
-                    <li className="h-full border-b border-foreground/15 py-7 pr-6">
-                      <p className="font-num text-3xl text-gold-ink tabular-nums">{m.year}</p>
-                      <p className="mt-2 text-[15px] leading-relaxed text-foreground/80">{m.event}</p>
+                    <li className="grid h-full grid-cols-[6.5rem_1fr] items-baseline gap-3 border-b border-foreground/15 py-3.5 sm:block sm:py-7 sm:pr-6">
+                      <p className="font-num text-lg text-gold-ink sm:text-3xl tabular-nums">{m.year}</p>
+                      <p className="text-[15px] leading-snug sm:mt-2 sm:leading-relaxed text-foreground/80">{m.event}</p>
                     </li>
                   </Reveal>
                 ))}
@@ -167,9 +167,22 @@ export default function ObaProfilePage() {
             <div className="container-main relative z-10">
               <Reveal className="on-dark">
                 <p className="label-accent">Historical record</p>
-                <h2 id="rulers" className="heading-section text-ivory mb-12">The rulers of {oba.town.name}</h2>
+                <h2 id="rulers" className="heading-section text-ivory mb-6 sm:mb-12">The rulers of {oba.town.name}</h2>
               </Reveal>
-              <div className="overflow-x-auto">
+              {/* Phones: a list. The five-column table does not fit and hid the years off-screen. */}
+              <ol className="border-t border-white/15 sm:hidden">
+                {oba.pastRulers.map((r) => (
+                  <li key={r.no} className="grid grid-cols-[1.75rem_1fr_auto] items-baseline gap-2 border-b border-white/10 py-3">
+                    <span className="font-display tabular-nums text-gold-light">{r.no}</span>
+                    <span className="min-w-0">
+                      <span className={`block font-display text-[1.05rem] leading-snug ${r.current ? "text-gold-light" : "text-ivory"}`}>{r.title} {r.name}</span>
+                      {(r.house ?? r.note) && <span className="block text-[13px] leading-snug text-white/60">{r.house ?? r.note}</span>}
+                    </span>
+                    <span className="max-w-[6.5rem] text-right text-[13px] tabular-nums text-white/70">{r.years}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="hidden overflow-x-auto sm:block">
                 <table className="w-full min-w-[560px] text-left text-sm">
                   <caption className="sr-only">Recorded heads of {oba.town.name}, in order</caption>
                   <thead>
@@ -203,7 +216,7 @@ export default function ObaProfilePage() {
           <div className="container-main">
             <Reveal>
               <p className="label-accent">Photographs</p>
-              <h2 id="photos" className="heading-section mb-10">From the archive</h2>
+              <h2 id="photos" className="heading-section mb-6 sm:mb-10">From the archive</h2>
             </Reveal>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {photos.map((p, i) => (
@@ -228,15 +241,15 @@ export default function ObaProfilePage() {
             <div className="container-main">
               <Reveal>
                 <p className="label-accent">Related records</p>
-                <h2 id="related" className="heading-section mb-10">In the Heritage Library</h2>
+                <h2 id="related" className="heading-section mb-6 sm:mb-10">In the Heritage Library</h2>
               </Reveal>
               <ul className="grid gap-x-8 border-t border-foreground/15 sm:grid-cols-2">
                 {related.map((p) => (
                   <li key={p.slug} className="border-b border-foreground/15">
-                    <Link to={`/library/${p.slug}`} className="group flex items-start justify-between gap-6 py-6">
+                    <Link to={`/library/${p.slug}`} className="group flex items-start justify-between gap-6 py-4 sm:py-6">
                       <span>
                         <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{p.category}</span>
-                        <span className="mt-1.5 block font-display text-xl font-semibold leading-snug text-foreground group-hover:text-gold-ink">{p.title}</span>
+                        <span className="mt-1.5 block font-display text-lg font-semibold leading-snug sm:text-xl text-foreground group-hover:text-gold-ink">{p.title}</span>
                       </span>
                       <ArrowUpRight size={16} className="mt-1 shrink-0 text-gold-ink" aria-hidden />
                     </Link>
@@ -248,20 +261,20 @@ export default function ObaProfilePage() {
         )}
 
         {/* Other Obas */}
-        <section aria-labelledby="others" className="border-t border-foreground/10 bg-background py-14">
+        <section aria-labelledby="others" className="border-t border-foreground/10 bg-background py-9 sm:py-14">
           <div className="container-main">
             <h2 id="others" className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-muted-foreground">
               The Council of Obas
             </h2>
-            <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+            <ul className="mt-5 grid sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-3">
               <li>
-                <Link to="/royal/orimolusi/jaiyeoba-adebajo" className="inline-flex items-center gap-2 font-display text-xl text-foreground hover:text-gold-ink">
+                <Link to="/royal/orimolusi/jaiyeoba-adebajo" className="inline-flex min-h-[44px] items-center gap-2 font-display text-lg sm:min-h-0 sm:text-xl text-foreground hover:text-gold-ink">
                   <Crown size={14} className="text-gold" aria-hidden /> The Orimolusi
                 </Link>
               </li>
               {others.map((o) => (
                 <li key={o.slug}>
-                  <Link to={`/royal/obas/${o.slug}`} className="font-display text-xl text-foreground hover:text-gold-ink">
+                  <Link to={`/royal/obas/${o.slug}`} className="inline-flex min-h-[44px] items-center gap-1.5 font-display text-lg text-foreground sm:min-h-0 sm:text-xl hover:text-gold-ink">
                     The {o.title} <span className="text-muted-foreground">· {o.town.name}</span>
                   </Link>
                 </li>

@@ -7,6 +7,7 @@ import PageHero from "@/components/site/PageHero";
 import TownHeroLinks from "@/components/site/TownHeroLinks";
 import { TOWNS } from "@/data/towns";
 import Footer from "@/components/Footer";
+import ReadMore from "@/components/site/ReadMore";
 import TownLandmarks from "@/components/site/TownLandmarks";
 import FloatingContact from "@/components/FloatingContact";
 import BackToTop from "@/components/BackToTop";
@@ -185,7 +186,7 @@ function ChiefTable({ members }: { members: { name: string; title: string }[] })
           <span className="text-xs font-black text-accent/60 w-5 shrink-0 mt-0.5">{i + 1}.</span>
           <div>
             <p className="text-sm font-semibold text-foreground leading-tight">{m.name}</p>
-            <p className="text-xs text-accent font-medium mt-0.5">{m.title}</p>
+            <p className="text-xs text-gold-ink font-medium mt-0.5">{m.title}</p>
           </div>
         </div>
       ))}
@@ -201,7 +202,7 @@ function Council({ title, count, members, defaultOpen = false }: {
     <div className="rounded-2xl border border-border overflow-hidden">
       <button
         onClick={() => setOpen(v => !v)}
-        className="w-full flex items-center justify-between px-5 py-4 bg-primary hover:brightness-110 transition-all text-left"
+        className="w-full flex items-center justify-between px-5 py-4 bg-royal hover:brightness-110 transition-all text-left"
       >
         <div>
           <h4 className="font-display font-black text-accent text-base sm:text-lg">{title}</h4>
@@ -262,7 +263,7 @@ export default function OjowoKingdomPage() {
                   <ZoomableImage src={person.photo} alt={person.name} onClick={() => open(i)} />
                 </div>
                 <h3 className="font-display font-black text-foreground text-base leading-tight">{person.name}</h3>
-                <p className="text-accent font-semibold text-sm mt-1">{person.title}</p>
+                <p className="text-gold-ink font-semibold text-sm mt-1">{person.title}</p>
               </motion.div>
             ))}
           </div>
@@ -278,7 +279,7 @@ export default function OjowoKingdomPage() {
           </motion.div>
 
           {/* Quick facts */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 sm:gap-4 sm:mb-8">
             {[
               { icon: MapPin,    label: "Location",    value: "North-West Ogun State" },
               { icon: Crown,     label: "Ruler",       value: "Olokine" },
@@ -287,7 +288,7 @@ export default function OjowoKingdomPage() {
             ].map(({ icon: Icon, label, value }, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease }}
-                className="bg-primary/5 border border-primary/15 rounded-2xl p-4 text-center">
+                className="bg-primary/5 border border-primary/15 rounded-2xl p-3 text-center sm:p-4">
                 <Icon size={20} className="text-accent mx-auto mb-2" />
                 <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">{label}</p>
                 <p className="font-bold text-foreground text-sm">{value}</p>
@@ -295,6 +296,7 @@ export default function OjowoKingdomPage() {
             ))}
           </div>
 
+          <ReadMore label="Read the full history">
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             {[
               "Ojowo is the most westerly of the five urban settlements (Ugbo Maarun) that constitute Ijebu-Igbo, the headquarters of Ijebu North Local Government in Ogun State. In fact the name Ojowo means \"West — the place at which the sun sets.\"",
@@ -308,6 +310,7 @@ export default function OjowoKingdomPage() {
               </motion.p>
             ))}
           </div>
+          </ReadMore>
 
           {/* Landmarks & Religion */}
           <div className="mt-8 grid sm:grid-cols-2 gap-5">
@@ -341,12 +344,12 @@ export default function OjowoKingdomPage() {
       </section>
 
       {/* Vision & Mission */}
-      <section className="section-padding bg-primary">
+      <section className="section-padding bg-royal">
         <div className="container-main max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Direction</h2>
-            <h3 className="font-display text-3xl sm:text-4xl font-black text-primary-foreground">Vision &amp; Mission</h3>
+            <h3 className="font-display text-3xl sm:text-4xl font-black text-ivory">Vision &amp; Mission</h3>
           </motion.div>
           <div className="grid sm:grid-cols-2 gap-6">
             {[
@@ -368,7 +371,7 @@ export default function OjowoKingdomPage() {
                   </div>
                   <h4 className="font-display font-black text-accent text-lg">{label}</h4>
                 </div>
-                <p className="text-primary-foreground/80 text-sm leading-relaxed">{text}</p>
+                <p className="text-ivory/80 text-sm leading-relaxed">{text}</p>
               </motion.div>
             ))}
           </div>
@@ -379,7 +382,7 @@ export default function OjowoKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">History</h2>
             <h3 className="heading-section">Previous &amp; Present Rulers</h3>
           </motion.div>
@@ -387,12 +390,12 @@ export default function OjowoKingdomPage() {
             {rulers.map((r, i) => (
               <motion.div key={i} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.05, ease }}
-                className={`flex items-start gap-4 p-4 rounded-xl border transition-all ${r.current ? "bg-accent/10 border-accent/40 shadow-md" : "bg-card border-border"}`}>
+                className={`flex items-start gap-3 px-3 py-2.5 sm:gap-4 sm:p-4 rounded-xl border transition-all ${r.current ? "bg-accent/10 border-accent/40 shadow-md" : "bg-card border-border"}`}>
                 <span className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${r.current ? "bg-accent text-white" : "bg-primary/10 text-primary"}`}>
                   {r.no}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <p className={`font-bold text-sm leading-tight ${r.current ? "text-accent" : "text-foreground"}`}>
+                  <p className={`font-bold text-sm leading-tight ${r.current ? "text-gold-ink" : "text-foreground"}`}>
                     {r.title} {r.name}
                     {r.current && <span className="ml-2 text-xs bg-accent text-white px-2 py-0.5 rounded-full font-semibold">Current</span>}
                   </p>
@@ -409,7 +412,7 @@ export default function OjowoKingdomPage() {
       <section className="section-padding bg-muted/30">
         <div className="container-main">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Leadership</h2>
             <h3 className="heading-section">Ojowo Chiefs</h3>
           </motion.div>
@@ -427,7 +430,7 @@ export default function OjowoKingdomPage() {
       <section className="section-padding bg-background">
         <div className="container-main max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
-            className="text-center mb-10">
+            className="mb-6 text-left sm:mb-10 sm:text-center">
             <h2 className="label-accent mb-2">Calendar</h2>
             <h3 className="heading-section">Annual Activities &amp; Days</h3>
           </motion.div>
@@ -452,7 +455,7 @@ export default function OjowoKingdomPage() {
       </section>
 
       {/* Ojowo Anthem */}
-      <section className="section-padding bg-primary">
+      <section className="section-padding bg-royal">
         <div className="container-main max-w-xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }}
             className="text-center mb-8">
@@ -469,7 +472,7 @@ export default function OjowoKingdomPage() {
               line === "" ? (
                 <div key={i} className="h-4" />
               ) : (
-                <p key={i} className="text-primary-foreground font-display font-semibold text-lg sm:text-xl leading-relaxed">
+                <p key={i} className="text-ivory font-display font-semibold text-lg sm:text-xl leading-relaxed">
                   {line}
                 </p>
               )

@@ -16,14 +16,14 @@ import NotFound from "./NotFound";
 function SectionNav({ section, current }: { section: Section; current: string }) {
   const pages = (section.pages ?? []).filter((p) => !p.redirect);
   return (
-    <nav aria-label={`${section.title} pages`} className="mt-10 border-t border-white/10 pt-6">
-      <ol className="flex flex-wrap gap-2">
+    <nav aria-label={`${section.title} pages`} className="border-t border-white/10 pt-5 sm:mt-10 sm:pt-6">
+      <ol className="scrollbar-hide -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
         <li>
           <Link
             to={section.path}
             aria-current={current === section.path ? "page" : undefined}
             className={cn(
-              "inline-flex border px-4 py-2 text-sm transition-colors",
+              "inline-flex min-h-[44px] items-center whitespace-nowrap border px-4 py-2 text-sm transition-colors sm:min-h-0",
               current === section.path ? "border-accent bg-accent text-royal" : "border-white/15 text-white/75 hover:border-[hsl(var(--gold)/0.7)] hover:text-white",
             )}
           >
@@ -36,7 +36,7 @@ function SectionNav({ section, current }: { section: Section; current: string })
               to={p.path}
               aria-current={current === p.path ? "page" : undefined}
               className={cn(
-                "inline-flex border px-4 py-2 text-sm transition-colors",
+                "inline-flex min-h-[44px] items-center whitespace-nowrap border px-4 py-2 text-sm transition-colors sm:min-h-0",
                 current === p.path ? "border-accent bg-accent text-royal" : "border-white/15 text-white/75 hover:border-[hsl(var(--gold)/0.7)] hover:text-white",
               )}
             >
@@ -79,11 +79,12 @@ function Overview({ section }: { section: Section }) {
             {pages.map((p, i) => (
               <li key={p.path} className="bg-background">
                 <Reveal delay={0.03 * (i % 3)} className="h-full">
-                  <Link to={p.path} className="group flex h-full flex-col p-7 transition-colors hover:bg-surface sm:p-8">
-                    <span className="text-[10px] font-semibold tracking-[0.24em] text-gold-ink">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="mt-4 font-display text-[1.6rem] leading-tight text-foreground group-hover:text-gold-ink">{p.title}</span>
-                    {(p.intro ?? p.note) && <span className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.intro ?? p.note}</span>}
-                    <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+                  <Link to={p.path} className="group relative flex h-full flex-col p-4 pr-12 transition-colors hover:bg-surface sm:p-8">
+                    <span className="hidden text-[10px] font-semibold tracking-[0.24em] text-gold-ink sm:block">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-display text-[1.2rem] sm:mt-4 sm:text-[1.6rem] leading-tight text-foreground group-hover:text-gold-ink">{p.title}</span>
+                    {(p.intro ?? p.note) && <span className="mt-1 line-clamp-2 text-sm leading-relaxed sm:mt-3 sm:line-clamp-none text-muted-foreground">{p.intro ?? p.note}</span>}
+                    <ArrowRight size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-gold-ink sm:hidden" aria-hidden />
+                    <span className="mt-auto hidden items-center gap-2 pt-6 text-[11px] sm:inline-flex font-semibold uppercase tracking-[0.2em] text-foreground">
                       Open <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" aria-hidden />
                     </span>
                   </Link>
@@ -93,7 +94,7 @@ function Overview({ section }: { section: Section }) {
           </ul>
         </div>
       </section>
-      <ContributeSection compact />
+      <ContributeSection />
     </Shell>
   );
 }
@@ -123,7 +124,8 @@ export default function SectionPage({ path: forced }: { path?: string }) {
         <SectionNav section={s} current={page.path} />
       </PageHero>
       <BlockList blocks={page.blocks ?? []} />
-      <ContributeSection compact />
+      {/* A page whose own "being documented" block already asks for contributions needs no second ask. */}
+      {!(page.blocks ?? []).some((b) => b.type === "empty" && b.contribute) && <ContributeSection />}
     </Shell>
   );
 }

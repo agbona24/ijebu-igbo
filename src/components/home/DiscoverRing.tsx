@@ -88,8 +88,8 @@ function Panel({ item, i, turn }: { item: Discover; i: number; turn: MotionValue
 
 function Header() {
   return (
-    <Reveal className="mx-auto max-w-3xl text-center">
-      <p className="label-accent on-dark justify-center">Discover Ijebu-Igbo</p>
+    <Reveal className="mx-auto max-w-3xl sm:text-center">
+      <p className="label-accent on-dark sm:justify-center">Discover Ijebu-Igbo</p>
       <h2 id="discover-title" className="heading-section text-ivory">
         Every side of the story, <span className="italic text-gold-light">all around you</span>
       </h2>
@@ -99,13 +99,13 @@ function Header() {
 
 function Strip() {
   return (
-    <section aria-labelledby="discover-title" className="grain relative bg-royal py-20 text-ivory sm:py-24">
+    <section aria-labelledby="discover-title" className="grain relative bg-royal py-11 text-ivory sm:py-24">
       <div className="container-main relative z-10">
         <Header />
       </div>
-      <ul className="scrollbar-hide relative z-10 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:px-8">
+      <ul className="scrollbar-hide relative z-10 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mt-10 sm:gap-4 sm:scroll-px-8 sm:px-8 sm:pb-4">
         {DISCOVER.map((d, i) => (
-          <li key={d.title} className="w-[72%] shrink-0 snap-center sm:w-[42%] md:w-[30%]">
+          <li key={d.title} className="w-[56%] shrink-0 snap-start sm:w-[42%] md:w-[30%]">
             <Link to={d.href} className="group block">
               <div className="relative aspect-[3/4] overflow-hidden bg-black">
                 <img

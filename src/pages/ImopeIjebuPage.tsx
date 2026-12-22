@@ -37,17 +37,19 @@ export default function ImopeIjebuPage() {
       </PageHero>
 
       {/* Royal Portrait */}
-      <section className="bg-surface py-10 sm:py-14">
+      <section className="bg-surface py-8 sm:py-10">
         <div className="container-main">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.6, ease }} className="text-center max-w-[280px] mx-auto">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-square mb-4">
+            transition={{ duration: 0.6, ease }} className="mx-auto flex max-w-xl items-center gap-5 text-left sm:gap-8">
+            <div className="relative w-28 shrink-0 rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-square sm:w-36">
               <ZoomableImage src={galleryImages[0].src} alt={galleryImages[0].alt} onClick={() => open(0)} />
             </div>
-            <h3 className="font-display font-black text-foreground text-lg leading-tight">
-              His Royal Highness Oba Tajudeen Kolawole Ibirogbo Adesujibomi Omotayo
-            </h3>
-            <p className="text-accent font-semibold text-sm mt-1">The Onimope of Imope-Ijebu</p>
+            <div>
+              <h3 className="font-display font-black text-foreground text-lg leading-tight">
+                His Royal Highness Oba Tajudeen Kolawole Ibirogbo Adesujibomi Omotayo
+              </h3>
+              <p className="text-gold-ink font-semibold text-sm mt-1">The Onimope of Imope-Ijebu</p>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -60,10 +62,10 @@ export default function ImopeIjebuPage() {
             <h3 className="heading-section mb-6">About Imope-Ijebu</h3>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-4 mb-8 max-w-md">
+          <div className="grid grid-cols-2 gap-3 mb-6 sm:gap-4 sm:mb-8 max-w-md">
             <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ duration: 0.5, ease }}
-              className="bg-primary/5 border border-primary/15 rounded-2xl p-4 text-center">
+              className="bg-primary/5 border border-primary/15 rounded-2xl p-3 text-center sm:p-4">
               <Crown size={20} className="text-accent mx-auto mb-2" />
               <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">Ruler</p>
               <p className="font-bold text-foreground text-sm">Onimope</p>

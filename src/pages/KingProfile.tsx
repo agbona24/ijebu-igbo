@@ -107,33 +107,33 @@ export default function KingProfile() {
       <main id="main">
         {/* ── Masthead ─────────────────────────────────────────────── */}
         <section className="grain relative overflow-hidden bg-royal text-ivory">
-          <div className="container-main relative z-10 grid gap-14 pb-16 pt-28 sm:pt-32 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-24 lg:pt-36">
+          <div className="container-main relative z-10 grid gap-8 pb-10 pt-24 sm:gap-14 sm:pb-16 sm:pt-32 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-24 lg:pt-36">
             <div className="lg:col-span-7">
-              <nav aria-label="Breadcrumb" className="mb-10 text-[11px] uppercase tracking-[0.2em] text-white/45">
+              <nav aria-label="Breadcrumb" className="mb-6 text-[11px] sm:mb-10 uppercase tracking-[0.2em] text-white/45">
                 <Link to="/" className="hover:text-gold-light">Home</Link>
                 <span className="mx-2 opacity-50">/</span>
                 <Link to="/royal/obas" className="hover:text-gold-light">The Obas</Link>
                 <span className="mx-2 opacity-50">/</span>
                 <span className="text-white/70" aria-current="page">The Orimolusi</span>
               </nav>
-              <p className="mb-6 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-gold-light sm:text-xs">
-                <span className="h-px w-10 bg-accent" aria-hidden />
+              <p className="mb-3 flex items-center gap-3 sm:mb-6 sm:gap-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-gold-light sm:text-xs">
+                <span className="h-px w-7 bg-accent sm:w-10" aria-hidden />
                 {isPresent ? "The Reigning Orimolusi" : "Orimolusi of Ijebu-Igbo"}
               </p>
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, ease: EASE }}
-                className="heading-display text-[clamp(2.6rem,1.5rem+4.4vw,5.6rem)] text-ivory"
+                className="heading-display text-[clamp(2.2rem,1.1rem+4.4vw,5.6rem)] text-ivory"
               >
                 {king.name}
               </motion.h1>
               {king.subtitle && (
-                <p className="mt-6 max-w-2xl font-display text-xl italic leading-snug text-gold-light sm:text-2xl">{king.subtitle}</p>
+                <p className="mt-3 max-w-2xl font-display text-lg sm:mt-6 italic leading-snug text-gold-light sm:text-2xl">{king.subtitle}</p>
               )}
-              <dl className="mt-10 grid max-w-2xl border-t border-white/10 sm:grid-cols-2">
+              <dl className="mt-6 grid max-w-2xl sm:mt-10 border-t border-white/10 sm:grid-cols-2">
                 {facts.map(([k, v]) => (
-                  <div key={k} className="border-b border-white/10 py-4 sm:pr-6">
+                  <div key={k} className="border-b border-white/10 py-3 sm:py-4 sm:pr-6">
                     <dt className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">{k}</dt>
                     <dd className="mt-1 text-[15px] text-white/80">{v}</dd>
                   </div>
@@ -145,11 +145,11 @@ export default function KingProfile() {
             <div className="lg:col-span-5">
               <figure className="relative mx-auto max-w-[420px]">
                 <div className="relative">
-                <span aria-hidden className="absolute -right-3 -top-3 bottom-3 left-3 border border-[hsl(var(--gold)/0.5)] sm:-right-5 sm:-top-5" />
+                <span aria-hidden className="absolute -right-3 -top-3 bottom-3 left-3 hidden border sm:block border-[hsl(var(--gold)/0.5)] sm:-right-5 sm:-top-5" />
                 <button
                   type="button"
                   onClick={() => lightbox.open(active)}
-                  className="relative block aspect-[4/5] w-full overflow-hidden bg-white/5"
+                  className="relative block aspect-square w-full overflow-hidden bg-white/5 sm:aspect-[4/5]"
                   aria-label="Enlarge portrait"
                 >
                   <AnimatePresence mode="wait">
@@ -189,7 +189,7 @@ export default function KingProfile() {
 
         {/* ── Quote ─────────────────────────────────────────────────── */}
         {king.quote && (
-          <section className="border-b border-foreground/10 bg-background py-16 sm:py-24">
+          <section className="border-b border-foreground/10 bg-background py-9 sm:py-24">
             <Reveal className="container-main mx-auto max-w-4xl text-center">
               <span className="font-display text-6xl leading-none text-gold" aria-hidden>“</span>
               <blockquote className="font-display text-[clamp(1.6rem,1.1rem+2vw,2.8rem)] leading-[1.25] text-foreground">
@@ -202,13 +202,13 @@ export default function KingProfile() {
 
         {/* ── Biography ─────────────────────────────────────────────── */}
         <section aria-labelledby="bio" className="section-padding bg-background">
-          <div className="container-main grid gap-14 lg:grid-cols-12">
+          <div className="container-main grid gap-9 sm:gap-14 lg:grid-cols-12">
             <aside className="lg:col-span-4">
               <div className="lg:sticky lg:top-28">
                 <p className="label-accent">Titles &amp; honours</p>
                 <ul className="border-t border-foreground/15">
                   {king.titles.map((t) => (
-                    <li key={t} className="flex items-start gap-3 border-b border-foreground/15 py-3.5 text-[15px] text-foreground/85">
+                    <li key={t} className="flex items-start gap-3 border-b border-foreground/15 py-2.5 text-[15px] sm:py-3.5 text-foreground/85">
                       <Crown size={13} className="mt-1.5 shrink-0 text-gold" aria-hidden /> {t}
                     </li>
                   ))}
@@ -219,9 +219,9 @@ export default function KingProfile() {
             <div className="lg:col-span-8">
               <Reveal>
                 <p className="label-accent">Biography</p>
-                <h2 id="bio" className="heading-section mb-10">The life and reign</h2>
+                <h2 id="bio" className="heading-section mb-5 sm:mb-10">The life and reign</h2>
               </Reveal>
-              <div className="max-w-[68ch] space-y-6 text-[17px] leading-[1.8] text-foreground/85">
+              <div className="max-w-[68ch] space-y-5 text-[16px] leading-[1.7] sm:space-y-6 sm:text-[17px] sm:leading-[1.8] text-foreground/85">
                 {king.biography.map((p, i) => (
                   <p key={i} className={i === 0 ? "drop-cap" : undefined}>{p}</p>
                 ))}
@@ -234,15 +234,15 @@ export default function KingProfile() {
         {king.achievements?.length > 0 && (
           <section aria-labelledby="contrib" className="grain relative bg-royal text-ivory">
             <div className="container-main relative z-10 section-padding">
-              <Reveal className="on-dark mb-12">
+              <Reveal className="on-dark mb-6 sm:mb-12">
                 <p className="label-accent">Historical record</p>
                 <h2 id="contrib" className="heading-section text-ivory">{isPresent ? "Milestones" : "Contributions & legacy"}</h2>
               </Reveal>
               <ol className="grid border-t border-white/10 md:grid-cols-2">
                 {king.achievements.map((a, i) => (
-                  <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-white/10 py-5 md:odd:pr-8 md:even:border-l md:even:pl-8">
-                    <span className="font-num text-2xl text-gold-light tabular-nums">{a.year}</span>
-                    <span className="text-[15px] leading-relaxed text-white/75">{a.event}</span>
+                  <li key={i} className="grid grid-cols-[4rem_1fr] gap-3 border-b border-white/10 py-3.5 sm:grid-cols-[6.5rem_1fr] sm:gap-4 sm:py-5 md:odd:pr-8 md:even:border-l md:even:pl-8">
+                    <span className="font-num text-lg text-gold-light sm:text-2xl tabular-nums">{a.year}</span>
+                    <span className="text-[15px] leading-snug text-white/75 sm:leading-relaxed">{a.event}</span>
                   </li>
                 ))}
               </ol>

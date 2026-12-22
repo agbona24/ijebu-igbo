@@ -52,16 +52,16 @@ export default function ArchiveTeaser() {
                   position={i === 1 ? "50% 20%" : undefined}
                   className={cn("transition-transform duration-[1.2s] ease-weighted group-hover:scale-105", i === 1 && "grayscale")}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-95 sm:via-black/10 sm:opacity-80 transition-opacity group-hover:opacity-100" />
                 {item.video && (
                   <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-black/30 backdrop-blur-sm">
                     <Play size={14} className="ml-0.5 fill-white text-white" aria-hidden />
                     <span className="sr-only">Film</span>
                   </span>
                 )}
-                <span className="absolute inset-x-4 bottom-4">
+                <span className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
                   <span className={cn("block text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-light", i > 0 && "hidden sm:block")}>{item.category}</span>
-                  <span className={cn("mt-1 block font-display leading-tight text-ivory", i === 0 ? "text-2xl sm:text-3xl" : "text-[15px] sm:text-lg line-clamp-2")}>
+                  <span className={cn("mt-1 block font-display leading-tight text-ivory", i === 0 ? "text-xl sm:text-3xl" : "text-[15px] sm:text-lg line-clamp-2")}>
                     {item.caption}
                   </span>
                 </span>
@@ -72,17 +72,17 @@ export default function ArchiveTeaser() {
         </div>
         </ScrollTilt>
 
-        <Reveal className="mt-10 flex flex-wrap gap-2">
+        <Reveal className="scrollbar-hide -mx-5 mt-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:mt-10 sm:flex-wrap sm:px-0">
           {counts.map(({ c, n }) => (
             <Link
               key={c}
               to={`/gallery?category=${encodeURIComponent(c)}`}
-              className="inline-flex min-h-[40px] items-center gap-2 border border-white/15 px-4 text-[12px] text-white/75 transition-colors hover:border-accent hover:text-gold-light"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 border border-white/15 sm:min-h-[40px] px-4 text-[12px] text-white/75 transition-colors hover:border-accent hover:text-gold-light"
             >
               {c} <span className="text-white/40 tabular-nums">{n}</span>
             </Link>
           ))}
-          <Link to="/gallery" className="inline-flex min-h-[40px] items-center gap-2 px-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-light">
+          <Link to="/gallery" className="inline-flex min-h-[44px] shrink-0 items-center gap-2 px-2 sm:min-h-[40px] text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-light">
             View all <ArrowRight size={13} aria-hidden />
           </Link>
         </Reveal>

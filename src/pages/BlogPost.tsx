@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Check, Link2, Share2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Seo from "@/components/Seo";
+import { keepNames } from "@/lib/keepNames";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import { Img, Reveal } from "@/components/site/primitives";
@@ -75,9 +76,9 @@ export default function BlogPost() {
       <main id="main">
         <article>
           {/* Masthead */}
-          <header className="bg-background pt-28 sm:pt-32">
+          <header className="bg-background pt-24 sm:pt-32">
             <div className="container-main">
-              <nav aria-label="Breadcrumb" className="mb-10 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+              <nav aria-label="Breadcrumb" className="mb-6 text-[11px] sm:mb-10 uppercase tracking-[0.2em] text-muted-foreground">
                 <Link to="/library" className="inline-flex items-center gap-2 hover:text-foreground">
                   <ArrowLeft size={13} aria-hidden /> Heritage Library
                 </Link>
@@ -85,17 +86,17 @@ export default function BlogPost() {
                 <Link to={`/library?category=${encodeURIComponent(post.category)}`} className="hover:text-foreground">{post.category}</Link>
               </nav>
 
-              <div className="mx-auto max-w-4xl text-center">
-                <p className="label-accent justify-center">{post.category}</p>
-                <h1 className="heading-display text-[clamp(2.4rem,1.5rem+3.6vw,4.6rem)] text-foreground">{post.title}</h1>
-                <p className="mx-auto mt-7 max-w-2xl font-display text-xl italic leading-snug text-foreground/70 sm:text-2xl">{post.excerpt}</p>
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-                  <span>Ijebu-Igbo Heritage</span>
-                  <span aria-hidden>·</span>
+              <div className="mx-auto max-w-4xl sm:text-center">
+                <p className="label-accent !hidden justify-center sm:!inline-flex">{post.category}</p>
+                <h1 className="heading-display text-[clamp(2rem,1.1rem+3.6vw,4.6rem)] leading-[1.05] text-foreground sm:leading-[0.95]">{keepNames(post.title)}</h1>
+                <p className="mx-auto mt-4 max-w-2xl font-display text-lg sm:mt-7 italic leading-snug text-foreground/70 sm:text-2xl">{post.excerpt}</p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-3 sm:mt-8 sm:justify-center sm:gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                  <span className="hidden sm:inline">Ijebu-Igbo Heritage</span>
+                  <span aria-hidden className="hidden sm:inline">·</span>
                   <span>{post.date}</span>
                   <span aria-hidden>·</span>
                   <span>{readingTime(post.content)} min read</span>
-                  <button type="button" onClick={share} className="inline-flex min-h-[36px] items-center gap-1.5 hover:text-foreground">
+                  <button type="button" onClick={share} className="ml-auto inline-flex min-h-[44px] sm:ml-0 sm:min-h-[36px] items-center gap-1.5 hover:text-foreground">
                     {copied ? <Check size={13} aria-hidden /> : <Share2 size={13} aria-hidden />}
                     {copied ? "Link copied" : "Share"}
                   </button>
@@ -104,14 +105,14 @@ export default function BlogPost() {
             </div>
           </header>
 
-          <figure className="container-main mt-12 sm:mt-16">
+          <figure className="container-main mt-5 sm:mt-16">
             <div className="mx-auto aspect-[16/9] max-w-6xl overflow-hidden bg-surface">
               <Img src={post.image} alt={post.title} position="50% 25%" eager />
             </div>
           </figure>
 
           {/* Body */}
-          <div className="container-main py-14 sm:py-20">
+          <div className="container-main py-8 sm:py-20">
             <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
               <aside className="hidden lg:col-span-3 lg:block">
                 <div className="sticky top-28 border-t border-foreground/15 pt-5 text-sm">
@@ -125,14 +126,14 @@ export default function BlogPost() {
               </aside>
 
               <div className="lg:col-span-8">
-                <div className="max-w-[68ch] space-y-7 text-[18px] leading-[1.8] text-foreground/85">
+                <div className="max-w-[68ch] space-y-5 text-[17px] leading-[1.7] sm:space-y-7 sm:text-[18px] sm:leading-[1.8] text-foreground/85">
                   {post.content.map((para, i) => (
                     <p key={i} className={i === 0 ? "drop-cap" : undefined}>{para}</p>
                   ))}
                 </div>
 
                 {/* Sources & corrections */}
-                <aside className="mt-14 max-w-[68ch] border-l-2 border-accent bg-card px-6 py-6">
+                <aside className="mt-9 max-w-[68ch] sm:mt-14 border-l-2 border-accent bg-card px-5 py-5 sm:px-6 sm:py-6">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-ink">Sources &amp; corrections</p>
                   <p className="mt-2 text-[15px] leading-relaxed text-foreground/75">
                     This account draws on the archive's documented records and the oral traditions of Ijebu-Igbo's towns
@@ -146,7 +147,7 @@ export default function BlogPost() {
                   </Link>
                 </aside>
 
-                <div className="mt-10 flex items-center gap-3 text-sm text-muted-foreground lg:hidden">
+                <div className="mt-6 flex items-center gap-3 text-sm text-muted-foreground lg:hidden">
                   <Link2 size={14} aria-hidden /> Filed under{" "}
                   <Link to={`/library?category=${encodeURIComponent(post.category)}`} className="text-foreground underline underline-offset-4">{post.category}</Link>
                 </div>
@@ -158,7 +159,7 @@ export default function BlogPost() {
         {/* Related */}
         <section aria-labelledby="related" className="section-padding bg-surface">
           <div className="container-main">
-            <Reveal className="mb-10 flex items-end justify-between gap-6">
+            <Reveal className="mb-6 flex items-end sm:mb-10 justify-between gap-6">
               <div>
                 <p className="label-accent">Continue reading</p>
                 <h2 id="related" className="heading-section">Related articles</h2>
@@ -167,16 +168,18 @@ export default function BlogPost() {
                 Next article <ArrowUpRight size={13} aria-hidden />
               </Link>
             </Reveal>
-            <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-x-8 gap-y-5 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
-                <article key={r.slug} className="group">
-                  <Link to={`/library/${r.slug}`} tabIndex={-1} aria-hidden className="block aspect-[3/2] overflow-hidden bg-background">
+                <article key={r.slug} className="group flex gap-4 sm:block">
+                  <Link to={`/library/${r.slug}`} tabIndex={-1} aria-hidden className="block h-24 w-24 shrink-0 overflow-hidden bg-background sm:h-auto sm:w-auto sm:aspect-[3/2]">
                     <Img src={r.image} alt="" position="50% 30%" className="transition-transform duration-1000 group-hover:scale-[1.04]" />
                   </Link>
-                  <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{r.category}</p>
-                  <h3 className="mt-2 font-display text-[1.45rem] font-semibold leading-snug text-foreground">
-                    <Link to={`/library/${r.slug}`} className="hover:text-gold-ink">{r.title}</Link>
+                  <div className="min-w-0">
+                  <p className="text-[10px] sm:mt-4 font-semibold uppercase tracking-[0.22em] text-gold-ink">{r.category}</p>
+                  <h3 className="mt-1.5 font-display text-[1.1rem] sm:mt-2 sm:text-[1.45rem] font-semibold leading-snug text-foreground">
+                    <Link to={`/library/${r.slug}`} className="hover:text-gold-ink">{keepNames(r.title)}</Link>
                   </h3>
+                  </div>
                 </article>
               ))}
             </div>

@@ -74,8 +74,8 @@ const galleryItems = (groups?: string[]) => {
 function BlockHeading({ title, count, action }: { title?: string; count?: number; action?: { to: string; label: string } }) {
   if (!title) return null;
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-t border-foreground/15 pt-6">
-      <h2 className="font-display text-[1.7rem] font-semibold leading-tight text-foreground sm:text-[2rem]">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 sm:mb-8 sm:gap-4 border-t border-foreground/15 pt-6">
+      <h2 className="font-display text-[1.45rem] font-semibold leading-tight text-foreground sm:text-[2rem]">
         {title}
         {count !== undefined && <span className="ml-3 align-middle text-sm font-normal text-muted-foreground">{count}</span>}
       </h2>
@@ -91,18 +91,18 @@ function BlockHeading({ title, count, action }: { title?: string; count?: number
 export function PlaceCard({ place }: { place: Place }) {
   const more = place.article ? `/library/${place.article}` : place.href;
   return (
-    <article className="group flex h-full flex-col border border-border bg-card">
-      <Link to={more} className="block aspect-[4/3] overflow-hidden bg-surface" tabIndex={-1} aria-hidden>
+    <article className="group flex h-full border border-border bg-card sm:flex-col">
+      <Link to={more} className="block w-[34%] shrink-0 overflow-hidden bg-surface sm:aspect-[4/3] sm:w-auto" tabIndex={-1} aria-hidden>
         <Img src={place.image} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
       </Link>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
         <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-ink">
           {place.category} · <Link to={place.href} className="hover:underline">{place.town}</Link>
         </p>
-        <h3 className="mt-2 font-display text-xl leading-tight text-foreground">
+        <h3 className="mt-1 font-display text-[1.1rem] leading-tight text-foreground sm:mt-2 sm:text-xl">
           <Link to={more} className="hover:text-gold-ink">{place.name}</Link>
         </h3>
-        {place.description && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{place.description}</p>}
+        {place.description && <p className="mt-2 line-clamp-2 text-sm sm:line-clamp-3 leading-relaxed text-muted-foreground">{place.description}</p>}
         <div className="mt-auto flex items-center gap-4 pt-4 text-[11px] font-semibold uppercase tracking-[0.18em]">
           <Link to={more} className="text-foreground hover:text-gold-ink">Learn more</Link>
           {place.mapQuery && (
@@ -138,12 +138,12 @@ export function PersonCard({ person }: { person: Person }) {
           </div>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
         <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">
-          {categoryLabel(person.categories[0])} · {person.town}
+          <span className="hidden sm:inline">{categoryLabel(person.categories[0])} · </span>{person.town}
         </p>
-        <h3 className="mt-2 font-display text-xl leading-tight text-foreground group-hover:text-gold-ink">{person.name}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{person.role}</p>
+        <h3 className="mt-1 font-display text-[1.05rem] leading-tight text-foreground group-hover:text-gold-ink sm:mt-2 sm:text-xl">{person.name}</h3>
+        <p className="mt-1 text-[13px] leading-snug text-muted-foreground sm:text-sm">{person.role}</p>
       </div>
     </Link>
   );
@@ -151,10 +151,10 @@ export function PersonCard({ person }: { person: Person }) {
 
 export function EmptyBlock({ block }: { block: Extract<Block, { type: "empty" }> }) {
   return (
-    <div className="grid gap-8 border border-dashed border-[hsl(var(--gold)/0.6)] bg-[hsl(var(--gold)/0.06)] p-7 sm:p-10 lg:grid-cols-12">
+    <div className="grid gap-6 border border-dashed sm:gap-8 border-[hsl(var(--gold)/0.6)] bg-[hsl(var(--gold)/0.06)] p-5 sm:p-10 lg:grid-cols-12">
       <div className="lg:col-span-7">
         <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink">Being documented</p>
-        <p className="mt-2 font-display text-2xl leading-tight text-foreground sm:text-[1.9rem]">{block.title}</p>
+        <p className="mt-2 font-display text-xl leading-tight text-foreground sm:text-[1.9rem]">{block.title}</p>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{block.body}</p>
         {block.contribute && (
           <Link to={`/contact?topic=contribution&type=${block.contribute}`} className="btn-dark mt-6 inline-flex">
@@ -189,7 +189,7 @@ function Articles({ block }: { block: Extract<Block, { type: "articles" }> }) {
         count={items.length}
         action={cat ? { to: `/library?category=${encodeURIComponent(cat)}`, label: "All in the library" } : undefined}
       />
-      <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-8 gap-y-5 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {grid.map((p, i) => (
           <Reveal key={p.slug} delay={0.04 * (i % 3)}>
             <ArticleCard post={p} />
@@ -197,11 +197,11 @@ function Articles({ block }: { block: Extract<Block, { type: "articles" }> }) {
         ))}
       </div>
       {list.length > 0 && (
-        <ul className="mt-12 divide-y divide-foreground/10 border-y border-foreground/10">
+        <ul className="mt-6 divide-y sm:mt-12 divide-foreground/10 border-y border-foreground/10">
           {list.map((p) => (
             <li key={p.slug}>
-              <Link to={`/library/${p.slug}`} className="group flex items-center justify-between gap-6 py-4">
-                <span className="font-display text-lg text-foreground group-hover:text-gold-ink">{p.title}</span>
+              <Link to={`/library/${p.slug}`} className="group flex items-center justify-between gap-6 py-3.5 sm:py-4">
+                <span className="font-display text-base text-foreground group-hover:text-gold-ink sm:text-lg">{p.title}</span>
                 <ArrowUpRight size={16} className="shrink-0 text-gold-ink" aria-hidden />
               </Link>
             </li>
@@ -218,7 +218,7 @@ function Places({ block }: { block: Extract<Block, { type: "places" }> }) {
   return (
     <>
       <BlockHeading title={block.title ?? "Places recorded"} count={items.length} action={{ to: "/explore/places", label: "All places" }} />
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-3 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((p) => (
           <li key={p.id}>
             <PlaceCard place={p} />
@@ -377,7 +377,7 @@ function Projects({ block }: { block: Extract<Block, { type: "projects" }> }) {
   return (
     <>
       <BlockHeading title={block.title ?? "Projects recorded so far"} />
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-3 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {places.map((p) => (
           <li key={p.id}>
             <PlaceCard place={p} />
@@ -426,7 +426,7 @@ export function BlockList({ blocks }: { blocks: Block[] }) {
   return (
     <>
       {visible.map((b, i) => (
-        <section key={i} className={cn("py-14 sm:py-20", i % 2 ? "bg-surface" : "bg-background")}>
+        <section key={i} className={cn("py-10 sm:py-20", i % 2 ? "bg-surface" : "bg-background")}>
           <div className="container-main">
             <BlockView block={b} />
           </div>
