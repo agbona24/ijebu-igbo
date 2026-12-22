@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Mail, MessageCircle, X } from "lucide-react";
-import { SITE_CONTACT } from "@/config/site";
+import { SITE_CONTACT, whatsappLink } from "@/config/site";
 
 const STYLE = "bg-royal hover:bg-royal/90 active:bg-royal/95 border border-accent/30";
 
@@ -9,7 +9,7 @@ const STYLE = "bg-royal hover:bg-royal/90 active:bg-royal/95 border border-accen
 const contactOptions = [
   SITE_CONTACT.phone && { icon: Phone, label: "Call Us", href: `tel:${SITE_CONTACT.phone.replace(/[^+\d]/g, "")}` },
   SITE_CONTACT.email && { icon: Mail, label: "Email", href: `mailto:${SITE_CONTACT.email}` },
-  SITE_CONTACT.whatsapp && { icon: MessageCircle, label: "WhatsApp", href: `https://wa.me/${SITE_CONTACT.whatsapp.replace(/\D/g, "")}` },
+  SITE_CONTACT.whatsapp && { icon: MessageCircle, label: "WhatsApp", href: whatsappLink() },
 ]
   .filter((o) => !!o)
   .map((o, i) => ({ ...o, color: STYLE, delay: 0.1 + i * 0.05 }));
@@ -18,6 +18,21 @@ export default function FloatingContact() {
   const [isOpen, setIsOpen] = useState(false);
 
   if (!contactOptions.length) return null;
+
+  // One way to get in touch needs no menu: the button goes straight there.
+  if (contactOptions.length === 1) {
+    const only = contactOptions[0];
+    return (
+      <a
+        href={only.href}
+        {...(only.label === "WhatsApp" && { target: "_blank", rel: "noopener noreferrer" })}
+        aria-label={only.label === "WhatsApp" ? "Chat with us on WhatsApp" : only.label}
+        className="fixed bottom-32 right-4 z-40 mb-[env(safe-area-inset-bottom)] flex h-11 w-11 items-center justify-center rounded-full bg-accent text-charcoal shadow-lg transition-transform active:scale-95 sm:bottom-24 sm:right-6 sm:h-14 sm:w-14"
+      >
+        <only.icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
+      </a>
+    );
+  }
 
   return (
     <div className="fixed bottom-32 right-4 sm:bottom-24 sm:right-6 z-50 flex flex-col items-end gap-3 safe-area-bottom">
