@@ -50,7 +50,7 @@ export default defineConfig(({ mode }) => ({
         ].map((s) => ({ ...s, icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] })),
       },
       workbox: {
-        globPatterns: ["index.html", "assets/*.{js,css}", "assets/inter-{latin,latin-ext,vietnamese}-wght-normal-*.woff2", "assets/inter-latin-wght-italic-*.woff2", "logo-tp.webp"],
+        globPatterns: ["index.html", "assets/*.{js,css}", "assets/source-*-{latin,latin-ext,vietnamese}-wght-normal-*.woff2", "assets/source-serif-4-latin-wght-italic-*.woff2", "logo-tp.webp"],
         // Never answer "/" from the saved copy while the network works.
         directoryIndex: null,
         navigateFallback: null,
