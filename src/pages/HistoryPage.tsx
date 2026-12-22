@@ -22,19 +22,19 @@ function Entry({ e, index }: { e: TimelineEntry; index: number }) {
   const flip = index % 2 === 1;
   return (
     <Reveal>
-      <article className="relative grid gap-6 border-t border-foreground/15 py-7 md:grid-cols-12 md:gap-10 md:py-9">
+      <article className="relative grid gap-2 border-t border-foreground/15 py-5 md:py-7 md:grid-cols-12 md:gap-10 md:py-9">
         {/* Date column */}
         <div className="md:col-span-3">
-          <p className="font-display text-[clamp(2rem,1.5rem+1.6vw,3rem)] italic leading-none text-gold-ink tabular-nums">{e.date}</p>
+          <p className="font-display text-[clamp(1.2rem,0.4rem+3vw,3rem)] italic leading-none text-gold-ink tabular-nums">{e.date}</p>
         </div>
 
         {/* Text */}
         <div className={cn("md:col-span-6 lg:col-span-5", e.image && flip && "md:order-3")}>
-          <h3 className="font-display text-[1.75rem] font-semibold leading-tight text-foreground sm:text-[2rem]">{e.title}</h3>
-          <p className="mt-4 text-[15px] leading-relaxed text-foreground/75 sm:text-base">{e.description}</p>
+          <h3 className="font-display text-[1.35rem] font-semibold leading-tight text-foreground sm:text-[2rem]">{e.title}</h3>
+          <p className="mt-2 text-[15px] sm:mt-4 leading-relaxed text-foreground/75 sm:text-base">{e.description}</p>
 
           {(e.people?.length || e.towns?.length) && (
-            <dl className="mt-6 grid gap-3 text-sm">
+            <dl className="mt-3 grid gap-2 text-sm sm:mt-6 sm:gap-3">
               {e.people?.length ? (
                 <div className="flex flex-wrap gap-x-3 gap-y-1">
                   <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground pt-0.5">Personalities</dt>
@@ -46,7 +46,7 @@ function Entry({ e, index }: { e: TimelineEntry; index: number }) {
                   <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Towns</dt>
                   <dd className="flex flex-wrap gap-1.5">
                     {e.towns.map((k) => (
-                      <Link key={k} to={`/${k}`} className="border border-foreground/15 px-2 py-0.5 text-xs text-foreground/80 hover:border-accent hover:text-foreground">
+                      <Link key={k} to={`/${k}`} className="border border-foreground/15 px-2.5 py-1.5 text-xs sm:px-2 sm:py-0.5 text-foreground/80 hover:border-accent hover:text-foreground">
                         {townName(k)}
                       </Link>
                     ))}
@@ -57,7 +57,7 @@ function Entry({ e, index }: { e: TimelineEntry; index: number }) {
           )}
 
           {e.link && (
-            <Link to={e.link.to} className="link-gold mt-6 text-foreground">
+            <Link to={e.link.to} className="link-gold mt-4 sm:mt-6 text-foreground">
               {e.link.label} <ArrowRight size={13} aria-hidden />
             </Link>
           )}
@@ -65,8 +65,8 @@ function Entry({ e, index }: { e: TimelineEntry; index: number }) {
 
         {/* Image */}
         {e.image ? (
-          <figure className={cn("md:col-span-3 lg:col-span-4", flip && "md:order-2")}>
-            <div className="aspect-[4/3] overflow-hidden bg-surface">
+          <figure className={cn("mt-2 md:col-span-3 md:mt-0 lg:col-span-4", flip && "md:order-2")}>
+            <div className="aspect-[16/10] overflow-hidden bg-surface sm:aspect-[4/3]">
               <Img src={e.image.src} alt={e.image.alt} position={e.image.position} />
             </div>
             <figcaption className="mt-2 text-xs text-muted-foreground">{e.image.alt}</figcaption>
@@ -124,8 +124,8 @@ export default function HistoryPage() {
         <section className="section-padding bg-background" aria-label="Timeline">
           <div className="container-main">
             {/* Town filter */}
-            <Reveal className="mb-12 flex flex-wrap items-center gap-2">
-              <span className="mr-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Filter by town</span>
+            <Reveal className="scrollbar-hide -mx-5 mb-2 flex items-center gap-2 overflow-x-auto px-5 sm:mx-0 sm:mb-12 sm:flex-wrap sm:px-0">
+              <span className="mr-2 hidden text-[11px] sm:inline font-semibold uppercase tracking-[0.22em] text-muted-foreground">Filter by town</span>
               {[{ key: "all", name: "All towns" }, ...TOWNS].map((t) => (
                 <button
                   key={t.key}
@@ -133,7 +133,7 @@ export default function HistoryPage() {
                   onClick={() => setTown(t.key)}
                   aria-pressed={town === t.key}
                   className={cn(
-                    "min-h-[40px] border px-3.5 text-[13px] transition-colors",
+                    "min-h-[44px] shrink-0 border sm:min-h-[40px] px-3.5 text-[13px] transition-colors",
                     town === t.key ? "border-foreground bg-foreground text-background" : "border-foreground/15 text-foreground/75 hover:border-foreground/40",
                   )}
                 >
@@ -147,7 +147,7 @@ export default function HistoryPage() {
               if (!list.length) return null;
               return (
                 <div key={era.name} id={eraId(era.name)} className="scroll-mt-36 pb-6">
-                  <Reveal className="grid gap-4 pb-6 pt-8 md:grid-cols-12">
+                  <Reveal className="grid gap-1 pb-4 pt-6 sm:gap-4 sm:pb-6 sm:pt-8 md:grid-cols-12">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-ink md:col-span-3">
                       Chapter {["I", "II", "III", "IV", "V"][ei]} · {era.span}
                     </p>
@@ -183,10 +183,10 @@ export default function HistoryPage() {
               intro="Ojude Oba, the Agemo, the Osugbo, oriki and the Yoruba of Ijebu-Igbo — explored in the Heritage Library."
               action={{ to: "/library", label: "Enter the Heritage Library" }}
             />
-            <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-8 md:grid-cols-2 sm:gap-10 lg:grid-cols-3">
               {shelves.map(({ c, posts }) => (
                 <Reveal key={c}>
-                  <h3 className="flex items-baseline justify-between border-b border-foreground/20 pb-3 font-display text-2xl font-semibold text-foreground">
+                  <h3 className="flex items-baseline justify-between border-b border-foreground/20 pb-3 font-display text-xl font-semibold text-foreground sm:text-2xl">
                     {c} <span className="font-sans text-xs text-muted-foreground tabular-nums">{posts.length}</span>
                   </h3>
                   <ul>

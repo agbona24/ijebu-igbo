@@ -39,13 +39,13 @@ export default function TopicHub({
       <Seo path={path} />
       <main id="main">
         <PageHero eyebrow={eyebrow} title={title} intro={intro} crumbs={crumbs} backdrop={backdrop} image={image}>
-          <nav aria-label="On this page" className="mt-10 border-t border-white/10 pt-6">
-            <ol className="flex flex-wrap gap-x-2 gap-y-3">
+          <nav aria-label="On this page" className="border-t border-white/10 pt-5 sm:mt-10 sm:pt-6">
+            <ol className="scrollbar-hide -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:gap-y-3 sm:px-0">
               {shelves.map((s, i) => (
                 <li key={s.id}>
                   <a
                     href={`#${s.id}`}
-                    className="inline-flex items-baseline gap-2 border border-white/15 px-4 py-2.5 text-sm text-white/80 transition-colors hover:border-[hsl(var(--gold)/0.7)] hover:text-white"
+                    className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap border border-white/15 px-4 py-2.5 sm:min-h-0 sm:items-baseline text-sm text-white/80 transition-colors hover:border-[hsl(var(--gold)/0.7)] hover:text-white"
                   >
                     <span className="text-[10px] font-semibold tracking-[0.2em] text-gold-light">{String(i + 1).padStart(2, "0")}</span>
                     {s.eyebrow}

@@ -7,8 +7,8 @@ export default function BackToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      // Show button when page is scrolled down 300px
-      if (window.scrollY > 300) {
+      // Only once the visitor is well down the page, so it does not cover content early on
+      if (window.scrollY > window.innerHeight * 1.5) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
@@ -38,7 +38,7 @@ export default function BackToTop() {
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.3 }}
           onClick={scrollToTop}
-          className="fixed left-4 bottom-20 sm:bottom-24 z-40 w-12 h-12 sm:w-14 sm:h-14 bg-accent text-white rounded-full shadow-lg hover:shadow-xl hover:bg-accent/90 transition-all duration-300 flex items-center justify-center group touch-manipulation active:scale-95 safe-area-bottom"
+          className="fixed right-4 bottom-5 sm:left-4 sm:right-auto sm:bottom-24 z-40 w-11 h-11 sm:w-14 sm:h-14 border border-white/20 bg-royal/85 text-ivory sm:border-0 sm:bg-accent sm:text-white rounded-full shadow-lg hover:shadow-xl hover:bg-accent/90 transition-all duration-300 flex items-center justify-center group touch-manipulation active:scale-95 mb-[env(safe-area-inset-bottom)]"
           aria-label="Back to top"
         >
           <ArrowUp className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:-translate-y-0.5" />

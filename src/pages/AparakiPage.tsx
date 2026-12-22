@@ -48,7 +48,7 @@ export default function AparakiPage() {
               <h3 className="font-display font-black text-foreground text-lg leading-tight">
                 His Royal Highness Oba Prof. Julius Adeniyi Benedict-Ogunfowora
               </h3>
-              <p className="text-accent font-semibold text-sm mt-1">Rudewoluakannisuru I — The Alaparaki of Aparaki</p>
+              <p className="text-gold-ink font-semibold text-sm mt-1">Rudewoluakannisuru I — The Alaparaki of Aparaki</p>
             </div>
           </motion.div>
         </div>
@@ -62,10 +62,10 @@ export default function AparakiPage() {
             <h3 className="heading-section mb-6">About Aparaki</h3>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-4 mb-8 max-w-md">
+          <div className="grid grid-cols-2 gap-3 mb-6 sm:gap-4 sm:mb-8 max-w-md">
             <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ duration: 0.5, ease }}
-              className="bg-primary/5 border border-primary/15 rounded-2xl p-4 text-center">
+              className="bg-primary/5 border border-primary/15 rounded-2xl p-3 text-center sm:p-4">
               <Crown size={20} className="text-accent mx-auto mb-2" />
               <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">Ruler</p>
               <p className="font-bold text-foreground text-sm">Alaparaki</p>

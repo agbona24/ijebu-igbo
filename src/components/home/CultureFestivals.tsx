@@ -8,7 +8,7 @@ export default function CultureFestivals() {
   return (
     <section aria-labelledby="culture-title" className="section-padding grain relative bg-secondary text-ivory">
       <div className="container-main relative">
-        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <Reveal className="grid gap-3 sm:gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="label-accent on-dark">Culture &amp; festivals</p>
             <h2 id="culture-title" className="heading-section text-ivory">
@@ -20,11 +20,11 @@ export default function CultureFestivals() {
           </p>
         </Reveal>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-6 grid gap-5 sm:mt-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Feature: Ojude Oba */}
           <Reveal className="lg:col-span-5">
             <Link to="/heritage/culture#festivals" className="group relative block overflow-hidden bg-charcoal">
-              <div className="aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5]">
+              <div className="aspect-square sm:aspect-[16/11] lg:aspect-[4/5]">
                 <Img
                   src="/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp"
                   alt="A horse presented to Kabiyesi during Ojude Oba 2026"
@@ -36,7 +36,7 @@ export default function CultureFestivals() {
               <span className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-black/30 backdrop-blur-sm">
                 <Play size={17} className="ml-0.5 fill-white text-white" aria-hidden />
               </span>
-              <span className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+              <span className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-light">Festival · 2026</span>
                 <span className="mt-2 block font-display text-[2rem] font-semibold leading-tight text-ivory sm:text-[2.4rem]">Ojude Oba</span>
                 <span className="mt-2 block max-w-sm text-sm leading-relaxed text-white/70">
@@ -55,17 +55,17 @@ export default function CultureFestivals() {
               const count = posts(s.slugs).length;
               return (
                 <li key={s.id}>
-                  <Link to={`/heritage/culture#${s.id}`} className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-4 py-6 sm:py-7">
+                  <Link to={`/heritage/culture#${s.id}`} className="group grid grid-cols-[1.75rem_1fr_auto] items-start gap-3 py-4 sm:grid-cols-[2.5rem_1fr_auto] sm:gap-4 sm:py-7">
                     <span className="pt-1 text-[11px] font-semibold tracking-[0.2em] text-gold-light">{String(i + 1).padStart(2, "0")}</span>
                     <span>
                       <span className="block text-[10px] font-semibold uppercase tracking-[0.26em] text-white/45">
                         {s.eyebrow}
                         {s.empty ? " · being documented" : ` · ${count} ${count === 1 ? "article" : "articles"}`}
                       </span>
-                      <span className="mt-1.5 block font-display text-[1.45rem] leading-tight text-ivory transition-colors group-hover:text-gold-light sm:text-[1.7rem]">
+                      <span className="mt-1 block font-display text-[1.2rem] leading-tight text-ivory transition-colors group-hover:text-gold-light sm:text-[1.7rem]">
                         {s.title}
                       </span>
-                      <span className="mt-2 block max-w-xl text-sm leading-relaxed text-white/60">{s.intro}</span>
+                      <span className="mt-2 hidden max-w-xl text-sm leading-relaxed text-white/60 sm:block">{s.intro}</span>
                     </span>
                     <ArrowUpRight size={18} className="mt-1 text-gold-light transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                   </Link>
@@ -75,8 +75,8 @@ export default function CultureFestivals() {
           </ol>
         </div>
 
-        <div className="mt-10">
-          <Link to="/heritage/culture" className="btn-outline-light">
+        <div className="mt-7 sm:mt-10">
+          <Link to="/heritage/culture" className="btn-outline-light w-full sm:w-auto">
             Explore culture &amp; traditions <ArrowRight size={14} aria-hidden />
           </Link>
         </div>

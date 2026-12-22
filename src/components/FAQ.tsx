@@ -58,14 +58,14 @@ function FAQItem({
           aria-expanded={isOpen}
           aria-controls={`${id}-panel`}
           id={`${id}-button`}
-          className="group flex w-full items-start gap-5 py-6 text-left"
+          className="group flex w-full items-start gap-3 py-4 text-left sm:gap-5 sm:py-6"
         >
           <span className="w-8 shrink-0 pt-1 font-display text-lg italic text-gold-ink tabular-nums">
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className="flex-1">
             <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-muted-foreground">{faq.category}</span>
-            <span className="mt-1.5 block font-display text-[1.35rem] font-semibold leading-snug text-foreground group-hover:text-gold-ink sm:text-2xl">
+            <span className="mt-1.5 block font-display text-[1.15rem] font-semibold leading-snug text-foreground group-hover:text-gold-ink sm:text-2xl">
               {faq.question}
             </span>
           </span>
@@ -90,7 +90,7 @@ function FAQItem({
             transition={{ duration: 0.4, ease }}
             className="overflow-hidden"
           >
-            <div className="space-y-3 pb-7 pl-[3.25rem] pr-8">
+            <div className="space-y-3 pb-5 sm:pb-7 sm:pl-[3.25rem] sm:pr-8">
               {faq.answer.map((para, i) => (
                 <p key={i} className="text-[15px] leading-relaxed text-foreground/75 sm:text-base">
                   {para}
@@ -110,7 +110,7 @@ export default function FAQ({ limit }: { limit?: number }) {
 
   return (
     <section aria-labelledby="faq-title" className="section-padding bg-background">
-      <div className="container-main grid gap-10 lg:grid-cols-12">
+      <div className="container-main grid gap-6 sm:gap-10 lg:grid-cols-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -120,7 +120,7 @@ export default function FAQ({ limit }: { limit?: number }) {
         >
           <p className="label-accent">Questions</p>
           <h2 id="faq-title" className="heading-section">Often asked</h2>
-          <p className="text-body mt-5 max-w-sm">
+          <p className="text-body mt-3 sm:mt-5 max-w-sm">
             Answers to common questions about Ijebu-Igbo, its towns and Obas, and this archive.
           </p>
         </motion.div>

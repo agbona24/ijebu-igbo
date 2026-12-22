@@ -31,14 +31,14 @@ export default function TownLandmarks({ town, showPlaces = true }: { town: Town;
           </Reveal>
 
           {places.length > 0 ? (
-            <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-5 sm:gap-y-8 md:grid-cols-3 lg:grid-cols-4">
               {places.map((p, n) => (
                 <li key={p.id}>
                   <ImageReveal className="aspect-[4/3] bg-charcoal" delay={(n % 4) * 0.08}>
                     <Img src={p.image} alt={p.name} />
                   </ImageReveal>
                   <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-light">{p.category}</p>
-                  <h3 className="mt-1 font-display text-lg font-semibold leading-tight sm:text-xl">{p.name}</h3>
+                  <h3 className="mt-1 font-display text-base font-semibold leading-tight sm:text-xl">{p.name}</h3>
                   {p.description && <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-white/65">{p.description}</p>}
                   {p.article && (
                     <Link to={`/library/${p.article}`} className="link-gold mt-3 text-gold-light">

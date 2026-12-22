@@ -5,7 +5,7 @@ import type { Town } from "@/data/towns";
 /** Calls to action shown in every town page header. */
 export default function TownHeroLinks({ town }: { town: Town }) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+    <div className="flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-center sm:gap-8">
       <Link to={`/royal/obas/${town.oba.slug}`} className="btn-primary">
         The {town.oba.title}'s profile <ArrowRight size={15} aria-hidden />
       </Link>

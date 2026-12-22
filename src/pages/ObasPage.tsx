@@ -49,7 +49,7 @@ export default function ObasPage() {
               intro="Profiles are built from the records each town has shared. Where a biography is not yet documented, we say so — and invite those who know to help complete it."
               action={{ to: "/royal/institutions", label: "The full ruling hierarchy" }}
             />
-            <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-8 sm:gap-y-16 lg:grid-cols-4">
               {TOWN_OBAS.map((oba, i) => (
                 <Reveal key={oba.slug} delay={(i % 4) * 0.07}>
                   <ObaCard oba={oba} />
@@ -60,7 +60,7 @@ export default function ObasPage() {
         </section>
 
         <section aria-labelledby="council-record" className="section-padding bg-surface">
-          <div className="container-main grid items-center gap-12 lg:grid-cols-12">
+          <div className="container-main grid items-center gap-8 sm:gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
               <figure className="mx-auto max-w-sm bg-card p-3 shadow-ceramic">
                 <Img src="/images/ijebu-igbo-council-of-obas.webp" alt="Portraits of the Ijebu-Igbo Council of Obas, with the Orimolusi at the centre" />
@@ -70,11 +70,11 @@ export default function ObasPage() {
             <Reveal delay={0.1} className="lg:col-span-7">
               <p className="label-accent">A note on styles</p>
               <h2 id="council-record" className="heading-section">His Royal Majesty, His Royal Highness</h2>
-              <p className="text-lead mt-6">
+              <p className="text-lead mt-3 sm:mt-6">
                 Every Town Oba is styled His Royal Highness (HRH). The honorific His Royal Majesty (HRM) is reserved
                 exclusively for the Orimolusi and the Awujale of Ijebu-Ode.
               </p>
-              <Link to="/library/seven-town-obas-of-ijebu-igbo" className="link-gold mt-8 text-foreground">
+              <Link to="/library/seven-town-obas-of-ijebu-igbo" className="link-gold mt-5 sm:mt-8 text-foreground">
                 Read: The seven Town Obas <ArrowRight size={14} aria-hidden />
               </Link>
             </Reveal>

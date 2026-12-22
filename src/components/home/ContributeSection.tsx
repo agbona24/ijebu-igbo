@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpenCheck, Camera, FileText, HandHeart, Mic } from "lucide-react";
 import { Reveal } from "@/components/site/primitives";
+import { keepNames } from "@/lib/keepNames";
 
 export const CONTRIBUTION_WAYS = [
   {
@@ -47,10 +48,10 @@ export default function ContributeSection({ variant = "band" }: { variant?: "ban
   if (variant === "band") {
     return (
       <section aria-labelledby="contribute-title" className="grain relative bg-brown text-ivory">
-        <div className="container-main relative z-10 flex flex-col gap-6 py-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <div className="container-main relative z-10 flex flex-col gap-5 py-9 sm:gap-6 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div className="max-w-2xl">
             <h2 id="contribute-title" className="font-display text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)] font-semibold leading-tight text-ivory">
-              Help write the history of Ijebu-Igbo
+              {keepNames("Help write the history of Ijebu-Igbo")}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-white/70 sm:text-[15px]">
               Photographs, oral histories, documents and corrections from the community. Every submission is reviewed

@@ -28,10 +28,10 @@ export default function PeopleSection() {
                         <Img src={lead.image} alt="" className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.05]" />
                       )}
                     </div>
-                    <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink">{s.eyebrow}</p>
+                    <p className="mt-3 text-[10px] sm:mt-4 font-semibold uppercase tracking-[0.26em] text-gold-ink">{s.eyebrow}</p>
                     <h3 className="mt-1.5 font-display text-lg font-semibold sm:text-[1.35rem] leading-tight text-foreground group-hover:text-gold-ink">{s.title}</h3>
                     <p className="mt-2 hidden text-sm leading-relaxed text-muted-foreground sm:block">{s.intro}</p>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+                    <span className="mt-auto inline-flex items-center gap-2 pt-2 sm:pt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
                       {posts(s.slugs).length} articles <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" aria-hidden />
                     </span>
                   </Link>
@@ -41,7 +41,7 @@ export default function PeopleSection() {
           })}
         </ul>
 
-        <Reveal className="mt-10 flex flex-col gap-5 border border-dashed border-[hsl(var(--gold)/0.6)] bg-[hsl(var(--gold)/0.06)] p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
+        <Reveal className="mt-8 flex flex-col gap-5 sm:mt-10 border border-dashed border-[hsl(var(--gold)/0.6)] bg-[hsl(var(--gold)/0.06)] p-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
           <div className="max-w-2xl">
             <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink">Directory of notable people</p>
             <p className="mt-2 font-display text-xl leading-tight text-foreground sm:text-2xl">

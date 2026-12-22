@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { Img, Reveal, SectionHeader } from "@/components/site/primitives";
 import { ERAS, TIMELINE } from "@/data/timeline";
 
@@ -28,18 +27,19 @@ export default function HistoryJourney() {
 
         {/* Chapters */}
         <Reveal>
-          <ol className="grid grid-cols-2 border-t border-foreground/15 sm:grid-cols-3 lg:grid-cols-5">
+          <ol className="grid border-t border-foreground/15 sm:grid-cols-3 lg:grid-cols-5">
             {ERAS.map((era, i) => (
-              <li key={era.name} className="border-b border-foreground/15 py-6 pr-4 lg:border-b-0 lg:pr-6">
+              <li key={era.name} className="grid grid-cols-[2.25rem_1fr] items-baseline border-b border-foreground/15 py-3.5 sm:block sm:py-6 sm:pr-4 lg:border-b-0 lg:pr-6">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-ink">
-                  Chapter {["I", "II", "III", "IV", "V"][i]}
+                  <span className="sr-only sm:not-sr-only">Chapter </span>
+                  {["I", "II", "III", "IV", "V"][i]}
                 </span>
-                <Link to={`/heritage/timeline#${era.name.toLowerCase().replace(/\s+/g, "-")}`} className="group mt-2 block">
-                  <span className="block font-display text-2xl font-semibold leading-tight text-foreground group-hover:text-gold-ink">
+                <Link to={`/heritage/timeline#${era.name.toLowerCase().replace(/\s+/g, "-")}`} className="group block sm:mt-2">
+                  <span className="mr-2 font-display text-xl sm:mr-0 sm:block sm:text-2xl font-semibold leading-tight text-foreground group-hover:text-gold-ink">
                     {era.name}
                   </span>
-                  <span className="mt-1 block text-sm tabular-nums text-foreground/70">{era.span}</span>
-                  <span className="mt-2 block text-sm leading-snug text-muted-foreground">{era.summary}</span>
+                  <span className="text-sm tabular-nums sm:mt-1 sm:block text-foreground/70">{era.span}</span>
+                  <span className="mt-1 block text-sm leading-snug sm:mt-2 text-muted-foreground">{era.summary}</span>
                 </Link>
               </li>
             ))}
@@ -48,13 +48,13 @@ export default function HistoryJourney() {
       </div>
 
       {/* Filmstrip of milestones */}
-      <div ref={strip} className="container-main relative mt-10">
+      <div ref={strip} className="container-main relative mt-8 sm:mt-10">
         <div aria-hidden className="absolute left-0 right-0 top-0 hidden h-px bg-foreground/15 lg:block">
           <motion.span style={{ scaleX: reduce ? 1 : draw }} className="block h-full origin-left bg-[hsl(var(--gold))]" />
         </div>
-        <ul className="scrollbar-hide -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+        <ul className="scrollbar-hide -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-1 sm:gap-6 sm:pb-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
           {highlights.map((m, i) => (
-            <li key={m.id} className="relative w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-auto lg:pt-8">
+            <li key={m.id} className="relative w-[62%] shrink-0 snap-start sm:w-[44%] lg:w-auto lg:pt-8">
               <span aria-hidden className="absolute left-0 top-0 hidden h-[9px] w-[9px] -translate-y-1/2 rotate-45 bg-[hsl(var(--gold))] lg:block" />
               <Reveal delay={i * 0.07}>
                 <article className="group">
@@ -63,7 +63,7 @@ export default function HistoryJourney() {
                       <Img src={m.image.src} alt={m.image.alt} position={m.image.position} className="transition-transform duration-1000 group-hover:scale-105" />
                     ) : (
                       <div className="grain flex h-full items-end bg-royal p-5">
-                        <span className="relative z-10 font-display text-5xl italic text-gold-light/80">{m.date}</span>
+                        <span className="relative z-10 font-display text-4xl italic sm:text-5xl text-gold-light/80">{m.date}</span>
                       </div>
                     )}
                   </div>
@@ -75,11 +75,6 @@ export default function HistoryJourney() {
             </li>
           ))}
         </ul>
-        <Reveal className="mt-8 lg:hidden">
-          <Link to="/heritage/timeline" className="link-gold text-foreground">
-            Explore the full timeline <ArrowRight size={14} aria-hidden />
-          </Link>
-        </Reveal>
       </div>
     </section>
   );

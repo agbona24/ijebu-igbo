@@ -65,7 +65,7 @@ export default function OkeAgboKingdomPage() {
               <h3 className="font-display font-black text-foreground text-lg leading-tight">
                 His Royal Highness Oba Stephen Adekoya
               </h3>
-              <p className="text-accent font-semibold text-sm mt-1">The Bejeroku of Oke-Agbo, Ijebu Igbo</p>
+              <p className="text-gold-ink font-semibold text-sm mt-1">The Bejeroku of Oke-Agbo, Ijebu Igbo</p>
             </div>
           </motion.div>
         </div>
@@ -79,14 +79,14 @@ export default function OkeAgboKingdomPage() {
             <h3 className="heading-section mb-6">About Oke-Agbo</h3>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-4 mb-8 max-w-md">
+          <div className="grid grid-cols-2 gap-3 mb-6 sm:gap-4 sm:mb-8 max-w-md">
             {[
               { icon: Crown, label: "Ruler", value: "Bejeroku" },
               { icon: Users, label: "Baales", value: `${Baales.length} Baales` },
             ].map(({ icon: Icon, label, value }, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease }}
-                className="bg-primary/5 border border-primary/15 rounded-2xl p-4 text-center">
+                className="bg-primary/5 border border-primary/15 rounded-2xl p-3 text-center sm:p-4">
                 <Icon size={20} className="text-accent mx-auto mb-2" />
                 <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">{label}</p>
                 <p className="font-bold text-foreground text-sm">{value}</p>
@@ -102,7 +102,7 @@ export default function OkeAgboKingdomPage() {
           {/* Baales */}
           <div className="rounded-2xl border border-border overflow-hidden">
             <button onClick={() => setBaalesOpen(v => !v)}
-              className="w-full flex items-center justify-between px-5 py-4 bg-primary hover:brightness-110 transition-all text-left">
+              className="w-full flex items-center justify-between px-5 py-4 bg-royal hover:brightness-110 transition-all text-left">
               <div>
                 <h4 className="font-display font-black text-accent text-base sm:text-lg">Baales under Bejeroku</h4>
                 <p className="text-white/60 text-xs mt-0.5">{Baales.length} villages and communities</p>

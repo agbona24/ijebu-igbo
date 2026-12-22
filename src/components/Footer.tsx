@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ChevronDown, Mail, MapPin } from "lucide-react";
 import { TOWNS } from "@/data/towns";
 import { findSection, navPages } from "@/lib/sitemap";
 import { NEWSLETTER_ENABLED, SITE_CONTACT, SOCIAL_LINKS } from "@/config/site";
@@ -60,16 +61,18 @@ const COLUMNS: { title: string; links: FLink[] }[] = [
 
 export default function Footer() {
   const { lang, setLang } = useLang();
+  /** Phones: the link columns are collapsed, one open at a time. */
+  const [openCol, setOpenCol] = useState<string | null>(null);
   return (
     <footer id="footer" className="grain relative bg-charcoal text-ivory safe-area-bottom">
       <div className="container-main relative z-10">
         {/* Signature */}
-        <div className="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-12 lg:items-end lg:py-20">
+        <div className="grid gap-8 border-b border-white/10 py-10 sm:gap-10 sm:py-16 lg:grid-cols-12 lg:items-end lg:py-20">
           <div className="min-w-0 lg:col-span-7">
-            <p className="font-display text-[clamp(2.4rem,1.6rem+3.4vw,4.6rem)] font-medium italic leading-[1] text-gold-light">
+            <p className="font-display text-[clamp(1.9rem,1.1rem+3.4vw,4.6rem)] font-medium italic leading-[1.05] text-gold-light [text-wrap:balance] sm:leading-[1]">
               Ọmọ Alárè, ká gbé Ijebu Igbo ga.
             </p>
-            <p className="mt-4 text-sm uppercase tracking-[0.26em] text-white/50">Together, we lift Ijebu-Igbo higher</p>
+            <p className="mt-3 text-xs uppercase sm:mt-4 sm:text-sm tracking-[0.26em] text-white/50">Together, we lift Ijebu-Igbo higher</p>
           </div>
           <div className="min-w-0 lg:col-span-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-white/45">Newsletter</p>
@@ -93,8 +96,8 @@ export default function Footer() {
         </div>
 
         {/* Brand + columns */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(5,minmax(0,1fr))] lg:gap-x-8">
-          <div className="col-span-2 md:col-span-3 lg:col-span-1">
+        <div className="grid grid-cols-1 gap-x-6 pb-0 pt-9 md:grid-cols-3 md:pb-14 md:gap-y-12 md:py-14 lg:grid-cols-[1.5fr_repeat(5,minmax(0,1fr))] lg:gap-x-8">
+          <div className="mb-8 md:col-span-3 md:mb-0 lg:col-span-1">
             <Link to="/" className="flex items-center gap-3" aria-label="Ijebu-Igbo Heritage — home">
               <img src="/logo-tp.webp" alt="" width={48} height={48} className="h-12 w-12" loading="lazy" />
               <span className="flex flex-col leading-none">
@@ -102,11 +105,11 @@ export default function Footer() {
                 <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.34em] text-gold-light">Heritage</span>
               </span>
             </Link>
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/55">
+            <p className="mt-4 max-w-sm sm:mt-6 text-sm leading-relaxed text-white/55">
               A digital encyclopedia, cultural archive and discovery platform for everything Ijebu-Igbo: its royalty,
               towns, people, culture, food and places, past, present and future.
             </p>
-            <ul className="mt-6 space-y-2 text-sm text-white/60">
+            <ul className="mt-4 space-y-2 sm:mt-6 text-sm text-white/60">
               <li className="flex gap-2">
                 <MapPin size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden />
                 {SITE_CONTACT.address}
@@ -120,7 +123,7 @@ export default function Footer() {
                 )}
               </li>
             </ul>
-            <div className="mt-6">
+            <div className="mt-5 sm:mt-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-white/45">Follow</p>
               {SOCIAL_LINKS.length ? (
                 <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
@@ -137,12 +140,25 @@ export default function Footer() {
           </div>
 
           {COLUMNS.map((col, i) => (
-            <nav key={col.title} aria-label={col.title} className={cn(i === 4 && "col-span-2 md:col-span-1")}>
-              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-white/45">{col.title}</h2>
-              <ul className="mt-5 space-y-0.5">
+            <nav key={col.title} aria-label={col.title} className="border-t border-white/10 md:border-0">
+              <h2 className="hidden font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-white/45 md:block">{col.title}</h2>
+              <button
+                type="button"
+                onClick={() => setOpenCol((c) => (c === col.title ? null : col.title))}
+                aria-expanded={openCol === col.title}
+                aria-controls={`footer-col-${i}`}
+                className="flex min-h-[52px] w-full items-center justify-between font-display text-lg text-ivory md:hidden"
+              >
+                {col.title}
+                <ChevronDown size={18} className={cn("text-white/60 transition-transform duration-300", openCol === col.title && "rotate-180")} aria-hidden />
+              </button>
+              <ul
+                id={`footer-col-${i}`}
+                className={cn("grid-cols-2 gap-x-4 pb-4 md:mt-5 md:block md:space-y-0.5 md:pb-0", openCol === col.title ? "grid" : "hidden")}
+              >
                 {col.links.map((l) => (
                   <li key={l.href + l.label}>
-                    <Link to={l.href} className="inline-flex min-h-[32px] items-center text-[14px] text-white/75 hover:text-gold-light">
+                    <Link to={l.href} className="inline-flex min-h-[44px] items-center text-[14px] leading-snug md:min-h-[32px] text-white/75 hover:text-gold-light">
                       {l.label}
                     </Link>
                   </li>
@@ -162,7 +178,7 @@ export default function Footer() {
                 type="button"
                 onClick={() => setLang(l)}
                 aria-pressed={lang === l}
-                className={cn("border px-3 py-1.5 text-[11px] font-semibold tracking-[0.16em]", lang === l ? "border-accent text-gold-light" : "border-white/15 text-white/55 hover:text-white")}
+                className={cn("min-h-[40px] border px-4 py-1.5 text-[11px] md:min-h-0 md:px-3 font-semibold tracking-[0.16em]", lang === l ? "border-accent text-gold-light" : "border-white/15 text-white/55 hover:text-white")}
               >
                 {l === "en" ? "English" : "Yorùbá"}
               </button>

@@ -92,12 +92,12 @@ export default function AboutPage() {
       <main id="main">
         <PageHero
           eyebrow="About Ijebu-Igbo Heritage"
-          title={<>Everything Ijebu-Igbo. <span className="italic text-gold-light">Past, present and future.</span></>}
+          title={<>Everything <span className="whitespace-nowrap">Ijebu-Igbo.</span> <span className="italic text-gold-light">Past, present and future.</span></>}
           crumbs={[{ label: "About" }]}
           intro="One home for the kingdom's royalty, towns, people, culture, food, heroes and places, built with the community and free for everyone with roots in Ijebu-Igbo."
           image={{ src: "/images/ijebu-igbo-council-of-obas.webp", alt: "The Ijebu-Igbo Council of Obas", caption: "The Ijebu-Igbo Council of Obas" }}
         >
-          <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-6 sm:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-4 border-t sm:mt-10 sm:gap-6 border-white/10 pt-6 sm:grid-cols-4">
             {FIGURES.map((f) => (
               <div key={f.label} className="flex flex-col-reverse gap-1">
                 <dt className="text-[11px] uppercase tracking-[0.2em] text-white/50">{f.label}</dt>
@@ -109,10 +109,10 @@ export default function AboutPage() {
 
         {/* Who we are */}
         <section aria-labelledby="who-title" className="section-padding">
-          <div className="container-main grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="container-main grid gap-14 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
               <div className="relative">
-                <div className="aspect-[4/5] overflow-hidden bg-surface">
+                <div className="aspect-square overflow-hidden bg-surface sm:aspect-[4/5]">
                   <Img src="/images/japara/japara-current-chiefs.webp" alt="Chiefs of Japara, Ijebu-Igbo" className="h-full w-full object-cover" />
                 </div>
                 <div className="absolute -bottom-6 left-6 right-6 bg-royal p-5 text-ivory sm:left-10 sm:right-auto sm:max-w-xs">
@@ -125,12 +125,12 @@ export default function AboutPage() {
               <Reveal>
                 <p className="label-accent">Who we are</p>
                 <h2 id="who-title" className="heading-section">Proudly Ọmọ Alárè</h2>
-                <p className="text-lead mt-6">
+                <p className="text-lead mt-3 sm:mt-6">
                   Being an Ọmọ Alárè is more than a title. It is a heritage of resilience, enterprise and community. From the markets of
                   Ijebu-Igbo to cities around the world, the sons and daughters of this kingdom carry its pride, culture and values wherever they go.
                 </p>
               </Reveal>
-              <Reveal delay={0.1} className="mt-8 grid gap-8 sm:grid-cols-2">
+              <Reveal delay={0.1} className="mt-6 grid gap-5 sm:mt-8 sm:gap-8 sm:grid-cols-2">
                 <div>
                   <h3 className="font-display text-xl font-semibold">What this site is</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -146,7 +146,7 @@ export default function AboutPage() {
                   </p>
                 </div>
               </Reveal>
-              <Reveal delay={0.15} className="mt-10 border-l-2 border-accent pl-5">
+              <Reveal delay={0.15} className="mt-7 border-l-2 sm:mt-10 border-accent pl-5">
                 <p className="font-display text-xl italic leading-snug sm:text-2xl">“Ọmọ tí a kò kọ́, ni yóò ta ilé tí a kọ́”</p>
                 <p className="mt-2 text-sm text-muted-foreground">The child we do not teach will sell the house we built. We invest in our future.</p>
               </Reveal>
@@ -162,7 +162,7 @@ export default function AboutPage() {
               title={<span id="eras-title">The past, present and future of Ijebu-Igbo</span>}
               intro="Every page on the site belongs to one part of the same story."
             />
-            <ol className="grid gap-6 lg:grid-cols-3">
+            <ol className="grid gap-4 sm:gap-6 lg:grid-cols-3">
               {ERAS.map((e, i) => (
                 <li key={e.era}>
                   <Reveal delay={0.06 * i} className="flex h-full flex-col bg-card">
@@ -172,9 +172,9 @@ export default function AboutPage() {
                         {String(i + 1).padStart(2, "0")} · {e.era}
                       </span>
                     </div>
-                    <div className="flex flex-1 flex-col p-6 sm:p-7">
-                      <h3 className="font-display text-[1.7rem] font-semibold leading-tight">{e.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{e.body}</p>
+                    <div className="flex flex-1 flex-col p-4 sm:p-7">
+                      <h3 className="font-display text-[1.35rem] sm:text-[1.7rem] font-semibold leading-tight">{e.title}</h3>
+                      <p className="mb-3 mt-2 text-sm leading-relaxed text-muted-foreground sm:mt-3">{e.body}</p>
                       <ul className="mt-auto divide-y divide-foreground/10 border-t border-foreground/10 pt-2">
                         {e.links.map((l) => (
                           <li key={l.to}>
@@ -199,9 +199,9 @@ export default function AboutPage() {
             <SectionHeader eyebrow="Our principles" title={<span id="pillars-title">What this site stands for</span>} intro="Four principles behind everything published here. Every record is reviewed, and sources are shown where we have them." />
             <ul className="grid gap-px bg-foreground/10 sm:grid-cols-2 lg:grid-cols-4">
               {PILLARS.map((p) => (
-                <li key={p.title} className="bg-background p-7">
+                <li key={p.title} className="bg-background py-5 sm:p-7">
                   <p.icon size={26} strokeWidth={1.4} className="text-gold-ink" aria-hidden />
-                  <h3 className="mt-5 font-display text-2xl font-semibold">{p.title}</h3>
+                  <h3 className="mt-2 font-display text-xl sm:mt-5 sm:text-2xl font-semibold">{p.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
                 </li>
               ))}
@@ -217,14 +217,14 @@ export default function AboutPage() {
               title={<span id="gaps-title">Help us complete the story</span>}
               intro="These parts of Ijebu-Igbo's story have little or nothing on the site yet. Each contribution is reviewed before it is published."
             />
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <ul className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {GAPS.map((g) => (
                 <li key={g.title}>
-                  <Link to={g.to} className="group flex h-full flex-col border border-dashed border-[hsl(var(--gold)/0.6)] bg-background p-6 transition-colors hover:border-solid hover:bg-[hsl(var(--gold)/0.06)]">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink">Being documented</p>
-                    <h3 className="mt-2 font-display text-xl font-semibold leading-tight">{g.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{g.body}</p>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-semibold uppercase tracking-[0.2em]">
+                  <Link to={g.to} className="group flex h-full flex-col border border-dashed border-[hsl(var(--gold)/0.6)] bg-background p-4 sm:p-6 transition-colors hover:border-solid hover:bg-[hsl(var(--gold)/0.06)]">
+                    <p className="hidden text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink sm:block">Being documented</p>
+                    <h3 className="font-display text-lg font-semibold leading-tight sm:mt-2 sm:text-xl">{g.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground sm:mt-2">{g.body}</p>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-3 sm:pt-5 text-[11px] font-semibold uppercase tracking-[0.2em]">
                       <Plus size={13} aria-hidden /> Contribute
                     </span>
                   </Link>
@@ -235,7 +235,7 @@ export default function AboutPage() {
         </section>
 
         {/* Signature */}
-        <section className="bg-royal py-16 text-center text-ivory sm:py-20">
+        <section className="bg-royal py-11 text-center text-ivory sm:py-20">
           <div className="container-main max-w-3xl">
             <p className="font-display text-[clamp(2rem,4vw,3rem)] italic text-gold-light">Ijebu Igbo kì í ṣofo</p>
             <p className="mt-3 text-white/70">

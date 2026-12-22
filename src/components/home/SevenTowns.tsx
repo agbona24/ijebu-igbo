@@ -39,22 +39,22 @@ export function TownCard({ town, size = "md", aspect = "aspect-[4/3]", headingLe
           </span>
         </div>
       </Link>
-      <div className="mt-5 grid gap-3">
+      <div className="mt-4 grid gap-2 sm:mt-5 sm:gap-3">
         <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-ink">
           <Crown size={12} aria-hidden /> {town.institution}
         </p>
         <H
           className={cn(
             "font-display font-semibold leading-none text-foreground",
-            size === "xl" ? "text-[2.6rem] sm:text-5xl" : size === "lg" ? "text-4xl sm:text-[2.6rem]" : "text-[2rem] sm:text-4xl",
+            size === "xl" ? "text-[1.9rem] sm:text-5xl" : size === "lg" ? "text-[1.9rem] sm:text-[2.6rem]" : "text-[1.9rem] sm:text-4xl",
           )}
         >
           <Link to={town.slug} className="hover:text-gold-ink transition-colors">
             {town.name}
           </Link>
         </H>
-        <p className="font-display text-lg italic leading-snug text-foreground/80">{town.tagline}</p>
-        <p className={cn("text-body", size === "md" && "lg:line-clamp-4")}>{town.history}</p>
+        <p className="font-display text-base italic sm:text-lg leading-snug text-foreground/80">{town.tagline}</p>
+        <p className={cn("text-body line-clamp-4 sm:line-clamp-none", size === "md" && "lg:line-clamp-4")}>{town.history}</p>
         <Link to={town.slug} className="link-gold mt-1 self-start text-foreground">
           Explore {town.name} <ArrowRight size={14} aria-hidden />
         </Link>
@@ -79,7 +79,7 @@ export default function SevenTowns({ showHeader = true }: { showHeader?: boolean
           />
         )}
 
-        <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12 lg:gap-y-14">
+        <div className="grid gap-x-10 gap-y-9 sm:gap-y-12 lg:grid-cols-12 lg:gap-y-14">
           {founding.map((town, i) => {
             const l = LAYOUT[town.key];
             return (
@@ -91,11 +91,11 @@ export default function SevenTowns({ showHeader = true }: { showHeader?: boolean
         </div>
 
         {/* The two newest Obaships */}
-        <Reveal className="mt-14 border-t border-foreground/15 pt-8 lg:mt-16">
+        <Reveal className="mt-10 border-t sm:mt-14 border-foreground/15 pt-8 lg:mt-16">
           <p className="label-accent">Raised to Obaship</p>
-          <div className="grid gap-10 md:grid-cols-2 md:gap-12">
+          <div className="grid gap-7 md:grid-cols-2 md:gap-10 md:gap-12">
             {newest.map((town) => (
-              <article key={town.key} className="group grid grid-cols-[112px_1fr] gap-5 sm:grid-cols-[160px_1fr] sm:gap-7">
+              <article key={town.key} className="group grid grid-cols-[104px_1fr] gap-4 sm:grid-cols-[160px_1fr] sm:gap-7">
                 <Link to={town.slug} tabIndex={-1} aria-hidden className="block aspect-[4/5] overflow-hidden bg-surface">
                   <Img src={town.image} alt="" position={town.imagePosition} crop={town.imageCrop} className="transition-transform duration-700 group-hover:scale-105" />
                 </Link>
@@ -103,10 +103,10 @@ export default function SevenTowns({ showHeader = true }: { showHeader?: boolean
                   <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-ink">
                     {town.numeral} · {town.institution}
                   </p>
-                  <h3 className="mt-2 font-display text-3xl font-semibold leading-none text-foreground sm:text-4xl">
+                  <h3 className="mt-2 font-display text-[1.6rem] font-semibold leading-none text-foreground sm:text-4xl">
                     <Link to={town.slug} className="hover:text-gold-ink transition-colors">{town.name}</Link>
                   </h3>
-                  <p className="mt-3 text-body">{town.history}</p>
+                  <p className="mt-2 text-body line-clamp-5 sm:mt-3 sm:line-clamp-none">{town.history}</p>
                   <Link to={town.slug} className="link-gold mt-4 text-foreground">
                     Explore {town.name} <ArrowRight size={14} aria-hidden />
                   </Link>

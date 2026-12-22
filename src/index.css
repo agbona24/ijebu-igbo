@@ -152,6 +152,7 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
     font-feature-settings: "lnum" 1, "kern" 1;
+    text-wrap: balance;
   }
 
   :focus-visible {
@@ -177,14 +178,14 @@
   /* Buttons — square, editorial, uppercase */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 px-6 md:px-8 min-h-[48px] bg-accent text-[hsl(var(--royal))]
-           text-[12px] font-semibold uppercase tracking-[0.18em] rounded-sm
+           text-[12px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] rounded-sm
            transition-all duration-300 hover:bg-[hsl(42_62%_52%)] hover:shadow-elevated
            active:scale-[0.98] touch-manipulation;
   }
 
   .btn-dark {
     @apply inline-flex items-center justify-center gap-2 px-6 md:px-8 min-h-[48px] bg-primary text-primary-foreground
-           text-[12px] font-semibold uppercase tracking-[0.18em] rounded-sm
+           text-[12px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] rounded-sm
            transition-all duration-300 hover:bg-secondary active:scale-[0.98] touch-manipulation;
   }
 
@@ -194,21 +195,21 @@
 
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 px-6 md:px-8 min-h-[48px] border border-foreground/25 text-foreground
-           text-[12px] font-semibold uppercase tracking-[0.18em] rounded-sm
+           text-[12px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] rounded-sm
            transition-all duration-300 hover:border-foreground hover:bg-foreground hover:text-background
            active:scale-[0.98] touch-manipulation;
   }
 
   .btn-outline-light {
     @apply inline-flex items-center justify-center gap-2 px-6 md:px-8 min-h-[48px] border border-white/30 text-white
-           text-[12px] font-semibold uppercase tracking-[0.18em] rounded-sm
+           text-[12px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] rounded-sm
            transition-all duration-300 hover:border-accent hover:text-[hsl(var(--gold-light))]
            active:scale-[0.98] touch-manipulation;
   }
 
   /* Text link with animated gold underline */
   .link-gold {
-    @apply relative inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em];
+    @apply relative inline-flex w-fit items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em];
     background-image: linear-gradient(hsl(var(--gold)), hsl(var(--gold)));
     background-size: 100% 1px;
     background-position: 0 100%;
@@ -217,9 +218,13 @@
     transition: background-size .4s var(--ease-weighted), color .3s;
   }
   .link-gold:hover { background-size: 40% 1px; }
+  /* Taller touch area without changing how the link looks */
+  @media (pointer: coarse) {
+    .link-gold::after { content: ""; position: absolute; inset: -11px -4px; }
+  }
 
   .section-padding {
-    @apply py-12 md:py-16 lg:py-20;
+    @apply py-10 md:py-16 lg:py-20;
   }
 
   .container-main {
@@ -236,7 +241,7 @@
 
   /* Section label: refined uppercase eyebrow with hairline */
   .label-accent {
-    @apply inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase mb-3 sm:mb-5;
+    @apply inline-flex items-center gap-3 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.16em] sm:tracking-[0.28em] uppercase mb-3 sm:mb-5;
     color: var(--label-color, hsl(var(--gold-ink)));
   }
   .label-accent::before {
@@ -297,7 +302,8 @@
 
 
   /* Subtle paper grain for dark sections — pure CSS, no image request */
-  .grain {
+  /* Zero specificity, so a "fixed" or "absolute" element (such as the phone menu) keeps its own position. */
+  :where(.grain) {
     position: relative;
     isolation: isolate;
   }
@@ -318,4 +324,17 @@
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
   }
+}
+
+/* ── Phones ──────────────────────────────────────────────────────────────
+   Kept outside the layers so these win over single utility classes. */
+@media (max-width: 639px) {
+  /* Wide letter-spacing makes small capitals wrap and hard to read on a narrow screen. */
+  .uppercase[class*="tracking-[0."] { letter-spacing: 0.12em; }
+
+  /* Nothing smaller than 11px. */
+  .text-\[9px\], .text-\[10px\] { font-size: 11px; }
+
+  /* iOS zooms the page when a field with text under 16px is focused. */
+  :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { font-size: 16px; }
 }

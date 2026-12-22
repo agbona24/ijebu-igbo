@@ -46,7 +46,7 @@ function Panel({ town, i, x, pinned }: { town: Town; i: number; x?: MotionValue<
   return (
     <li
       className={cn(
-        "relative flex shrink-0 items-center gap-4 lg:gap-10",
+        "relative flex shrink-0 items-center gap-3 lg:gap-10",
         pinned ? "h-full" : "w-[78vw] snap-start sm:w-[44vw] md:w-[34vw]",
         !pinned && "flex-col items-stretch",
       )}
@@ -55,7 +55,7 @@ function Panel({ town, i, x, pinned }: { town: Town; i: number; x?: MotionValue<
         to={town.slug}
         tabIndex={-1}
         aria-hidden
-        className={cn("group relative block overflow-hidden bg-charcoal", pinned ? FRAMES[i % FRAMES.length] : "aspect-[4/3]")}
+        className={cn("group relative block overflow-hidden bg-charcoal", pinned ? FRAMES[i % FRAMES.length] : "aspect-[3/2]")}
       >
         <motion.div style={{ x: drift }} className="absolute -inset-x-[8%] inset-y-0">
           <Img
@@ -79,14 +79,14 @@ function Panel({ town, i, x, pinned }: { town: Town; i: number; x?: MotionValue<
         <p className="mt-0 flex items-center gap-2 text-[11px] lg:mt-4 font-semibold uppercase tracking-[0.22em] text-gold-light">
           <Crown size={12} aria-hidden /> {town.institution}
         </p>
-        <h3 className="mt-3 font-display text-[clamp(2rem,3vw,3.2rem)] font-semibold leading-[1.02] text-ivory">
+        <h3 className="mt-2 font-display text-[clamp(1.7rem,3vw,3.2rem)] lg:mt-3 font-semibold leading-[1.02] text-ivory">
           <Link to={town.slug} className="transition-colors hover:text-gold-light">
             {town.name}
           </Link>
         </h3>
-        <p className="mt-3 font-display text-lg italic leading-snug text-white/80">{town.tagline}</p>
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-white/60 lg:mt-4 lg:line-clamp-4">{town.history}</p>
-        <Link to={town.slug} className="link-gold mt-5 text-ivory hover:text-gold-light">
+        <p className="mt-2 font-display text-base italic leading-snug text-white/80 lg:mt-3 lg:text-lg">{town.tagline}</p>
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/60 lg:mt-4 lg:line-clamp-4">{town.history}</p>
+        <Link to={town.slug} className="link-gold mt-4 text-ivory lg:mt-5 hover:text-gold-light">
           Explore {town.name} <ArrowRight size={14} aria-hidden />
         </Link>
       </div>
@@ -101,11 +101,11 @@ function Intro({ pinned }: { pinned: boolean }) {
       <h2 id="towns-title" className="heading-section text-ivory">
         Seven towns, <span className="italic text-gold-light">one kingdom</span>
       </h2>
-      <p className="mt-6 max-w-md text-[15px] leading-relaxed text-white/70 sm:text-base">
+      <p className="mt-3 max-w-md sm:mt-6 text-[15px] leading-relaxed text-white/70 sm:text-base">
         Each keeps its own Oba, chiefs, quarters and memory. Follow them from the seat of the Orimolusi at Oke-Sopen to
         the newest Obaships.
       </p>
-      <Link to="/explore/towns" className="link-gold mt-7 self-start text-gold-light">
+      <Link to="/explore/towns" className="link-gold mt-4 sm:mt-7 self-start text-gold-light">
         All seven towns <ArrowRight size={14} aria-hidden />
       </Link>
       {pinned && (
@@ -149,7 +149,7 @@ export default function TownsJourney() {
 
   if (!pinned) {
     return (
-      <section aria-labelledby="towns-title" className="grain relative overflow-hidden bg-royal py-14 text-ivory sm:py-16">
+      <section aria-labelledby="towns-title" className="grain relative overflow-hidden bg-royal pb-6 pt-12 text-ivory sm:py-16">
         <ul className="container-main">
           <Intro pinned={false} />
         </ul>

@@ -17,19 +17,19 @@ export function ObaCard({ oba }: { oba: (typeof TOWN_OBAS)[number] }) {
         />
         <div className="absolute inset-0 ring-1 ring-inset ring-black/5" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
-        <span className="absolute bottom-3 left-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/90">
+        <span className="absolute bottom-3 left-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/90">
           {oba.town.name}
         </span>
       </Link>
-      <div className="flex flex-1 flex-col pt-5">
+      <div className="flex flex-1 flex-col pt-3 sm:pt-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-ink">The {oba.title}</p>
-        <h3 className="mt-2 font-display text-[1.45rem] font-semibold leading-[1.1] text-foreground">
+        <h3 className="mt-1 font-display text-[1.1rem] sm:mt-2 sm:text-[1.45rem] font-semibold leading-[1.1] text-foreground">
           <Link to={`/royal/obas/${oba.slug}`} className="hover:text-gold-ink transition-colors">
             {oba.shortName}
           </Link>
         </h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{oba.intro}</p>
-        <Link to={`/royal/obas/${oba.slug}`} className="link-gold mt-auto self-start pt-5 text-foreground">
+        <p className="mt-3 line-clamp-3 hidden text-sm sm:[display:-webkit-box] leading-relaxed text-muted-foreground">{oba.intro}</p>
+        <Link to={`/royal/obas/${oba.slug}`} className="link-gold mt-auto !hidden self-start pt-5 text-foreground sm:!inline-flex">
           View profile <ArrowRight size={13} aria-hidden />
           <span className="sr-only"> of the {oba.title} of {oba.town.name}</span>
         </Link>
@@ -76,9 +76,9 @@ export default function SevenObas() {
         />
 
         {/* Mobile: swipeable shelf. Wider screens: all seven in one or two rows. */}
-        <ul className="scrollbar-hide -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-x-5 sm:gap-y-8 sm:overflow-visible sm:px-0 xl:grid-cols-7">
+        <ul className="scrollbar-hide -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-x-5 sm:gap-y-8 sm:overflow-visible sm:px-0 xl:grid-cols-7">
           {TOWN_OBAS.map((oba, i) => (
-            <li key={oba.slug} className="w-[42%] shrink-0 snap-start sm:w-auto">
+            <li key={oba.slug} className="w-[40%] shrink-0 snap-start sm:w-auto">
               <Reveal delay={(i % 7) * 0.05} className="h-full">
                 <ObaTile oba={oba} />
               </Reveal>

@@ -43,32 +43,36 @@ function PlaceCard({ place }: { place: Place }) {
   const Icon = ICONS[place.category];
   const more = place.article ? `/library/${place.article}` : place.href;
   return (
-    <article className="group flex h-full flex-col overflow-hidden border border-foreground/10 bg-card shadow-[0_1px_0_rgba(0,0,0,0.02)] transition-shadow duration-500 hover:shadow-[0_24px_50px_-24px_rgba(23,21,19,0.35)] sm:flex-row">
-      <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-surface sm:aspect-auto sm:w-[46%]">
+    <article className="group flex h-full overflow-hidden border border-foreground/10 bg-card shadow-[0_1px_0_rgba(0,0,0,0.02)] transition-shadow duration-500 hover:shadow-[0_24px_50px_-24px_rgba(23,21,19,0.35)]">
+      <div className="relative w-[36%] shrink-0 overflow-hidden bg-surface sm:w-[46%]">
         <Img
           src={place.image}
           alt={place.name}
           className="h-full w-full object-cover transition-transform duration-[1.2s] ease-weighted group-hover:scale-[1.05]"
         />
       </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <span className="inline-flex items-center gap-1.5 self-start border border-[hsl(var(--gold)/0.35)] bg-[hsl(var(--gold)/0.08)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-ink">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
+        <span className="hidden items-center gap-1.5 self-start border border-[hsl(var(--gold)/0.35)] sm:inline-flex bg-[hsl(var(--gold)/0.08)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-ink">
           <Icon size={12} aria-hidden /> {place.category}
         </span>
-        <h3 className="mt-3 font-display text-[1.45rem] font-semibold leading-[1.15] text-foreground">{place.name}</h3>
+        <h3 className="font-display text-[1.15rem] sm:mt-3 sm:text-[1.45rem] font-semibold leading-[1.15] text-foreground">{place.name}</h3>
         <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
           <MapPin size={12} aria-hidden /> {place.town}, Ijebu-Igbo
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        <p className={cn("mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground sm:mt-3 sm:line-clamp-none", !place.description && "hidden sm:block")}>
           {place.description ?? `Recorded among the places of ${place.town === "Ijebu-Igbo" ? "the town" : place.town}. A fuller description is still being documented.`}
         </p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
-          <Link to={more} className="btn-primary !h-10 !px-4 !text-[11px]">
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-3 sm:gap-y-2 sm:pt-5">
+          <Link to={more} className="link-gold text-foreground sm:hidden">
+            Learn more <ArrowRight size={13} aria-hidden />
+            <span className="sr-only"> about {place.name}</span>
+          </Link>
+          <Link to={more} className="btn-primary !hidden !h-10 !px-4 !text-[11px] sm:!inline-flex">
             Learn more <ArrowRight size={13} aria-hidden />
             <span className="sr-only"> about {place.name}</span>
           </Link>
           {place.href !== more && (
-            <Link to={place.href} className="link-gold text-xs text-foreground">
+            <Link to={place.href} className="link-gold !hidden text-xs text-foreground sm:!inline-flex">
               {place.town} page
             </Link>
           )}
@@ -136,7 +140,7 @@ export default function TourismPage() {
 
         {/* ── Filters ──────────────────────────────────────────────────── */}
         <div className="sticky top-16 z-30 overflow-x-clip border-b border-foreground/10 bg-background/95 backdrop-blur-md">
-          <div className="container-main flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="container-main flex flex-col gap-2 py-3 sm:gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="scrollbar-hide -mx-5 flex min-w-0 gap-2 overflow-x-auto px-5 lg:mx-0 lg:px-0" role="group" aria-label="Filter places by category">
               {[null, ...PLACE_CATEGORIES].map((c) => {
                 const Icon = ICONS[c ?? "All"];
@@ -148,7 +152,7 @@ export default function TourismPage() {
                     onClick={() => setCategory(c)}
                     aria-pressed={on}
                     className={cn(
-                      "inline-flex h-10 shrink-0 items-center gap-2 border px-4 text-[13px] font-medium transition-colors",
+                      "inline-flex h-11 sm:h-10 shrink-0 items-center gap-2 border px-4 text-[13px] font-medium transition-colors",
                       on
                         ? "border-royal bg-royal text-ivory"
                         : "border-foreground/15 bg-card text-foreground hover:border-[hsl(var(--gold)/0.7)]",
@@ -174,22 +178,22 @@ export default function TourismPage() {
                   setShown(PAGE);
                 }}
                 placeholder="Search places or towns"
-                className="h-10 w-full border border-foreground/15 bg-card pl-9 pr-3 text-sm outline-none focus:border-[hsl(var(--gold))]"
+                className="h-11 sm:h-10 w-full border border-foreground/15 bg-card pl-9 pr-3 text-sm outline-none focus:border-[hsl(var(--gold))]"
               />
             </label>
           </div>
         </div>
 
         {/* ── Grid ─────────────────────────────────────────────────────── */}
-        <section aria-label="Places" className="py-12 sm:py-16">
+        <section aria-label="Places" className="py-6 sm:py-16">
           <div className="container-main">
-            <p className="mb-6 text-sm text-muted-foreground" aria-live="polite">
+            <p className="mb-4 text-sm sm:mb-6 text-muted-foreground" aria-live="polite">
               {filtered.length} {filtered.length === 1 ? "place" : "places"}
               {active ? ` in ${active}` : ""}
               {query ? ` matching “${query}”` : ""}
             </p>
             {filtered.length ? (
-              <ul className="grid gap-5 lg:grid-cols-2 lg:gap-6">
+              <ul className="grid gap-3 sm:gap-5 lg:grid-cols-2 lg:gap-6">
                 {filtered.slice(0, shown).map((p) => (
                   <li key={p.id}>
                     <PlaceCard place={p} />
@@ -202,17 +206,17 @@ export default function TourismPage() {
               </p>
             )}
             {filtered.length > shown && (
-              <div className="mt-10 text-center">
+              <div className="mt-6 text-center sm:mt-10">
                 <button type="button" onClick={() => setShown((n) => n + PAGE)} className="btn-outline">
                   Show more places ({filtered.length - shown})
                 </button>
               </div>
             )}
 
-            <Reveal className="mt-12 flex flex-col gap-5 border border-dashed border-[hsl(var(--gold)/0.6)] bg-[hsl(var(--gold)/0.06)] p-7 sm:flex-row sm:items-center sm:justify-between">
+            <Reveal className="mt-8 flex flex-col gap-5 sm:mt-12 border border-dashed border-[hsl(var(--gold)/0.6)] bg-[hsl(var(--gold)/0.06)] p-5 sm:p-7 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-ink">Being documented</p>
-                <p className="mt-2 font-display text-2xl leading-tight text-foreground">
+                <p className="mt-2 font-display text-xl leading-tight text-foreground sm:text-2xl">
                   Places in {TOWNS_WITHOUT_PLACES.join(", ").replace(/, ([^,]*)$/, " and $1")} are still being recorded
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">Send a photograph and a few lines about a landmark, and the archive team will review it.</p>
@@ -226,12 +230,12 @@ export default function TourismPage() {
 
         {/* ── Stats ────────────────────────────────────────────────────── */}
         <section aria-label="Places in numbers" className="container-main">
-          <div className="grain relative grid grid-cols-2 gap-y-8 bg-royal px-6 py-10 text-ivory sm:px-10 lg:grid-cols-4">
+          <div className="grain relative grid grid-cols-2 gap-x-3 gap-y-6 bg-royal px-5 py-7 sm:gap-y-8 sm:py-10 text-ivory sm:px-10 lg:grid-cols-4">
             {STATS.map((s, i) => (
-              <div key={s.label} className={cn("flex items-start gap-4 lg:px-6", i > 0 && "lg:border-l lg:border-white/10")}>
-                <s.icon size={30} strokeWidth={1.4} className="mt-1 shrink-0 text-gold-light" aria-hidden />
+              <div key={s.label} className={cn("flex items-start gap-3 sm:gap-4 lg:px-6", i > 0 && "lg:border-l lg:border-white/10")}>
+                <s.icon size={24} strokeWidth={1.4} className="mt-1 sm:h-[30px] sm:w-[30px] shrink-0 text-gold-light" aria-hidden />
                 <div>
-                  <p className="font-display text-[2.4rem] font-semibold leading-none">{s.value}</p>
+                  <p className="font-display text-[1.9rem] sm:text-[2.4rem] font-semibold leading-none">{s.value}</p>
                   <p className="mt-1 text-sm font-medium">{s.label}</p>
                   <p className="mt-0.5 text-xs text-white/50">{s.note}</p>
                 </div>
@@ -251,7 +255,7 @@ export default function TourismPage() {
                 </div>
                 <Link to="/library?category=Travel%20Guide" className="link-gold text-foreground">All travel guides</Link>
               </Reveal>
-              <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="mt-6 grid gap-x-6 gap-y-5 sm:mt-10 sm:gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
                 {TRAVEL.map((p) => (
                   <li key={p.slug}><ArticleCard post={p} /></li>
                 ))}
@@ -261,14 +265,14 @@ export default function TourismPage() {
         )}
 
         {/* ── Updates (no mailing list yet: shown, not faked) ──────────── */}
-        <section aria-labelledby="updates-title" className="container-main pb-20">
-          <div className="flex flex-col gap-6 border border-foreground/10 bg-surface p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+        <section aria-labelledby="updates-title" className="container-main pb-12 sm:pb-20">
+          <div className="flex flex-col gap-6 border border-foreground/10 bg-surface p-5 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-5">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--gold)/0.15)] text-gold-ink">
+              <span className="hidden h-14 w-14 shrink-0 sm:flex items-center justify-center rounded-full bg-[hsl(var(--gold)/0.15)] text-gold-ink">
                 <Mail size={24} aria-hidden />
               </span>
               <div>
-                <h2 id="updates-title" className="font-display text-[1.8rem] font-semibold leading-tight text-foreground">
+                <h2 id="updates-title" className="font-display text-[1.4rem] sm:text-[1.8rem] font-semibold leading-tight text-foreground">
                   Stay updated on Ijebu-Igbo Heritage
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -283,7 +287,7 @@ export default function TourismPage() {
                 id="updates-email"
                 type="email"
                 disabled
-                placeholder="Email updates coming soon"
+                placeholder="Coming soon"
                 className="h-12 min-w-0 flex-1 border border-foreground/15 bg-card px-4 text-sm disabled:cursor-not-allowed disabled:opacity-70"
               />
               <button type="submit" disabled className="btn-dark disabled:cursor-not-allowed disabled:opacity-60">

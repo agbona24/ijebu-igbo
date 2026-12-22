@@ -215,7 +215,7 @@ export default function Hero() {
           <div className="container-main grid h-full [transform-style:preserve-3d]">
             <motion.div
               style={{ x: textX }}
-              className="grid self-end pb-32 [transform-style:preserve-3d] sm:pb-28 md:self-center md:pb-0 md:pt-20"
+              className="grid self-end pb-24 [transform-style:preserve-3d] sm:pb-28 md:self-center md:pb-0 md:pt-20"
             >
               {/* Act I */}
               <motion.div
@@ -224,7 +224,7 @@ export default function Hero() {
               >
                 <motion.p
                   {...enter(0.15, 12)}
-                  className="mb-5 flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.38em] text-[#E9B949] sm:text-sm lg:mb-7"
+                  className="mb-5 hidden items-center gap-4 text-[11px] font-medium sm:flex uppercase tracking-[0.38em] text-[#E9B949] sm:text-sm lg:mb-7"
                 >
                   <span className="h-px w-10 bg-[#E9B949]/80 sm:w-16" aria-hidden />
                   Ijebu-Igbo Heritage
@@ -233,7 +233,7 @@ export default function Hero() {
 
                 <h1
                   id="hero-title"
-                  className="font-display text-[clamp(2.4rem,min(4.4vw,8vh),5rem)] font-bold leading-[0.98] tracking-[-0.01em] text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]"
+                  className="font-display text-[clamp(2.4rem,min(4.4vw,8vh),5rem)] font-bold leading-[1.02] sm:leading-[0.98] tracking-[-0.01em] text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]"
                 >
                   {HEADLINE.map((line, i) => (
                     <span key={line.text} className="block overflow-hidden pb-[0.05em]">
@@ -250,16 +250,16 @@ export default function Hero() {
                 </h1>
 
                 <p
-                  className="mt-5 max-w-[31rem] font-display text-lg leading-snug text-white/90 sm:text-xl lg:mt-7 lg:text-[1.4rem]"
+                  className="mt-4 max-w-[31rem] font-display text-[1.05rem] leading-snug text-white/90 sm:text-xl lg:mt-7 lg:text-[1.4rem]"
                 >
                   A digital repository preserving the history, culture and identity of Ijebu-Igbo: its royal
                   institution, its seven towns and the people who carry them forward.
                 </p>
 
-                <motion.div {...enter(1.05)} className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 lg:mt-9">
+                <motion.div {...enter(1.05)} className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 sm:gap-y-4 lg:mt-9">
                   <Link
                     to="/explore/towns"
-                    className="group inline-flex items-center gap-4 rounded-full border border-[#E9B949] bg-[#E9B949] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.26em] text-[#0b0f1c] transition-colors hover:bg-transparent hover:text-[#E9B949] sm:text-sm"
+                    className="group inline-flex w-full items-center justify-center gap-3 rounded-full border border-[#E9B949] bg-[#E9B949] px-7 py-3.5 text-xs font-semibold uppercase sm:w-auto sm:gap-4 tracking-[0.26em] text-[#0b0f1c] transition-colors hover:bg-transparent hover:text-[#E9B949] sm:text-sm"
                   >
                     Discover the Seven Towns
                     <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden />

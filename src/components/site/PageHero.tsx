@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { EASE, Img } from "@/components/site/primitives";
+import { keepNames } from "@/lib/keepNames";
 import { cn } from "@/lib/utils";
 
 export interface Crumb {
@@ -40,9 +41,9 @@ export default function PageHero({ eyebrow, title, intro, crumbs, image, backdro
         </div>
       )}
 
-      <div className="container-main relative z-10 pt-28 pb-12 sm:pt-32 md:pt-32 lg:pb-16">
+      <div className="container-main relative z-10 pt-24 pb-10 sm:pt-32 sm:pb-12 md:pt-32 lg:pb-16">
         {crumbs && crumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-10">
+          <nav aria-label="Breadcrumb" className="mb-6 sm:mb-10">
             <ol className="flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-white/45">
               <li>
                 <Link to="/" className="hover:text-gold-light">Home</Link>
@@ -61,21 +62,21 @@ export default function PageHero({ eyebrow, title, intro, crumbs, image, backdro
           </nav>
         )}
 
-        <div className={cn("grid gap-12", image && "lg:grid-cols-12 lg:items-end lg:gap-10")}>
-          <div className={cn(image ? "lg:col-span-7" : "max-w-4xl")}>
-            <motion.p {...anim(0.05)} className="mb-6 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-gold-light sm:text-xs">
-              <span className="h-px w-10 bg-accent" aria-hidden />
+        <div className={cn("grid gap-8 sm:gap-12", image && "lg:grid-cols-12 lg:items-end lg:gap-10")}>
+          <div className={cn("min-w-0", image ? "lg:col-span-7" : "max-w-4xl")}>
+            <motion.p {...anim(0.05)} className="mb-3 flex items-center gap-3 text-[11px] sm:mb-6 sm:gap-4 font-semibold uppercase tracking-[0.32em] text-gold-light sm:text-xs">
+              <span className="h-px w-7 shrink-0 bg-accent sm:w-10" aria-hidden />
               {eyebrow}
             </motion.p>
-            <motion.h1 {...anim(0.12)} className="heading-display text-[clamp(2.8rem,1.6rem+5vw,6rem)] text-ivory">
-              {title}
+            <motion.h1 {...anim(0.12)} className="heading-display text-[clamp(2.3rem,1.2rem+5vw,6rem)] text-ivory">
+              {keepNames(title)}
             </motion.h1>
             {intro && (
-              <motion.div {...anim(0.22)} className="mt-7 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+              <motion.div {...anim(0.22)} className="mt-4 max-w-2xl sm:mt-7 text-base leading-relaxed text-white/70 sm:text-lg">
                 {intro}
               </motion.div>
             )}
-            {children && <motion.div {...anim(0.3)} className="mt-9">{children}</motion.div>}
+            {children && <motion.div {...anim(0.3)} className="mt-6 sm:mt-9">{children}</motion.div>}
           </div>
 
           {image && (
@@ -85,7 +86,7 @@ export default function PageHero({ eyebrow, title, intro, crumbs, image, backdro
               animate={{ opacity: 1, clipPath: "inset(0% 0 0 0)" }}
               transition={{ duration: 1.3, delay: 0.15, ease: EASE }}
             >
-              <span aria-hidden className="absolute -right-3 -top-3 bottom-3 left-3 border border-[hsl(var(--gold)/0.5)] sm:-right-4 sm:-top-4" />
+              <span aria-hidden className="absolute -right-3 -top-3 bottom-3 left-3 hidden border sm:block border-[hsl(var(--gold)/0.5)] sm:-right-4 sm:-top-4" />
               <div className="relative aspect-[16/11] overflow-hidden bg-white/5 sm:aspect-[4/3] lg:aspect-[4/5]">
                 <Img src={image.src} alt={image.alt} position={image.position} crop={image.crop} eager />
               </div>

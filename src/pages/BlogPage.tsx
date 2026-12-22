@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import PageHero from "@/components/site/PageHero";
 import { Img, Reveal } from "@/components/site/primitives";
+import { keepNames } from "@/lib/keepNames";
 import { BLOG_POSTS } from "@/data/blogPosts";
 import { cn } from "@/lib/utils";
 
@@ -62,7 +63,7 @@ export default function BlogPage() {
 
         {/* Shelves + search */}
         <section aria-label="Browse the library" className="sticky top-16 z-30 border-b border-foreground/10 bg-background/95 backdrop-blur">
-          <div className="container-main flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="container-main flex flex-col gap-2 py-3 sm:gap-3 sm:py-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="scrollbar-hide -mx-5 flex gap-1.5 overflow-x-auto px-5 lg:mx-0 lg:flex-wrap lg:px-0">
               {CATEGORIES.map((c) => (
                 <button
@@ -71,7 +72,7 @@ export default function BlogPage() {
                   onClick={() => setCategory(c)}
                   aria-pressed={category === c}
                   className={cn(
-                    "min-h-[40px] shrink-0 border px-3.5 text-[13px] transition-colors",
+                    "min-h-[44px] sm:min-h-[40px] shrink-0 border px-3.5 text-[13px] transition-colors",
                     category === c ? "border-foreground bg-foreground text-background" : "border-foreground/15 text-foreground/75 hover:border-foreground/40",
                   )}
                 >
@@ -88,7 +89,7 @@ export default function BlogPage() {
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setPage(1); }}
                 placeholder="Search articles…"
-                className="min-h-[40px] w-full border border-foreground/15 bg-card pl-9 pr-9 text-[13px] focus:border-accent focus:outline-none"
+                className="min-h-[44px] sm:min-h-[40px] w-full border border-foreground/15 bg-card pl-9 pr-9 text-[13px] focus:border-accent focus:outline-none"
               />
               {query && (
                 <button type="button" onClick={() => setQuery("")} className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-muted-foreground" aria-label="Clear search">
@@ -101,20 +102,20 @@ export default function BlogPage() {
 
         {/* Lead story */}
         {lead && page === 1 && (
-          <section className="bg-background pt-14 sm:pt-20" aria-label="Featured article">
+          <section className="bg-background pt-8 sm:pt-20" aria-label="Featured article">
             <div className="container-main">
               <Reveal>
-                <article className="group grid gap-8 border-b border-foreground/15 pb-14 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <article className="group grid gap-4 border-b border-foreground/15 pb-8 sm:gap-8 sm:pb-14 lg:grid-cols-12 lg:items-center lg:gap-12">
                   <Link to={`/library/${lead.slug}`} tabIndex={-1} aria-hidden className="block aspect-[16/10] overflow-hidden bg-surface lg:col-span-7">
                     <Img src={lead.image} alt="" position="50% 25%" eager className="transition-transform duration-1000 group-hover:scale-[1.03]" />
                   </Link>
                   <div className="lg:col-span-5">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-ink">Featured · {lead.category}</p>
-                    <h2 className="mt-4 font-display text-[clamp(2rem,1.4rem+2vw,3rem)] font-semibold leading-[1.05] text-foreground">
+                    <h2 className="mt-2 font-display text-[clamp(1.6rem,1.1rem+2vw,3rem)] sm:mt-4 font-semibold leading-[1.05] text-foreground">
                       <Link to={`/library/${lead.slug}`} className="hover:text-gold-ink">{lead.title}</Link>
                     </h2>
-                    <p className="mt-5 text-lead">{lead.excerpt}</p>
-                    <p className="mt-6 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                    <p className="mt-3 text-lead sm:mt-5">{lead.excerpt}</p>
+                    <p className="mt-3 text-xs sm:mt-6 uppercase tracking-[0.18em] text-muted-foreground">
                       {lead.date} · {readingTime(lead.content)} min read
                     </p>
                   </div>
@@ -125,31 +126,33 @@ export default function BlogPage() {
         )}
 
         {/* Article list */}
-        <section id="library-list" className="section-padding !pt-14 scroll-mt-32 bg-background" aria-live="polite">
+        <section id="library-list" className="section-padding !pt-8 sm:!pt-14 scroll-mt-32 bg-background" aria-live="polite">
           <div className="container-main">
-            <p className="mb-10 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+            <p className="mb-5 text-[11px] sm:mb-10 font-semibold uppercase tracking-[0.22em] text-muted-foreground">
               {filtered.length === 0 ? "No articles found" : `${filtered.length} ${filtered.length === 1 ? "article" : "articles"}${category !== "All" ? ` · ${category}` : ""}`}
             </p>
 
             {filtered.length === 0 ? (
               <p className="py-16 text-center font-display text-2xl text-foreground/60">No articles match your search.</p>
             ) : (
-              <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-x-8 gap-y-5 sm:gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                 {paginated.map((post, i) => (
                   <Reveal key={post.slug} delay={(i % 3) * 0.05}>
-                    <article className="group flex h-full flex-col">
-                      <Link to={`/library/${post.slug}`} tabIndex={-1} aria-hidden className="block aspect-[3/2] overflow-hidden bg-surface">
+                    <article className="group flex h-full gap-4 sm:flex-col sm:gap-0">
+                      <Link to={`/library/${post.slug}`} tabIndex={-1} aria-hidden className="block h-24 w-24 shrink-0 overflow-hidden bg-surface sm:h-auto sm:w-auto sm:aspect-[3/2]">
                         <Img src={post.image} alt="" position="50% 30%" className="transition-transform duration-1000 group-hover:scale-[1.04]" />
                       </Link>
-                      <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-ink">{post.category}</p>
-                      <h2 className="mt-2 font-display text-[1.55rem] font-semibold leading-[1.12] text-foreground">
-                        <Link to={`/library/${post.slug}`} className="hover:text-gold-ink">{post.title}</Link>
+                      <div className="flex min-w-0 flex-1 flex-col">
+                      <p className="text-[10px] sm:mt-5 font-semibold uppercase tracking-[0.22em] text-gold-ink">{post.category}</p>
+                      <h2 className="mt-1.5 font-display text-[1.1rem] font-semibold leading-[1.2] sm:mt-2 sm:text-[1.55rem] sm:leading-[1.12] text-foreground">
+                        <Link to={`/library/${post.slug}`} className="hover:text-gold-ink">{keepNames(post.title)}</Link>
                       </h2>
-                      <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-muted-foreground">{post.excerpt}</p>
-                      <p className="mt-auto flex items-center justify-between pt-5 text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                      <p className="mt-1.5 line-clamp-2 text-sm sm:mt-3 sm:line-clamp-3 sm:text-[15px] leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                      <p className="mt-auto hidden items-center justify-between pt-5 sm:flex text-xs uppercase tracking-[0.16em] text-muted-foreground">
                         <span>{readingTime(post.content)} min read</span>
                         <ArrowUpRight size={15} className="text-gold-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
                       </p>
+                      </div>
                     </article>
                   </Reveal>
                 ))}
@@ -157,17 +160,18 @@ export default function BlogPage() {
             )}
 
             {pageCount > 1 && (
-              <nav aria-label="Library pagination" className="mt-16 flex items-center justify-center gap-1.5">
+              <nav aria-label="Library pagination" className="mt-8 flex sm:mt-16 items-center justify-center gap-1.5">
                 <button type="button" onClick={() => goToPage(page - 1)} disabled={page === 1} className="tap-target border border-foreground/15 disabled:opacity-30" aria-label="Previous page">
                   <ChevronLeft size={16} />
                 </button>
+                <span className="px-4 text-sm tabular-nums text-foreground/70 sm:hidden">Page {page} of {pageCount}</span>
                 {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => (
                   <button
                     key={p}
                     type="button"
                     onClick={() => goToPage(p)}
                     aria-current={p === page ? "page" : undefined}
-                    className={cn("tap-target text-sm tabular-nums", p === page ? "bg-foreground text-background" : "text-foreground/70 hover:bg-surface")}
+                    className={cn("tap-target !hidden text-sm sm:!flex tabular-nums", p === page ? "bg-foreground text-background" : "text-foreground/70 hover:bg-surface")}
                   >
                     {p}
                   </button>

@@ -3,6 +3,7 @@ import { useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { keepNames } from "@/lib/keepNames";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -52,8 +53,8 @@ export function SectionHeader({
   return (
     <Reveal
       className={cn(
-        "mb-8 sm:mb-10",
-        align === "split" && "grid gap-6 lg:grid-cols-12 lg:items-end",
+        "mb-7 sm:mb-10",
+        align === "split" && "grid gap-3 sm:gap-6 lg:grid-cols-12 lg:items-end",
         align === "center" && "text-center max-w-3xl mx-auto",
         dark && "on-dark",
         className,
@@ -61,7 +62,7 @@ export function SectionHeader({
     >
       <div className={cn(align === "split" && "lg:col-span-7")}>
         <p className={cn("label-accent", align === "center" && "justify-center")}>{eyebrow}</p>
-        <Tag className={cn("heading-section", dark && "text-[hsl(var(--ivory))]")}>{title}</Tag>
+        <Tag className={cn("heading-section", dark && "text-[hsl(var(--ivory))]")}>{keepNames(title)}</Tag>
       </div>
       {(intro || action) && (
         <div className={cn(align === "split" && "lg:col-span-5 lg:pb-2", align === "center" && "mt-5")}>
@@ -71,7 +72,7 @@ export function SectionHeader({
           {action && (
             <Link
               to={action.to}
-              className={cn("link-gold mt-5", dark ? "text-[hsl(var(--gold-light))]" : "text-foreground")}
+              className={cn("link-gold mt-4 sm:mt-5", dark ? "text-[hsl(var(--gold-light))]" : "text-foreground")}
             >
               {action.label} <ArrowRight size={14} aria-hidden />
             </Link>

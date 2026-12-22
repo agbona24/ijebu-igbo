@@ -43,7 +43,7 @@ export default function TownsPage() {
         <SevenTowns showHeader={false} />
 
         <section aria-labelledby="satellite-title" className="section-padding bg-surface">
-          <div className="container-main grid gap-10 lg:grid-cols-12">
+          <div className="container-main grid gap-3 sm:gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
               <p className="label-accent">Beyond the seven</p>
               <h2 id="satellite-title" className="heading-section">Towns under Olori-Ilu</h2>
@@ -53,9 +53,9 @@ export default function TownsPage() {
                 Three more towns — {SATELLITE_TOWNS.join(", ").replace(/, ([^,]*)$/, " and $1")} — remain under Olori-Ilu
                 (sub-chieftaincy heads) today, two of them with an Oba-designate awaiting coronation.
               </p>
-              <ul className="mt-8 grid grid-cols-1 border-t border-foreground/15 sm:grid-cols-3">
+              <ul className="mt-5 grid grid-cols-1 border-t sm:mt-8 border-foreground/15 sm:grid-cols-3">
                 {SATELLITE_TOWNS.map((t) => (
-                  <li key={t} className="border-b border-foreground/15 py-5 font-display text-2xl text-foreground sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0">
+                  <li key={t} className="border-b border-foreground/15 py-3 font-display text-xl sm:py-5 sm:text-2xl text-foreground sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0">
                     {t}
                   </li>
                 ))}
