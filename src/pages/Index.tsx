@@ -26,7 +26,7 @@ const SITE_JSONLD = {
     "A living archive of Ijebu-Igbo, a Yoruba kingdom of seven towns in Ijebu-North, Ogun State, Nigeria — its Orimolusi, its Town Obas, its history and its heritage.",
   potentialAction: {
     "@type": "SearchAction",
-    target: `${seo.siteUrl}/blog?q={search_term_string}`,
+    target: `${seo.siteUrl}/library?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
   about: {

@@ -52,12 +52,10 @@ export default function ContributePage() {
             />
             <ol className="grid border-t border-foreground/15 md:grid-cols-2 lg:grid-cols-4">
               {PROCESS.map((p, i) => (
-                <Reveal key={p.n} delay={i * 0.07}>
-                  <li className="h-full border-b border-foreground/15 py-8 pr-6 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0">
-                    <span className="font-display text-5xl italic text-gold-ink">{p.n}</span>
-                    <h3 className="mt-4 font-display text-2xl font-semibold text-foreground">{p.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
-                  </li>
+                <Reveal as="li" key={p.n} delay={i * 0.07} className="h-full border-b border-foreground/15 py-8 pr-6 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0">
+                  <span className="font-display text-5xl italic text-gold-ink">{p.n}</span>
+                  <h3 className="mt-4 font-display text-2xl font-semibold text-foreground">{p.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
                 </Reveal>
               ))}
             </ol>

@@ -13,11 +13,14 @@ export function Reveal({
   delay = 0,
   y = 24,
   className,
+  as = "div",
   ...rest
-}: { children: ReactNode; delay?: number; y?: number; className?: string } & Omit<HTMLMotionProps<"div">, "children">) {
+}: { as?: "div" | "li"; children: ReactNode; delay?: number; y?: number; className?: string } & Omit<HTMLMotionProps<"div">, "children">) {
   const reduce = useReducedMotion();
+  // "li" keeps lists valid: a list may only contain list items.
+  const Tag = as === "li" ? (motion.li as unknown as typeof motion.div) : motion.div;
   return (
-    <motion.div
+    <Tag
       initial={reduce ? false : { opacity: 0, y, rotateX: 10, transformPerspective: 1000 }}
       whileInView={{ opacity: 1, y: 0, rotateX: 0, transformPerspective: 1000 }}
       viewport={{ once: true, margin: "-60px" }}
@@ -26,7 +29,7 @@ export function Reveal({
       {...rest}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }
 

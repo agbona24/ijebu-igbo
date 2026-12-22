@@ -24,7 +24,7 @@ export default function BlogPost() {
   const related = (sameShelf.length >= 3 ? sameShelf : [...sameShelf, ...BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category !== post.category)]).slice(0, 3);
   const index = BLOG_POSTS.findIndex((p) => p.slug === post.slug);
   const nextPost = BLOG_POSTS[(index + 1) % BLOG_POSTS.length];
-  const url = `${seo.siteUrl}/blog/${post.slug}`;
+  const url = `${seo.siteUrl}/library/${post.slug}`;
 
   const share = async () => {
     if (navigator.share) {
@@ -55,7 +55,7 @@ export default function BlogPost() {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: seo.siteUrl },
-        { "@type": "ListItem", position: 2, name: "Heritage Library", item: `${seo.siteUrl}/blog` },
+        { "@type": "ListItem", position: 2, name: "Heritage Library", item: `${seo.siteUrl}/library` },
         { "@type": "ListItem", position: 3, name: post.title, item: url },
       ],
     },
