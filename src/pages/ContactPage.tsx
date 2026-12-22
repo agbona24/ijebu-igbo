@@ -42,7 +42,7 @@ function compose(subject: string, values: Values, labels: Record<string, string>
 
 const BY_WHATSAPP = !SUBMISSIONS_ENDPOINT && Boolean(SITE_CONTACT.whatsapp);
 
-async function deliver(subject: string, values: Values, labels: Record<string, string>): Promise<Outcome | "copy"> {
+async function deliver(subject: string, values: Values, labels: Record<string, string>, byEmail = false): Promise<Outcome | "copy"> {
   if (SUBMISSIONS_ENDPOINT) {
     const res = await fetch(SUBMISSIONS_ENDPOINT, {
       method: "POST",
@@ -53,7 +53,7 @@ async function deliver(subject: string, values: Values, labels: Record<string, s
     return "sent";
   }
   const body = compose(subject, values, labels);
-  if (BY_WHATSAPP) {
+  if (BY_WHATSAPP && !byEmail) {
     const url = whatsappLink(body);
     // Where new tabs are blocked, go to WhatsApp in this one.
     if (!window.open(url, "_blank")) window.location.href = url;
@@ -265,12 +265,13 @@ export default function ContactPage() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    const byEmail = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value === "email";
     const subject = contributing
       ? `Contribution: ${type?.label ?? "General"}${values.name ? ` from ${values.name}` : ""}`
       : `Message: ${values.subject || "General"}${values.name ? ` from ${values.name}` : ""}`;
     setBusy(true);
     try {
-      const r = await deliver(subject, { type: type?.label ?? (contributing ? "General contribution" : "Message"), ...values }, { ...labels, type: "Type" });
+      const r = await deliver(subject, { type: type?.label ?? (contributing ? "General contribution" : "Message"), ...values }, { ...labels, type: "Type" }, byEmail);
       if (r === "copy") {
         toast({ title: "Copied to your clipboard", description: "Paste it into an email or message to the archive team." });
       } else {
@@ -509,6 +510,7 @@ export default function ContactPage() {
 
                     <div className="flex flex-col-reverse gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
                       <p className="text-xs text-muted-foreground">Fields marked <span className="text-gold-ink">*</span> are required.</p>
+                      <div className="flex flex-col gap-3 sm:flex-row-reverse sm:items-center sm:gap-6">
                       <button type="submit" disabled={busy} className="btn-primary disabled:cursor-not-allowed disabled:opacity-60">
                         {busy ? (
                           <>
@@ -525,6 +527,12 @@ export default function ContactPage() {
                           </>
                         )}
                       </button>
+                      {BY_WHATSAPP && SITE_CONTACT.email && (
+                        <button type="submit" value="email" disabled={busy} className="min-h-[44px] text-sm text-foreground underline underline-offset-4 hover:text-gold-ink">
+                          Send by email instead
+                        </button>
+                      )}
+                      </div>
                     </div>
                   </motion.form>
                 )}
@@ -538,7 +546,7 @@ export default function ContactPage() {
                   <p className="label-accent">What happens next</p>
                   <ol className="relative mt-2 space-y-7 border-l border-border pl-7">
                     {[
-                      ["Reviewed", `An editor reads every submission and replies ${BY_WHATSAPP ? "on WhatsApp" : "by email"}.`],
+                      ["Reviewed", `An editor reads every submission and replies ${BY_WHATSAPP ? "on WhatsApp or by email" : "by email"}.`],
                       ["Verified", "Where possible, it is checked with the families, palaces or documents concerned."],
                       ["Published", "It joins the public archive, credited as you choose."],
                     ].map(([t, d], i) => (
