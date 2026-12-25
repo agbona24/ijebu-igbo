@@ -38,19 +38,19 @@ export default defineConfig(({ mode }) => ({
         lang: "en",
         categories: ["education", "books", "travel"],
         icons: [
-          { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-          { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          { src: "/icons/app-192.png", sizes: "192x192", type: "image/png" },
+          { src: "/icons/app-512.png", sizes: "512x512", type: "image/png" },
+          { src: "/icons/app-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
         shortcuts: [
           { name: "Seven Towns", url: "/explore/towns" },
           { name: "The Obas", url: "/royal/obas" },
           { name: "People", url: "/people" },
           { name: "Gallery", url: "/gallery" },
-        ].map((s) => ({ ...s, icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] })),
+        ].map((s) => ({ ...s, icons: [{ src: "/icons/app-192.png", sizes: "192x192", type: "image/png" }] })),
       },
       workbox: {
-        globPatterns: ["index.html", "assets/*.{js,css}", "assets/source-*-{latin,latin-ext,vietnamese}-wght-normal-*.woff2", "assets/source-serif-4-latin-wght-italic-*.woff2"],
+        globPatterns: ["index.html", "assets/*.{js,css}", "assets/source-*-{latin,latin-ext,vietnamese}-wght-normal-*.woff2", "assets/source-serif-4-latin-wght-italic-*.woff2", "images/brand/logo-216.webp"],
         // Never answer "/" from the saved copy while the network works.
         directoryIndex: null,
         navigateFallback: null,
