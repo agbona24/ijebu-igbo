@@ -1,7 +1,7 @@
 {
   "siteName": "Ijebu-Igbo Heritage",
   "siteUrl": "https://ijebu-igbo.vercel.app",
-  "defaultImage": "/logo.png",
+  "defaultImage": "/images/hero/heritage-banner-1200.webp",
   "twitterCard": "summary_large_image",
   "routes": {
     "/": {
