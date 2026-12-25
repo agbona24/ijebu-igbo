@@ -99,11 +99,8 @@ export default function Footer() {
         {/* Brand + columns */}
         <div className="grid grid-cols-1 gap-x-6 pb-0 pt-9 md:grid-cols-3 md:pb-14 md:gap-y-12 md:py-14 lg:grid-cols-[1.5fr_repeat(5,minmax(0,1fr))] lg:gap-x-8">
           <div className="mb-8 md:col-span-3 md:mb-0 lg:col-span-1">
-            <Link to="/" className="inline-flex min-h-11 items-center" aria-label="Ijebu-Igbo Heritage — home">
-              <span className="flex flex-col leading-none">
-                <span className="font-display text-2xl font-semibold">Ijebu-Igbo</span>
-                <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.34em] text-gold-light">Heritage</span>
-              </span>
+            <Link to="/" className="inline-block" aria-label="Ijebu-Igbo Heritage — home">
+              <img src="/images/brand/logo-480.webp" alt="" width={173} height={160} className="h-40 w-auto" loading="lazy" />
             </Link>
             <p className="mt-4 max-w-sm sm:mt-6 text-sm leading-relaxed text-white/55">
               A digital encyclopedia, cultural archive and discovery platform for everything Ijebu-Igbo: its royalty,

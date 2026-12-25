@@ -234,7 +234,8 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
           )}
         >
           {/* Brand */}
-          <Link to="/" className="group flex min-h-11 items-center shrink-0" aria-label="Ijebu-Igbo Heritage — home">
+          <Link to="/" className="group flex min-h-11 items-center gap-2.5 shrink-0 max-[359px]:gap-2" aria-label="Ijebu-Igbo Heritage — home">
+            <img src="/images/brand/logo-216.webp" alt="" width={60} height={56} className="h-[52px] w-auto md:h-14" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-[1.2rem] font-semibold text-[hsl(var(--ivory))] tracking-wide">Ijebu-Igbo</span>
               <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.34em] text-gold-light">Heritage</span>

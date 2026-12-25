@@ -48,7 +48,7 @@ export default function BlogPost() {
       inLanguage: "en",
       url,
       mainEntityOfPage: url,
-      publisher: { "@type": "Organization", name: seo.siteName },
+      publisher: { "@type": "Organization", name: seo.siteName, logo: { "@type": "ImageObject", url: `${seo.siteUrl}/icons/app-512.png` } },
     },
     {
       "@context": "https://schema.org",
