@@ -296,12 +296,31 @@
           "component": "culture"
         },
         {
+          "path": "/heritage/ojude-oba",
+          "title": "Ojude Oba Festival",
+          "nav": true,
+          "note": "Horses, homage and aso-oke",
+          "intro": "Ojude Oba Orimolusi: how Ijebu-Igbo honours the Orimolusi after Ileya, with films from 2026.",
+          "component": "ojude-oba"
+        },
+        {
           "path": "/heritage/festivals",
           "title": "Festivals & Celebrations",
           "nav": true,
           "note": "Ojude Oba, Agemo, coronations",
           "intro": "The festivals and ceremonies of Ijebu-Igbo, led by Ojude Oba.",
           "blocks": [
+            {
+              "type": "links",
+              "title": "The great festival",
+              "items": [
+                {
+                  "label": "Ojude Oba Orimolusi",
+                  "to": "/heritage/ojude-oba",
+                  "note": "The day, the films and the next date"
+                }
+              ]
+            },
             {
               "type": "articles",
               "slugs": [
@@ -1129,6 +1148,7 @@
     }
   ],
   "redirects": {
+    "/ojude-oba": "/heritage/ojude-oba",
     "/towns": "/explore/towns",
     "/tourism": "/explore/places",
     "/culture": "/heritage/culture",

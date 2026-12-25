@@ -25,7 +25,7 @@ export default function CultureFestivals() {
           {/* Feature: Ojude Oba */}
           <Reveal className="lg:col-span-5">
             <Tilt3D max={8} className="shadow-[0_50px_90px_-40px_rgba(0,0,0,0.85)]">
-            <Link to="/heritage/culture#festivals" className="group relative block bg-charcoal [transform-style:preserve-3d]">
+            <Link to="/heritage/ojude-oba" className="group relative block bg-charcoal [transform-style:preserve-3d]">
               <div className="aspect-square overflow-hidden sm:aspect-[16/11] lg:aspect-[4/5]">
                 <Img
                   src="/images/events/kabiyesi-horse-gift-ojude-oba-2026.webp"
@@ -45,7 +45,7 @@ export default function CultureFestivals() {
                   Films and photographs of Ijebu-Igbo's sons and daughters honouring the Orimolusi.
                 </span>
                 <span className="mt-4 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light">
-                  Festivals <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" aria-hidden />
+                  See the festival <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>
               </span>
             </Link>

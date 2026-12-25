@@ -18,8 +18,8 @@ function FestivalFilms() {
             <p className="label-accent on-dark">On film · Ojude Oba 2026</p>
             <h2 id="films-title" className="heading-section text-ivory">The festival in motion</h2>
           </div>
-          <Link to="/gallery?category=Cultural%20festivals" className="link-gold text-gold-light">
-            All festival media
+          <Link to="/heritage/ojude-oba" className="link-gold text-gold-light">
+            About Ojude Oba
           </Link>
         </Reveal>
         <ul className="mt-6 grid sm:mt-10 grid-cols-2 gap-4 lg:grid-cols-4">

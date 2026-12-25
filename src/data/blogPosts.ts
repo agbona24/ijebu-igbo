@@ -468,7 +468,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026",
     content: [
       "Ojude Oba is one of Yorubaland's most colourful festivals, held annually in Ijebu-Ode a few days after Eid al-Kabir, and centred on the Awujale of Ijebu-Ode as its paramount host. As a related but distinct Ijebu town, Ijebu-Igbo has its own relationship to the festival — its Council of Obas, led by the Orimolusi, and its regberegbe age-grade societies (Egbe Bobagunte, Egbe Gbobanniyi and Egbe Jagunmolu) take part in the wider Ojude Oba season.",
-      "It's worth being precise here: Ojude Oba as a named festival is historically associated with Ijebu-Ode, not Ijebu-Igbo, and Ijebu-Igbo does not claim to be its origin or host. What Ijebu-Igbo does have is its own rich festival and chieftaincy culture — the Ijebu-Igbo Council of Obas, its regberegbe societies, and town-level celebrations that run alongside the wider Ijebu festival calendar.",
+      "It's worth being precise here: Ojude Oba as a named festival began in Ijebu-Ode, and Ijebu-Igbo does not claim to be its origin. Ijebu-Igbo does hold its own celebration in the same season, Ojude Oba Orimolusi, at which the Orimolusi presides. It sits alongside the town's wider festival and chieftaincy culture: the Ijebu-Igbo Council of Obas, its regberegbe societies, and town-level celebrations.",
       "For those with roots in Ijebu-Igbo living elsewhere, the Ojude Oba season remains a significant time to reconnect with hometown culture, whether through travel home or through community events held abroad.",
     ],
   },
