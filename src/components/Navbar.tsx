@@ -102,7 +102,7 @@ export const NAV_LINKS: NavItem[] = [
     key: "culture",
     label: "Culture & Heritage",
     href: "/heritage/culture",
-    match: startsWith("/heritage/culture", "/heritage/ojude-oba", "/heritage/festivals", "/heritage/food", "/heritage/language", "/heritage/music-and-dance", "/heritage/attire", "/heritage/arts-and-crafts", "/heritage/customs", "/events", "/heritage"),
+    match: startsWith("/heritage/culture", "/heritage/ojude-oba", "/heritage/festivals", "/heritage/food", "/heritage/language", "/heritage/proverbs", "/heritage/music-and-dance", "/heritage/attire", "/heritage/arts-and-crafts", "/heritage/customs", "/events", "/heritage"),
     children: [
       page("/heritage/culture"),
       page("/heritage/ojude-oba"),
@@ -110,6 +110,7 @@ export const NAV_LINKS: NavItem[] = [
       page("/heritage/customs"),
       page("/heritage/food"),
       page("/heritage/language"),
+      page("/heritage/proverbs"),
       page("/heritage/music-and-dance"),
       page("/heritage/attire"),
       page("/heritage/arts-and-crafts"),

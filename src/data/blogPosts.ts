@@ -6,6 +6,8 @@ export interface BlogPost {
   excerpt: string;
   image: string;
   date: string;
+  /** A proverb or saying in its original words, one entry per line, shown above the article. */
+  proverb?: string[];
   content: string[];
 }
 
@@ -1016,6 +1018,21 @@ export const BLOG_POSTS: BlogPost[] = [
       "Ijebu-Igbo is a substantial population centre by Ogun State standards. Oke-Sopen, its political and commercial hub alone, was recorded with a population of about 175,000 at the 2006 national census — and Oke-Sopen is only one of the kingdom's seven towns, alongside Ojowo, Atikori, Oke-Agbo, Japara, Imope-Ijebu and Aparaki.",
       "That scale is reflected in Ijebu-Igbo's administrative depth: Oke-Sopen alone is organised into 46 quarters, governed by 60 Oloriturns and 80 Baales beneath a single Town Oba — figures that would be unusual for a small settlement, and point to Ijebu-Igbo's real weight as the headquarters of Ijebu-North Local Government Area.",
       "For anyone trying to size up Ijebu-Igbo relative to somewhere like Ijebu-Ode or Lagos, the honest answer is that it functions as a significant regional town in its own right — populous enough to need its own Police Area Command, LG Secretariat, and a full traditional government structure spanning eight royal fathers and hundreds of chiefs.",
+    ],
+  },
+  {
+    slug: "ijebu-fo",
+    title: "Ijebu Fo!",
+    keyword: "Ijebu proverbs",
+    category: "Ijebu Proverbs",
+    excerpt: "\"Mane arare ko fo wo neniyan. Sho jetan re yen.\" The first saying in our collection of Ijebu proverbs.",
+    image: "/images/proverbs/ijebu-fo.webp",
+    date: "2026",
+    proverb: ["Ijebu fo!", "Mane arare ko fo wo neniyan.", "Sho jetan re yen 😜"],
+    content: [
+      "This is the first entry in the archive's collection of Ijebu proverbs and sayings. It is recorded here in the words in which it was shared with us, before any translation, so that the saying itself is kept as Ijebu people say it.",
+      "The spelling follows the original artwork, which is written without Yoruba tone marks or under-dots.",
+      "An English translation, and a note on when the saying is used, will be added once confirmed by people who speak the dialect. If you grew up hearing this one, tell us what it means to you and who used to say it.",
     ],
   },
 ];

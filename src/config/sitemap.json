@@ -405,6 +405,36 @@
           ]
         },
         {
+          "path": "/heritage/proverbs",
+          "title": "Ijebu Proverbs",
+          "nav": true,
+          "note": "Sayings in the Ijebu dialect",
+          "intro": "Proverbs and sayings of the Ijebu people, kept in their original words and added one at a time.",
+          "blocks": [
+            {
+              "type": "articles",
+              "categories": [
+                "Ijebu Proverbs"
+              ],
+              "title": "The proverbs"
+            },
+            {
+              "type": "articles",
+              "slugs": [
+                "yoruba-proverbs-ijebu-igbo-wisdom",
+                "ijebu-dialect-of-yoruba"
+              ],
+              "title": "Background reading"
+            },
+            {
+              "type": "empty",
+              "title": "Know an Ijebu proverb?",
+              "body": "Send it in the words you heard it, with its meaning and when it is said. Translations and corrections to the proverbs above are welcome too.",
+              "contribute": "oral-history"
+            }
+          ]
+        },
+        {
           "path": "/heritage/music-and-dance",
           "title": "Music & Dance",
           "intro": "The talking drum and the music of ceremony.",
