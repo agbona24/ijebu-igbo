@@ -11,10 +11,10 @@ function inline(text: string): ReactNode {
 
 /**
  * Article text. Each entry is a paragraph, unless it starts with "## " (a
- * heading) or "- " (a bullet list, one item per line).
+ * heading), "- " (a bullet list) or "1. " (a numbered list), one item per line.
  */
 export default function ArticleBody({ content }: { content: string[] }) {
-  const firstParagraph = content.findIndex((c) => !/^(## |- )/.test(c));
+  const firstParagraph = content.findIndex((c) => !/^(## |- |1\. )/.test(c));
   return (
     <>
       {content.map((entry, i) => {
@@ -30,6 +30,13 @@ export default function ArticleBody({ content }: { content: string[] }) {
             <ul key={i} className="list-disc space-y-2 pl-6 marker:text-gold-ink">
               {entry.split("\n").map((item) => <li key={item}>{inline(item.replace(/^- /, ""))}</li>)}
             </ul>
+          );
+        }
+        if (entry.startsWith("1. ")) {
+          return (
+            <ol key={i} className="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-gold-ink">
+              {entry.split("\n").map((item) => <li key={item}>{inline(item.replace(/^\d+\. /, ""))}</li>)}
+            </ol>
           );
         }
         return <p key={i} className={i === firstParagraph ? "drop-cap" : undefined}>{inline(entry)}</p>;
