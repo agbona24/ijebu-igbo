@@ -43,6 +43,7 @@ const TownsPage = page(() => import("./pages/TownsPage.tsx"));
 const ObasPage = page(() => import("./pages/ObasPage.tsx"));
 const ObaProfilePage = page(() => import("./pages/ObaProfilePage.tsx"));
 const HistoryPage = page(() => import("./pages/HistoryPage.tsx"));
+const OjudeObaPage = page(() => import("./pages/OjudeObaPage.tsx"));
 const CulturePage = page(() => import("./pages/CulturePage"));
 const PeoplePage = page(() => import("./pages/PeoplePage"));
 const ContributePage = page(() => import("./pages/ContributePage.tsx"));
@@ -58,6 +59,7 @@ const COMPONENTS: Record<string, JSX.Element> = {
   map: <MapPage />,
   timeline: <HistoryPage />,
   culture: <CulturePage />,
+  "ojude-oba": <OjudeObaPage />,
   obas: <ObasPage />,
   hierarchy: <HeritagePage />,
   gallery: <GalleryPage />,
