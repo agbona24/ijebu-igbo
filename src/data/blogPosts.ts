@@ -8,6 +8,7 @@ export interface BlogPost {
   date: string;
   /** A proverb or saying in its original words, one entry per line, shown above the article. */
   proverb?: string[];
+  /** Paragraphs; "## " starts a heading, "- " a bullet list. See ArticleBody. */
   content: string[];
 }
 
@@ -1022,17 +1023,40 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "ijebu-fo",
-    title: "Ijebu Fo!",
-    keyword: "Ijebu proverbs",
+    title: "Ijebu Proverb: Love Yourself, Don't Depend on the People You Have",
+    keyword: "Ijebu fo",
     category: "Ijebu Proverbs",
-    excerpt: "\"Mane arare ko fo wo neniyan. Sho jetan re yen.\" The first saying in our collection of Ijebu proverbs.",
+    excerpt: "\"Mane arare ko fo wo neniyan. Sho jetan re yen.\" An Ijebu proverb on self-worth, and the danger of leaning too much on the people around you.",
     image: "/images/proverbs/ijebu-fo.webp",
     date: "2026",
     proverb: ["Ijebu fo!", "Mane arare ko fo wo neniyan.", "Sho jetan re yen 😜"],
     content: [
-      "This is the first entry in the archive's collection of Ijebu proverbs and sayings. It is recorded here in the words in which it was shared with us, before any translation, so that the saying itself is kept as Ijebu people say it.",
-      "The spelling follows the original artwork, which is written without Yoruba tone marks or under-dots.",
-      "An English translation, and a note on when the saying is used, will be added once confirmed by people who speak the dialect. If you grew up hearing this one, tell us what it means to you and who used to say it.",
+      "## Meaning and Interpretation",
+      "This Ijebu expression carries a powerful message about self-love, self-worth, personal responsibility and the danger of placing too much confidence in the people around us.",
+      "At its heart, the proverb teaches that you must learn to love, appreciate and value yourself rather than constantly finding comfort in the belief that you have people behind you.",
+      "Having family, friends, influential connections and people who genuinely care about you is a blessing. However, you must never allow the presence of these people to make you neglect yourself or take your own worth for granted.",
+      "The message is simple: **Value yourself. Love yourself. Do not make your existence, happiness or self-worth dependent on the people you believe you have.**",
+      "## The Deeper Wisdom Behind the Proverb",
+      "Sometimes, people become so confident in their relationships, connections and support systems that they forget to look after themselves. They believe that because they have people, they will always have someone to stand up for them, protect them or come to their rescue.",
+      "But life does not always work that way.",
+      "People have their own lives, challenges, responsibilities and limitations. Those who promise to stand by you may not always be available when you need them. Even the people who genuinely love you cannot always make your decisions, fight your battles or carry your responsibilities.",
+      "This is why the Ijebu wisdom encourages you to put yourself first in matters of personal value and self-respect.",
+      "Do not abandon yourself because you believe you have others. Do not sacrifice your dignity, happiness or identity because you are trying to maintain relationships. Do not assume that having people automatically means you are secure.",
+      "**If you fail to value yourself because you believe you have people, sho jetan re yen — you are finished!**",
+      "That final expression delivers the warning with the characteristic humour and directness of the proverb. It is a reminder that neglecting yourself while depending entirely on others can leave you vulnerable.",
+      "## A Lesson for Today's Generation",
+      "In today's world, this proverb remains relevant. We live in a society where people sometimes measure their importance by the number of friends they have, the connections they maintain, the family name they carry or the influential people they can call upon.",
+      "But the Ijebu message reminds us that your greatest responsibility is to yourself.",
+      "- Love yourself before seeking validation from others.\n- Know your worth, even when nobody is there to remind you.\n- Respect yourself enough not to compromise your dignity.\n- Appreciate the people around you, but do not make your entire existence dependent on them.\n- Build yourself, stand on your own feet and take responsibility for your life.",
+      "## The English Interpretation",
+      "A natural English rendering of the proverb is:",
+      "*\"Love and value yourself. Do not get carried away thinking you have people. If you fail to value yourself because you believe you have others to depend on, you are finished!\"*",
+      "## Preserving Ijebu Wisdom",
+      "Like many traditional expressions, this proverb communicates a serious life lesson through humour, simplicity and memorable language.",
+      "It reflects an important aspect of Ijebu cultural wisdom: the ability to communicate deep truths about human behaviour through everyday expressions.",
+      "The lesson transcends generations. Whether you are young or old, rich or poor, surrounded by people or walking alone, never forget your own value.",
+      "**You may have people, but never lose yourself because of them. Love yourself. Value yourself.**",
+      "*Sho jetan re yen!* 😜",
     ],
   },
 ];
