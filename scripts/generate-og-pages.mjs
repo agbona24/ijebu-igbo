@@ -15,6 +15,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { createServer } from "vite";
+import sharp from "sharp";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -59,22 +60,44 @@ function setCanonical(html, url) {
   return html.replace("</head>", `  <link rel="canonical" href="${escape(url)}" />\n</head>`);
 }
 
-function toAbsolute(image) {
-  if (!image) return `${siteUrl}${defaultImage}`;
-  return image.startsWith("http") ? image : `${siteUrl}${image}`;
+/**
+ * WhatsApp and some other apps often show no thumbnail for WebP, so each share
+ * image gets a JPEG copy under dist/share, made here at build time.
+ */
+const shareImages = new Map();
+function shareImage(image) {
+  const src = image || defaultImage;
+  if (src.startsWith("http")) return Promise.resolve({ url: src });
+  if (!shareImages.has(src)) {
+    const out = `/share${src.replace(/\.\w+$/, "")}.jpg`;
+    const file = path.join(DIST, out);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    shareImages.set(src, sharp(path.join(DIST, src))
+      .resize({ width: 1200, withoutEnlargement: true })
+      .flatten({ background: "#ffffff" })
+      .jpeg({ quality: 80, mozjpeg: true })
+      .toFile(file)
+      .then(({ width, height }) => ({ url: `${siteUrl}${out}`, width, height })));
+  }
+  return shareImages.get(src);
 }
 
 function buildHtml({ title, description, image, url, type = "website" }) {
   let html = indexHtml;
   // The hero preload only helps the homepage; drop it elsewhere.
   if (url !== siteUrl) html = html.replace(/\s*<!-- Hero imagery[\s\S]*?imagesizes="[^"]*" \/>/, "");
-  const img = toAbsolute(image);
+  const img = image.url;
   html = setTitle(html, title);
   html = setCanonical(html, url);
   html = setMeta(html, "description", description);
   html = setMeta(html, "og:title", title);
   html = setMeta(html, "og:description", description);
   html = setMeta(html, "og:image", img);
+  if (image.width) {
+    html = setMeta(html, "og:image:type", "image/jpeg");
+    html = setMeta(html, "og:image:width", String(image.width));
+    html = setMeta(html, "og:image:height", String(image.height));
+  }
   html = setMeta(html, "og:url", url);
   html = setMeta(html, "og:type", type);
   html = setMeta(html, "og:site_name", siteName);
@@ -101,11 +124,13 @@ function addSitemap(routePath, priority = "0.7") {
 }
 
 const written = new Set();
+const pending = [];
 function page(routePath, meta, { priority, type = "website" } = {}) {
   if (written.has(routePath)) return;
   written.add(routePath);
   const url = `${siteUrl}${routePath === "/" ? "" : routePath}`;
-  writeRoute(routePath, buildHtml({ title: meta.title, description: meta.description, image: meta.image, url, type }));
+  pending.push(shareImage(meta.image).then((image) =>
+    writeRoute(routePath, buildHtml({ title: meta.title, description: meta.description, image, url, type }))));
   addSitemap(routePath, priority ?? (routePath === "/" ? "1.0" : routePath.split("/").length > 2 ? "0.8" : "0.9"));
 }
 
@@ -167,6 +192,9 @@ for (const r of PATTERN_REDIRECTS) {
   for (const slug of expand[r.from] ?? []) { redirectPage(r.from.replace(":slug", slug), r.to.replace(":slug", slug)); redirectCount++; }
 }
 console.log(`  ✓  ${redirectCount} redirect pages for old addresses`);
+
+await Promise.all(pending);
+console.log(`  ✓  ${shareImages.size} share images (JPEG)`);
 
 // ── 5. sitemap.xml ────────────────────────────────────────────────────────────
 const today = new Date().toISOString().slice(0, 10);
