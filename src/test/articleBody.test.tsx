@@ -5,9 +5,9 @@ import { BLOG_POSTS } from "@/data/blogPosts";
 
 describe("ArticleBody", () => {
   it("renders headings, lists, bold and italic", () => {
-    const { container } = render(<ArticleBody content={["## Title", "Some **bold** and *soft* text", "- one\n- two"]} />);
+    const { container } = render(<ArticleBody content={["## Title", "Some **bold** and *soft* text", "- one\n- two", "1. first\n2. second"]} />);
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Title");
-    expect(screen.getAllByRole("listitem").map((l) => l.textContent)).toEqual(["one", "two"]);
+    expect(screen.getAllByRole("listitem").map((l) => l.textContent)).toEqual(["one", "two", "first", "second"]);
     expect(container.querySelector("strong")?.textContent).toBe("bold");
     expect(container.querySelector("em")?.textContent).toBe("soft");
     expect(container.querySelector("p")?.className).toBe("drop-cap");
