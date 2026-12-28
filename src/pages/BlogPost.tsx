@@ -6,6 +6,7 @@ import Seo from "@/components/Seo";
 import { keepNames } from "@/lib/keepNames";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import ArticleBody from "@/components/site/ArticleBody";
 import { Img, Reveal } from "@/components/site/primitives";
 import { BLOG_POSTS } from "@/data/blogPosts";
 import NotFound from "@/pages/NotFound";
@@ -134,9 +135,7 @@ export default function BlogPost() {
                   </blockquote>
                 )}
                 <div className="max-w-[68ch] space-y-5 text-[17px] leading-[1.7] sm:space-y-7 sm:text-[18px] sm:leading-[1.8] text-foreground/85">
-                  {post.content.map((para, i) => (
-                    <p key={i} className={i === 0 ? "drop-cap" : undefined}>{para}</p>
-                  ))}
+                  <ArticleBody content={post.content} />
                 </div>
 
                 {/* Sources & corrections */}
