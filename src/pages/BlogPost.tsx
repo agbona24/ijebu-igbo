@@ -126,6 +126,13 @@ export default function BlogPost() {
               </aside>
 
               <div className="lg:col-span-8">
+                {post.proverb && (
+                  <blockquote className="mb-8 max-w-[68ch] border-l-2 border-accent pl-5 font-display text-[1.45rem] font-semibold leading-snug text-foreground sm:mb-12 sm:pl-7 sm:text-[2rem]">
+                    {post.proverb.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </blockquote>
+                )}
                 <div className="max-w-[68ch] space-y-5 text-[17px] leading-[1.7] sm:space-y-7 sm:text-[18px] sm:leading-[1.8] text-foreground/85">
                   {post.content.map((para, i) => (
                     <p key={i} className={i === 0 ? "drop-cap" : undefined}>{para}</p>
